@@ -1,0 +1,28 @@
+{
+  "axis_cm-1": {
+    "start": 200.0,
+    "stop": 3700.0,
+    "step": 4.0,
+    "points": 876
+  },
+  "n_calibration": 54,
+  "n_transfer": 18,
+  "n_slave_test": 12,
+  "n_unknown": 6,
+  "master": {
+    "laser_nm": 785,
+    "fwhm_cm-1": 8.0,
+    "shift_cm-1": 0.0,
+    "intensity": 1.0,
+    "noise_sd": 0.006
+  },
+  "slave": {
+    "laser_nm": 1064,
+    "fwhm_cm-1": 16.0,
+    "shift_cm-1": 10.0,
+    "intensity": 0.7,
+    "noise_sd": 0.009
+  },
+  "seed": 20261009,
+  "numpy": "2.5.4"
+}

@@ -1,0 +1,7 @@
+unknown_id,top1,score1,top2,score2,margin,pass_0.95,true_species,correct
+UNK-01,water,0.4964,ethanol,0.4743,0.0221,0,ethanol,0
+UNK-02,methanol,0.5425,ethanol,0.2244,0.3180,0,methanol,1
+UNK-03,acetone,0.4408,methanol,0.1278,0.3129,0,acetone,1
+UNK-04,water,0.8959,ethanol,0.4807,0.4152,0,water,1
+UNK-05,ethanol,0.7211,water,0.2993,0.4218,0,ethanol,1
+UNK-06,methanol,0.4913,acetone,0.2698,0.2216,0,methanol,1

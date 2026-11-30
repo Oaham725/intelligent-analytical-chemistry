@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860" role="img" aria-labelledby="ch09Title ch09Desc" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei',sans-serif">
+  <title id="ch09Title">第9章 智能谱学知识图谱：从光子到可辩护结论</title>
+  <desc id="ch09Desc">五层证据链：物理层、仪器层、信号层、模型层、决策层。实线表示物理与数据流，橙色虚线表示独立验证反馈，红色点线标出荧光、线形不匹配、信息泄漏、批次混杂和适用域外五条失效边界。</desc>
+
+  <defs>
+    <marker id="arrowFlow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b6095"/>
+    </marker>
+    <marker id="arrowFeed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b26a00"/>
+    </marker>
+    <marker id="arrowFail" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b03a2e"/>
+    </marker>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfdff"/>
+      <stop offset="1" stop-color="#f2f8fb"/>
+    </linearGradient>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#163b57" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="860" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1240" height="6" fill="#0b6095"/>
+
+  <text x="40" y="46" font-size="23" font-weight="700" fill="#163b57">第9章 智能谱学：从光子到可辩护结论</text>
+  <text x="40" y="72" font-size="12.5" fill="#4a6c7f">实线 = 物理与数据流　|　橙色虚线 = 独立验证反馈　|　红色点线 = 失效边界　|　阅读顺序：自下而上检查证据，自上而下追查失败</text>
+
+  <!-- ============ 层标签 ============ -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="32" y="100" width="86" height="120" rx="8" fill="#e7f0f7" stroke="#b9d0de"/>
+    <text x="75" y="151" fill="#163b57">物理层</text>
+    <text x="75" y="170" font-size="10" font-weight="400" fill="#5b7889">光与物质</text>
+
+    <rect x="32" y="240" width="86" height="120" rx="8" fill="#e8f5ee" stroke="#b9d8c6"/>
+    <text x="75" y="291" fill="#145d44">仪器层</text>
+    <text x="75" y="310" font-size="10" font-weight="400" fill="#5b7889">响应与坐标</text>
+
+    <rect x="32" y="380" width="86" height="130" rx="8" fill="#fdf3e3" stroke="#e5cda6"/>
+    <text x="75" y="437" fill="#8a5a12">信号层</text>
+    <text x="75" y="456" font-size="10" font-weight="400" fill="#5b7889">假设与变换</text>
+
+    <rect x="32" y="530" width="86" height="120" rx="8" fill="#f1ecf8" stroke="#cfc0e4"/>
+    <text x="75" y="581" fill="#5c4386">模型层</text>
+    <text x="75" y="600" font-size="10" font-weight="400" fill="#5b7889">潜变量与泛化</text>
+
+    <rect x="32" y="670" width="86" height="120" rx="8" fill="#eaf6fb" stroke="#b9d4e1"/>
+    <text x="75" y="721" fill="#0b4d76">决策层</text>
+    <text x="75" y="740" font-size="10" font-weight="400" fill="#5b7889">边界与行动</text>
+  </g>
+
+  <!-- ============ 第1层：物理 ============ -->
+  <g>
+    <rect x="150" y="120" width="170" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb" filter="url(#softShadow)"/>
+    <text x="166" y="145" font-size="13.5" font-weight="700" fill="#163b57">电磁波与能级</text>
+    <text x="166" y="164" font-size="10.5" fill="#577488">E = hcν̃；1 eV = 8065.5 cm⁻¹</text>
+    <text x="166" y="182" font-size="10.5" fill="#577488">UV–Vis / MIR / NIR / Raman</text>
+
+    <rect x="360" y="120" width="170" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb" filter="url(#softShadow)"/>
+    <text x="376" y="145" font-size="13.5" font-weight="700" fill="#163b57">吸收·散射·发射</text>
+    <text x="376" y="164" font-size="10.5" fill="#577488">A = −log₁₀(I/I₀) = εbc</text>
+    <text x="376" y="182" font-size="10.5" fill="#577488">Stokes / anti-Stokes</text>
+
+    <rect x="570" y="120" width="170" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb" filter="url(#softShadow)"/>
+    <text x="586" y="145" font-size="13.5" font-weight="700" fill="#163b57">选择定则</text>
+    <text x="586" y="164" font-size="10.5" fill="#577488">IR：∂μ/∂Q ≠ 0</text>
+    <text x="586" y="182" font-size="10.5" fill="#577488">Raman：∂α/∂Q ≠ 0</text>
+
+    <rect x="780" y="120" width="170" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb" filter="url(#softShadow)"/>
+    <text x="796" y="145" font-size="13.5" font-weight="700" fill="#163b57">结构 → 谱图</text>
+    <text x="796" y="164" font-size="10.5" fill="#577488">峰位 · 强度 · 宽度 · 偏振</text>
+    <text x="796" y="182" font-size="10.5" fill="#577488">四维信息，各有陷阱</text>
+
+    <g stroke="#0b6095" stroke-width="2" marker-end="url(#arrowFlow)" fill="none">
+      <line x1="322" y1="158" x2="354" y2="158"/>
+      <line x1="532" y1="158" x2="564" y2="158"/>
+      <line x1="742" y1="158" x2="774" y2="158"/>
+    </g>
+
+    <rect x="360" y="96" width="176" height="20" rx="10" fill="#fdecea" stroke="#d98880"/>
+    <text x="448" y="110" font-size="10.5" text-anchor="middle" fill="#a93226">边界①：荧光可淹没拉曼</text>
+  </g>
+
+  <!-- ============ 第2层：仪器 ============ -->
+  <g>
+    <rect x="150" y="260" width="140" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="164" y="285" font-size="13" font-weight="700" fill="#163b57">光源 / 激光</text>
+    <text x="164" y="304" font-size="10" fill="#577488">功率稳定 · 波长</text>
+    <text x="164" y="321" font-size="10" fill="#577488">热损伤 / 漂白</text>
+
+    <rect x="320" y="260" width="140" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="334" y="285" font-size="13" font-weight="700" fill="#163b57">样品 / 探头</text>
+    <text x="334" y="304" font-size="10" fill="#577488">光程 · 散射 · ATR</text>
+    <text x="334" y="321" font-size="10" fill="#577488">装样 · 聚焦</text>
+
+    <rect x="490" y="260" width="140" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="504" y="285" font-size="13" font-weight="700" fill="#163b57">分光 / 干涉</text>
+    <text x="504" y="304" font-size="10" fill="#577488">狭缝 · 光栅 · 切趾</text>
+    <text x="504" y="321" font-size="10" fill="#577488">分辨率 / 线形</text>
+
+    <rect x="660" y="260" width="140" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="674" y="285" font-size="13" font-weight="700" fill="#163b57">检测器</text>
+    <text x="674" y="304" font-size="10" fill="#577488">量子效率 · 暗电流</text>
+    <text x="674" y="321" font-size="10" fill="#577488">散粒噪声 · 动态范围</text>
+
+    <rect x="830" y="260" width="140" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="844" y="285" font-size="13" font-weight="700" fill="#163b57">数字输出</text>
+    <text x="844" y="304" font-size="10" fill="#577488">波数轴 + 强度</text>
+    <text x="844" y="321" font-size="10" fill="#577488">时间戳 · 元数据</text>
+
+    <g stroke="#0b6095" stroke-width="2" marker-end="url(#arrowFlow)" fill="none">
+      <line x1="292" y1="298" x2="314" y2="298"/>
+      <line x1="462" y1="298" x2="484" y2="298"/>
+      <line x1="632" y1="298" x2="654" y2="298"/>
+      <line x1="802" y1="298" x2="824" y2="298"/>
+    </g>
+
+    <rect x="490" y="236" width="172" height="20" rx="10" fill="#fdecea" stroke="#d98880"/>
+    <text x="576" y="250" font-size="10.5" text-anchor="middle" fill="#a93226">边界②：线形 / 分辨率不匹配</text>
+  </g>
+
+  <!-- ============ 第3层：信号 ============ -->
+  <g>
+    <rect x="150" y="404" width="120" height="72" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="160" y="427" font-size="12" font-weight="700" fill="#163b57">原始谱</text>
+    <text x="160" y="445" font-size="9.6" fill="#6b5a3e">只读 · 记录校验和</text>
+    <text x="160" y="461" font-size="9.6" fill="#6b5a3e">坐标 / 单位 / 饱和</text>
+
+    <rect x="290" y="404" width="120" height="72" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="300" y="427" font-size="12" font-weight="700" fill="#163b57">校准·去尖峰</text>
+    <text x="300" y="445" font-size="9.6" fill="#6b5a3e">标准物质 · 重复采集</text>
+    <text x="300" y="461" font-size="9.6" fill="#6b5a3e">宇宙射线 / 坏点</text>
+
+    <rect x="430" y="404" width="120" height="72" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="440" y="427" font-size="12" font-weight="700" fill="#163b57">基线</text>
+    <text x="440" y="445" font-size="9.6" fill="#6b5a3e">多项式 / ALS / airPLS</text>
+    <text x="440" y="461" font-size="9.6" fill="#6b5a3e">λ 依背景尺度选择</text>
+
+    <rect x="570" y="404" width="120" height="72" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="580" y="427" font-size="12" font-weight="700" fill="#163b57">平滑 / 导数</text>
+    <text x="580" y="445" font-size="9.6" fill="#6b5a3e">Savitzky–Golay</text>
+    <text x="580" y="461" font-size="9.6" fill="#6b5a3e">窗口 &lt; 峰宽</text>
+
+    <rect x="710" y="404" width="120" height="72" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="720" y="427" font-size="12" font-weight="700" fill="#163b57">散射 / 归一化</text>
+    <text x="720" y="445" font-size="9.6" fill="#6b5a3e">SNV · MSC · 内标</text>
+    <text x="720" y="461" font-size="9.6" fill="#6b5a3e">别删掉浓度信息</text>
+
+    <rect x="850" y="404" width="120" height="72" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="860" y="427" font-size="12" font-weight="700" fill="#163b57">对齐 / 重采样</text>
+    <text x="860" y="445" font-size="9.6" fill="#6b5a3e">COW · icoshift</text>
+    <text x="860" y="461" font-size="9.6" fill="#6b5a3e">漂移是信号就勿对齐</text>
+
+    <g stroke="#0b6095" stroke-width="2" marker-end="url(#arrowFlow)" fill="none">
+      <line x1="272" y1="440" x2="284" y2="440"/>
+      <line x1="412" y1="440" x2="424" y2="440"/>
+      <line x1="552" y1="440" x2="564" y2="440"/>
+      <line x1="692" y1="440" x2="704" y2="440"/>
+      <line x1="832" y1="440" x2="844" y2="440"/>
+    </g>
+
+    <path d="M150 386 L970 386" stroke="#b26a00" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="560" y="381" font-size="10.5" text-anchor="middle" fill="#8a5a12">所有参数只在训练折内估计；拟合范围 = 可复现边界</text>
+
+    <rect x="620" y="364" width="180" height="20" rx="10" fill="#fdecea" stroke="#d98880"/>
+    <text x="710" y="378" font-size="10.5" text-anchor="middle" fill="#a93226">边界③：全数据拟合 → 泄漏</text>
+  </g>
+
+  <!-- ============ 第4层：模型 ============ -->
+  <g>
+    <rect x="150" y="550" width="170" height="76" rx="9" fill="#ffffff" stroke="#b9a7d6"/>
+    <text x="166" y="575" font-size="13" font-weight="700" fill="#163b57">PCA / PLS</text>
+    <text x="166" y="594" font-size="10" fill="#577488">X = TPᵀ + E，y = Tq + f</text>
+    <text x="166" y="611" font-size="10" fill="#577488">潜变量数 k 由 CV 定</text>
+
+    <rect x="350" y="550" width="170" height="76" rx="9" fill="#ffffff" stroke="#b9a7d6"/>
+    <text x="366" y="575" font-size="13" font-weight="700" fill="#163b57">分类 / 回归</text>
+    <text x="366" y="594" font-size="10" fill="#577488">PLS-DA · SIMCA · SVM</text>
+    <text x="366" y="611" font-size="10" fill="#577488">阈值按代价定，不用 0.5</text>
+
+    <rect x="550" y="550" width="170" height="76" rx="9" fill="#ffffff" stroke="#b9a7d6"/>
+    <text x="566" y="575" font-size="13" font-weight="700" fill="#163b57">1D-CNN / Transformer</text>
+    <text x="566" y="594" font-size="10" fill="#577488">局部峰形 / 全局峰关系</text>
+    <text x="566" y="611" font-size="10" fill="#577488">小样本先建 PLS 基线</text>
+
+    <rect x="750" y="550" width="170" height="76" rx="9" fill="#ffffff" stroke="#b9a7d6"/>
+    <text x="766" y="575" font-size="13" font-weight="700" fill="#163b57">自监督 / 迁移</text>
+    <text x="766" y="594" font-size="10" fill="#577488">预训练 → 少标注微调</text>
+    <text x="766" y="611" font-size="10" fill="#577488">仍需目标域独立验证</text>
+
+    <g stroke="#0b6095" stroke-width="2" marker-end="url(#arrowFlow)" fill="none">
+      <line x1="322" y1="588" x2="344" y2="588"/>
+      <line x1="522" y1="588" x2="544" y2="588"/>
+      <line x1="722" y1="588" x2="744" y2="588"/>
+    </g>
+
+    <rect x="350" y="526" width="184" height="20" rx="10" fill="#fdecea" stroke="#d98880"/>
+    <text x="442" y="540" font-size="10.5" text-anchor="middle" fill="#a93226">边界④：批次 / 仪器混杂 → CV 乐观</text>
+  </g>
+
+  <!-- ============ 第5层：决策 ============ -->
+  <g>
+    <rect x="150" y="690" width="180" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="166" y="715" font-size="13" font-weight="700" fill="#163b57">适用域 AD</text>
+    <text x="166" y="734" font-size="10" fill="#577488">T²（潜空间） · Q（残差）</text>
+    <text x="166" y="751" font-size="10" fill="#577488">kNN 距离 · 集成方差</text>
+
+    <rect x="362" y="690" width="180" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="378" y="715" font-size="13" font-weight="700" fill="#163b57">不确定度</text>
+    <text x="378" y="734" font-size="10" fill="#577488">bootstrap 95% 区间</text>
+    <text x="378" y="751" font-size="10" fill="#577488">参考方法误差 + 模型误差</text>
+
+    <rect x="574" y="690" width="180" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="590" y="715" font-size="13" font-weight="700" fill="#163b57">接受 / 复测 / 拒收</text>
+    <text x="590" y="734" font-size="10" fill="#577488">guard band · 错误代价</text>
+    <text x="590" y="751" font-size="10" fill="#577488">证据不足时拒绝输出</text>
+
+    <rect x="786" y="690" width="180" height="76" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="802" y="715" font-size="13" font-weight="700" fill="#163b57">报告与审计</text>
+    <text x="802" y="734" font-size="10" fill="#577488">参数 · 版本 · 适用范围</text>
+    <text x="802" y="751" font-size="10" fill="#577488">失败样本与复测触发条件</text>
+
+    <g stroke="#0b6095" stroke-width="2" marker-end="url(#arrowFlow)" fill="none">
+      <line x1="332" y1="728" x2="356" y2="728"/>
+      <line x1="544" y1="728" x2="568" y2="728"/>
+      <line x1="756" y1="728" x2="780" y2="728"/>
+    </g>
+
+    <rect x="150" y="776" width="150" height="20" rx="10" fill="#fdecea" stroke="#d98880"/>
+    <text x="225" y="790" font-size="10.5" text-anchor="middle" fill="#a93226">边界⑤：AD 外 → 不外推</text>
+  </g>
+
+  <!-- ============ 层间箭头 ============ -->
+  <g stroke="#0b6095" stroke-width="2.2" marker-end="url(#arrowFlow)" fill="none">
+    <path d="M235 200 L235 256"/>
+    <path d="M900 200 L900 256"/>
+    <path d="M235 340 L235 400"/>
+    <path d="M900 340 L900 400"/>
+    <path d="M235 480 L235 546"/>
+    <path d="M900 480 L900 546"/>
+    <path d="M235 630 L235 686"/>
+    <path d="M900 630 L900 686"/>
+  </g>
+
+  <!-- 验证反馈 -->
+  <g stroke="#b26a00" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#arrowFeed)">
+    <path d="M966 728 L985 728 L985 476 L976 476"/>
+    <path d="M985 476 L985 592 L924 592"/>
+  </g>
+  <text x="990" y="620" font-size="10.5" fill="#8a5a12" transform="rotate(90 990 620)">独立样品 / 批次 / 仪器上的误差回到预处理与模型</text>
+
+  <!-- ============ 右侧自检面板 ============ -->
+  <g>
+    <rect x="1012" y="100" width="196" height="500" rx="12" fill="#ffffff" stroke="#c9dfeb" filter="url(#softShadow)"/>
+    <text x="1030" y="130" font-size="13.5" font-weight="700" fill="#0b4d76">证据链自检五问</text>
+    <line x1="1030" y1="142" x2="1190" y2="142" stroke="#d5e6ee"/>
+
+    <g font-size="10.6" fill="#3f5f72">
+      <circle cx="1042" cy="168" r="9" fill="#eaf6fb" stroke="#8fb9cb"/>
+      <text x="1042" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0b6095">1</text>
+      <text x="1058" y="166" font-weight="700" fill="#163b57">坐标校准了吗？</text>
+      <text x="1058" y="181">峰位漂移会伪装成化学差异。</text>
+
+      <circle cx="1042" cy="228" r="9" fill="#eaf6fb" stroke="#8fb9cb"/>
+      <text x="1042" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#0b6095">2</text>
+      <text x="1058" y="226" font-weight="700" fill="#163b57">预处理假设成立吗？</text>
+      <text x="1058" y="241">每步都删掉一种变化，也可能</text>
+      <text x="1058" y="255">删掉目标信号。</text>
+
+      <circle cx="1042" cy="288" r="9" fill="#eaf6fb" stroke="#8fb9cb"/>
+      <text x="1042" y="292" text-anchor="middle" font-size="10" font-weight="700" fill="#0b6095">3</text>
+      <text x="1058" y="286" font-weight="700" fill="#163b57">验证模拟未来了吗？</text>
+      <text x="1058" y="301">按批次、时间、仪器分组，</text>
+      <text x="1058" y="315">而不是随机打散。</text>
+
+      <circle cx="1042" cy="348" r="9" fill="#eaf6fb" stroke="#8fb9cb"/>
+      <text x="1042" y="352" text-anchor="middle" font-size="10" font-weight="700" fill="#0b6095">4</text>
+      <text x="1058" y="346" font-weight="700" fill="#163b57">样品在适用域内吗？</text>
+      <text x="1058" y="361">T² / Q 越界时，数字仍然</text>
+      <text x="1058" y="375">可以算出，但不可信。</text>
+
+      <circle cx="1042" cy="408" r="9" fill="#eaf6fb" stroke="#8fb9cb"/>
+      <text x="1042" y="412" text-anchor="middle" font-size="10" font-weight="700" fill="#0b6095">5</text>
+      <text x="1058" y="406" font-weight="700" fill="#163b57">结论能指导行动吗？</text>
+      <text x="1058" y="421">给出数值、区间、边界与</text>
+      <text x="1058" y="435">下一步，而不是一个标签。</text>
+    </g>
+
+    <rect x="1030" y="460" width="160" height="118" rx="8" fill="#f7fbfd" stroke="#d5e6ee"/>
+    <text x="1042" y="481" font-size="10.5" font-weight="700" fill="#0b4d76">一句话原则</text>
+    <text x="1042" y="499" font-size="10.2" fill="#3f5f72">保留化学信息、独立验证、</text>
+    <text x="1042" y="515" font-size="10.2" fill="#3f5f72">知道边界——三者缺一，</text>
+    <text x="1042" y="531" font-size="10.2" fill="#3f5f72">模型精度都不构成结论。</text>
+    <text x="1042" y="556" font-size="10.2" fill="#8a5a12">先问“这条谱能不能回答</text>
+    <text x="1042" y="570" font-size="10.2" fill="#8a5a12">这个问题”，再问“用什</text>
+    <text x="1042" y="584" font-size="10.2" fill="#8a5a12">么算法”。</text>
+  </g>
+
+  <!-- ============ 图例 ============ -->
+  <g font-size="10.5" fill="#4a6c7f">
+    <line x1="40" y1="826" x2="88" y2="826" stroke="#0b6095" stroke-width="2.2" marker-end="url(#arrowFlow)"/>
+    <text x="96" y="830">物理 / 数据流</text>
+
+    <line x1="208" y1="826" x2="256" y2="826" stroke="#b26a00" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowFeed)"/>
+    <text x="264" y="830">验证反馈</text>
+
+    <line x1="352" y1="826" x2="400" y2="826" stroke="#b03a2e" stroke-width="1.8" stroke-dasharray="2 3"/>
+    <text x="408" y="830">失效边界（红框）</text>
+
+    <rect x="530" y="818" width="14" height="14" rx="3" fill="#eaf6fb" stroke="#8fb9cb"/>
+    <text x="552" y="830">可测对象 / 判断</text>
+
+    <rect x="676" y="818" width="14" height="14" rx="3" fill="#fdf3e3" stroke="#d9b57a"/>
+    <text x="698" y="830">信号操作</text>
+
+    <text x="786" y="830">图与正文对应：9.1 物理层 · 9.2 仪器层 · 9.3–9.6 信号层 · 9.7 模型层 · 9.8–9.9 决策层</text>
+  </g>
+</svg>
