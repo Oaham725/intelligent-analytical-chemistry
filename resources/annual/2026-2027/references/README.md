@@ -17,6 +17,14 @@
 
 1. Wilkinson, M. D. *et al.* [The FAIR Guiding Principles for scientific data management and stewardship](https://doi.org/10.1038/sdata.2016.18). *Scientific Data* **3**, 160018 (2016).
    - 用途：支撑化学数据的可发现、可访问、可互操作和可复用要求，以及实验元数据的组织方式。
+2. 斋藤康毅 著，陆宇杰 译. [深度学习入门：基于Python的理论与实现](https://www.ituring.com.cn/book/1921). 人民邮电出版社，2018. ISBN 978-7-115-48558-8.
+   - 用途：第 1 章与第 7.2.5 节帮助读者把彩色图像表示为多通道数组。第 4.1.2、6.5.1 节介绍训练集、验证集和测试集各自的用途。
+3. Yang, X., Sima, Y., Luo, X. *et al.* [Analysis of GC × GC fingerprints from medicinal materials using a novel contour detection algorithm: A case of Curcuma wenyujin](https://doi.org/10.1016/j.jpha.2024.01.004). *Journal of Pharmaceutical Analysis* **14**(4), 100936 (2024).
+   - 用途：对照[正文和补充图 S2A](https://pmc.ncbi.nlm.nih.gov/articles/PMC11036100/) 中的 PeakCET 最低检测阈值 `minval`，解释提高阈值为何可能漏掉弱峰。课堂实验改变的是高斯平滑宽度。
+4. Wang, C., Luo, S., Li, J. *et al.* [A reliable contour detection method for volatomics analysis with comprehensive two-dimensional gas chromatography leveraging image classification and instance segmentation](https://doi.org/10.1016/j.talanta.2026.129610). *Talanta* **305**, 129610 (2026).
+   - 用途：据[论文摘要](https://pubmed.ncbi.nlm.nih.gov/41785690/)区分三个步骤。PeakCET v2 提取候选轮廓，ResNet18 判断轮廓内有单峰还是多峰，YOLO 11l 划分重叠峰各自的区域。
+5. Király, P., Tóth, G. [Being Aware of Data Leakage and Cross-Validation Scaling in Chemometric Model Validation](https://doi.org/10.1002/cem.70026). *Journal of Chemometrics* **39**(4), e70026 (2025).
+   - 用途：对照图 1D 和 1H，讨论同一样品的重复测量分散到训练集和测试集后，验证结果会怎样变化。对应传承题中 20 份样品、60 次进样的分组问题。
 
 <a id="ch03"></a>
 ## 第3章 化学计量学：从测量信号到化学信息
