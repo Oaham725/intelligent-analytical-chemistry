@@ -97,4 +97,4 @@
 2. 在 5.0 min，釜温仍为 50.00 °C，指令为 1.00。半分钟内温升为 $0.5\times0.1\times4=0.20$ °C。到 5.5 min，探头读出 50.20 °C，指令改为 1.25。若 5.0 min 就根据未知的进料升温改变指令，需检查是否把仿真器内部参数提前传给了控制器。
 3. 此时系统原本处于稳态，波动的读数可能引起多余的冷却调整。将噪声降至零，进料保持不变。两条温度轨迹应始终为 50 °C，冷却强度均为 1。若仍出现偏差，再核查初值、热量收支和更新顺序。
 
-**复核**　第一题是独立给定的手算数据。后两题用<a href="./assets/labs/ch18-cstr/index.html" target="_blank" rel="noopener">本章虚拟实验</a>或<a href="./code/ch18_exercises/cstr/simulate.py" download>仿真脚本</a>验证。关联任务 [#38](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/38)。
+**复核**　第一题是独立给定的手算数据。后两题用<a href="./assets/labs/ch18-cstr/index.html" target="_blank" rel="noopener">本章虚拟实验</a>或<a href="./code/ch18_exercises/cstr/simulate.py" download>仿真脚本</a>验证。关联任务 [#38](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/38)，贡献 PR [#39](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/39)。
