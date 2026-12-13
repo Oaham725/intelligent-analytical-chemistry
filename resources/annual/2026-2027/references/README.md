@@ -121,6 +121,8 @@
    - 用途：给出世界模型“预测未来状态和奖励、在模型内规划行动”的清晰技术范式；教材据此将样品、仪器、环境和操作共同抽象为化学测量系统。
 2. Burger, B. *et al.* [A mobile robotic chemist](https://doi.org/10.1038/s41586-020-2442-2). *Nature* **583**, 237–241 (2020).
    - 用途：为从数字孪生走向可执行的机器科学家提供实验室实体系统的参照。
+3. Zhang, S., Jia, R., Cao, Y., He, D. & Yu, F. [Stable predictive control of continuous stirred-tank reactors using deep learning](https://doi.org/10.1016/j.ins.2024.120970). *Information Sciences* **678**, 120970 (2024).
+   - 供第 18.5、18.6 节对读。作者用神经常微分方程学习反应器动力学，并将控制李雅普诺夫函数引入滚动优化。可与本章四步预测算例对照，讨论有限步误差、闭环稳定性和仿真证据的适用范围。[作者团队摘要](https://solid.chbe.ubc.ca/publication/yankaicao_publicationsm-u/stable-predictive-control-of-continuous-stirred-tank-reactors-using-deep-learning-2024/)
 
 ---
 
