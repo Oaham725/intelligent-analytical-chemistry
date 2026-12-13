@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="576" viewBox="0 0 1060 576" role="img" aria-labelledby="title desc">
+<title id="title">连续搅拌釜的测量与滚动控制</title>
+<desc id="desc">进料经过反应釜排出。温度探头把信号送到估计器，结合上一步的预测计算釜温估计。控制器计划四步，只将第一步传回冷却夹套。图中标注了第七分钟的数值。</desc>
+<defs>
+<marker id="teal" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10Z" fill="#006c61"/></marker>
+<marker id="navy" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10Z" fill="#3f6271"/></marker>
+<style>
+text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:18px;fill:#203c45}
+.head{font-size:24px;font-weight:700}.sub{font-size:16px;fill:#49646b}.value{font-size:22px;font-weight:600;fill:#00675d}
+.pipe,.ctrl,.edge{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pipe{stroke:#3f6271;marker-end:url(#navy)}.ctrl{stroke:#006c61;marker-end:url(#teal)}.edge{stroke:#305461}
+</style></defs>
+<rect width="1060" height="576" rx="16" fill="#f5f8f7"/>
+<text x="38" y="50" class="head">一次测量如何改变冷却强度</text>
+<text x="1020" y="49" class="sub" text-anchor="end">默认仿真　/　第 7 分钟　/　每步 30 秒</text>
+<path d="M38 74H1022" stroke="#c8d7d2"/>
+<g id="feed">
+<text x="43" y="116" font-weight="600">进料</text>
+<text x="43" y="144" class="sub">1.00 mol/L</text>
+<text x="43" y="171" class="sub">54.0 °C</text>
+<path d="M56 192H160V248" class="pipe"/>
+</g>
+<g id="vessel">
+<path d="M105 256V365Q105 424 164 424H320Q379 424 379 365V256" stroke="#c9e5df" stroke-width="26" fill="none"/>
+<path d="M125 278Q173 265 217 278T359 278V360Q359 405 314 405H170Q125 405 125 360Z" fill="#d5ebe7"/>
+<path d="M125 218V360Q125 405 170 405H314Q359 405 359 360V218M110 218H374" class="edge"/>
+<path d="M125 278Q173 265 217 278T359 278" fill="none" stroke="#65aca0" stroke-width="2"/>
+<rect x="212" y="138" rx="7" width="60" height="39" fill="#395d67"/>
+<path d="M242 177V306M213 299L242 306 271 299" class="edge"/>
+<text x="242" y="121" text-anchor="middle" class="sub">搅拌器</text>
+<text x="242" y="343" text-anchor="middle">釜内 0.50 mol/L</text>
+<text x="242" y="374" text-anchor="middle" class="value">50.61 °C</text>
+<path d="M242 405V478H81" class="pipe"/>
+<text x="50" y="483" class="sub" text-anchor="middle">出料</text>
+<text x="96" y="455" class="sub">冷却夹套</text>
+</g>
+<g id="sensor">
+<rect x="312" y="184" width="12" height="111" rx="5" fill="white" stroke="#315c6a" stroke-width="2.5"/>
+<circle cx="318" cy="296" r="7" fill="#b45625"/>
+<path d="M318 184V151H552" class="pipe"/>
+<text x="346" y="112" class="sub">探头读数 y</text>
+<text x="346" y="139" style="fill:#994719;font-weight:600">50.65 °C</text>
+</g>
+<g id="observer">
+<rect x="558" y="99" width="458" height="146" rx="12" fill="white" stroke="#c2d6d2" stroke-width="2"/>
+<text x="585" y="134" font-weight="600">用探头读数修正模型预测</text>
+<text x="585" y="171" class="sub">预测 50.01 °C　　测量权重 K ≈ 0.455</text>
+<text x="585" y="213" class="value">估计温度 50.30 °C</text>
+<path d="M789 245V318" class="ctrl"/>
+<text x="808" y="285" class="sub">作为新一轮预测的起点</text>
+</g>
+<g id="planner">
+<rect x="558" y="325" width="458" height="156" rx="12" fill="white" stroke="#c2d6d2" stroke-width="2"/>
+<text x="585" y="362" font-weight="600">比较 25 种方案，向前预测 4 步</text>
+<g fill="#eaf1f0">
+<rect x="585" y="382" width="91" height="40" rx="5" fill="#006c61"/>
+<rect x="688" y="382" width="91" height="40" rx="5"/>
+<rect x="791" y="382" width="91" height="40" rx="5"/>
+<rect x="894" y="382" width="91" height="40" rx="5"/>
+</g>
+<g text-anchor="middle"><text x="630" y="409" style="fill:#fff">执行</text><text x="733" y="409">预测</text><text x="836" y="409">预测</text><text x="939" y="409">预测</text></g>
+<text x="585" y="458" class="sub">30 秒后获得下一次读数，重新规划</text>
+<path d="M558 402H454V333H398" class="ctrl"/>
+<text x="419" y="299" class="value" text-anchor="middle">u = 1.25</text>
+</g>
+<path d="M38 510H1022" stroke="#c8d7d2"/>
+<text x="40" y="549" class="sub">釜内温度只供仿真核对。控制器能读到探头信号和进料浓度，预测时仍按进料 50 °C 计算。</text>
+</svg>
