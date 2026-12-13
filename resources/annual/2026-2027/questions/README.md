@@ -41,7 +41,7 @@ python code/ch02_exercises/04_roi_audit.py
 - **3 分**　60 次进样对应 20 份独立样品。保留样品编号和进样序号，事先约定二分类中每份样品按三次预测的多数票定类。将合并结果与参考类别比较，样品准确率为判对的样品数除以 20。其他事先规定、能给每份样品一个预测结果的合理方案也可得分。
 - **2 分**　沿用原模型和训练集的标准化参数。对照新旧样品的来源、批号和测量批次记录，说明所指的是样品批次还是测量批次。若只知道样品是新的，结论限于这 20 份新样品。若另做内部划分，同一样品的三次进样须放在同一组。
 
-**贡献记录**　G02 · [任务 #34](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/34)
+**贡献记录**　G02 · [任务 #34](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/34) · [贡献 PR #35](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/35)
 
 ### ch03
 
