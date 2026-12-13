@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反应釜温度控制实验 · 智能分析化学 第18章</title>
+<style>
+:root{--paper:#f4f6f5;--ink:#162f37;--muted:#536a70;--line:#d9e3df;--deep:#00685d;--green:#008574;--orange:#b45625;--mist:#e4f2ed;--white:#fff;--blue:#3c689a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1192px,92%);margin:auto}
+nav,.brand,.actions,.row,.legend,.tabs,.presets,.tools,.scale{display:flex;align-items:center}
+nav,.row,.scale{justify-content:space-between}
+nav{min-height:68px;gap:12px}.brand{font-weight:650;font-size:17px;gap:10px}
+.brand small{border-left:1px solid var(--line);font-size:14px;font-weight:400;padding-left:14px;margin-left:4px}
+svg{display:block;max-width:100%}
+.brand svg{color:var(--deep)}
+button,input{font:inherit;accent-color:var(--deep)}
+button{border:1px solid var(--line);color:var(--ink);background:white;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border-radius:8px;padding:6px 14px;font-size:14px;line-height:1.4;font-weight:550}
+button:hover{border-color:var(--deep);color:var(--deep);background:#f6faf8}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #5797c6;outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}.primary{background:var(--deep);color:white;border-color:var(--deep)}
+.primary:hover{color:white;background:#005148}.actions,.tools{gap:9px}.intro{padding:31px 0 23px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,36px);line-height:1.3;letter-spacing:-.025em;margin:7px 0 9px}
+h2{font-size:18px;line-height:1.5}small,.subtle,.scale,footer,summary span{color:var(--muted)}
+.intro small,.eyebrow{color:var(--deep);font-size:13px;font-weight:650;letter-spacing:.055em}
+main{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;min-width:0}
+.experiment{padding:0 25px 20px}.tabs{gap:25px;border-bottom:1px solid var(--line)}
+.tabs button{border-radius:0;border:0;background:none;border-bottom:3px solid transparent;color:var(--muted);padding:15px 0 13px;min-height:54px}
+.tabs button[aria-pressed=true]{border-color:var(--green);color:var(--deep);font-weight:700}
+.metrics{margin:20px 0 15px;display:grid;grid-template-columns:repeat(3,1fr)}
+.metric{padding-left:8%;border-left:1px solid var(--line)}
+.metric:first-child{padding-left:0;border:0}
+.metric small{display:block;font-size:13px;line-height:1.45}
+.metric strong{font-size:clamp(24px,3vw,34px);line-height:1.45;letter-spacing:-.02em;font-weight:600}
+.metric span{font-size:14px;color:var(--muted);margin-left:5px}
+#peakA{color:var(--orange)}#peakB{color:var(--deep)}
+.legend{gap:6px 18px;flex-wrap:wrap;min-height:27px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:21px;height:0;margin:0 6px 4px 0}
+#plot{width:100%;height:283px;cursor:crosshair;touch-action:pan-y}
+.timeline{padding:3px 0 11px;display:flex;align-items:center;gap:12px}
+.timeline input{flex:1;min-width:50px}.timeline output{min-width:70px;font-weight:600;text-align:right}
+input[type=range]{width:100%;margin:0;cursor:pointer;height:28px}
+.readings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 15px;border-radius:9px;background:#f1f6f5}
+.readings small{font-size:12px;display:block}.readings b{font-size:17px;font-weight:600}
+#explain{color:#33535b;font-size:14px;margin:12px 1px 0;min-height:3.3em}
+aside{padding:21px 22px}.presets{gap:7px;margin-top:13px;flex-wrap:wrap}
+.presets button{font-size:13px;padding:7px 10px;min-height:36px}
+.presets button[aria-pressed=true]{background:var(--mist);border-color:#95c7b9;color:var(--deep)}
+.param{padding-top:17px;margin-top:15px;border-top:1px solid var(--line)}
+.param label{font-size:14px;font-weight:550}.param output{color:var(--deep);font-weight:650}
+.scale{font-size:12px;line-height:1.2}
+.param p{font-size:13px;margin:7px 0;color:var(--muted)}
+.note{border-left:3px solid var(--green);padding:4px 0 4px 13px;font-size:14px;color:#345859;margin:23px 0 2px}
+details{padding:15px 22px;margin-top:17px}
+summary{font-weight:600;cursor:pointer;padding:3px 0}
+summary span{font-size:13px;font-weight:400;margin-left:12px}
+details p{max-width:850px;margin:12px 0 4px}
+details code{font-family:Consolas,monospace;overflow-wrap:anywhere}
+.formula{display:block;margin:8px 0;padding:10px 17px;background:#f3f7f6;border-radius:6px}
+footer{font-size:13px;padding:18px 0 31px}
+a{color:var(--deep)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:965px){main{grid-template-columns:minmax(0,1fr) 270px;gap:13px}.experiment{padding:0 17px 16px}aside{padding:18px 15px}.tabs{gap:17px}.metric small{font-size:12px}.readings{grid-template-columns:1fr 1fr}.intro{padding:23px 0 18px}}
+@media(max-width:800px){main{display:flex;flex-direction:column}.panel{width:100%}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}aside>div:first-child,.note{grid-column:1/-1}.param,.note{margin-top:4px}#plot{height:255px}.readings{grid-template-columns:repeat(4,1fr)}.brand small{display:none}}
+@media(max-width:570px){.wrap{width:94%}nav{min-height:62px;gap:4px}.brand{font-size:14px;gap:6px}.brand svg{width:23px}.actions{gap:6px}.actions button{font-size:13px;padding:5px 9px;min-height:42px}.actions svg{display:none}.intro{padding:21px 5px 15px}.intro p{font-size:14px}.experiment{padding:0 12px 13px}.tabs{gap:0;justify-content:space-between}.tabs button{font-size:13px;min-height:47px;padding:13px 0 11px}.metrics{margin:15px 0 10px;grid-template-columns:1fr 1fr}.metric:last-child{display:none}.legend{font-size:12px;gap:3px 12px}.legend i{width:14px}.readings{grid-template-columns:1fr 1fr;padding:10px 13px;gap:6px}#plot{height:235px}.timeline{gap:7px}.timeline button{padding:6px 11px;min-height:44px}aside{display:block}.param{margin-top:14px;padding-top:13px}.note{margin-top:16px}.presets button{min-height:42px}input[type=range]{height:35px}details{padding:12px 15px}summary span{display:block;margin:4px 0 0}.tools{gap:4px}#explain{font-size:13px}.readings b{font-size:16px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="实验工具">
+<div class="brand"><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h22M7 5v19q0 5 8 5t8-5V5M15 2v20M10 21h10M3 11v12m24-12v12M8 14q4-2 7 0t7 0"/></svg>智能分析化学<small>第 18 章　虚拟实验</small></div>
+<div class="actions"><button id="reset"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg>重置</button><button class="primary" id="export"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出 CSV</button></div>
+</nav></header>
+<div class="wrap">
+<section class="intro"><small>18.5　/　模型预测控制</small><h1>反应釜的温度控制</h1>
+<p class="subtle">目标釜温为 50 °C。第 5 分钟改变进料，第 15 分钟恢复。比较固定冷却和每 30 秒调整一次冷却时的温差。</p></section>
+<main>
+<section class="panel experiment" aria-label="仿真结果">
+<div class="tabs" role="group" aria-label="切换图表"><button aria-pressed="true">温度对照</button><button aria-pressed="false">测温与估计</button><button aria-pressed="false">冷却强度</button><button aria-pressed="false">浓度</button></div>
+<div class="metrics" aria-live="polite"><div class="metric"><small>固定计划 · 最大温差</small><strong id="peakA">—</strong><span>°C</span></div><div class="metric"><small>滚动控制 · 最大温差</small><strong id="peakB">—</strong><span>°C</span></div><div class="metric"><small>滚动控制 · 平均绝对温差</small><strong id="avg">—</strong><span>°C</span></div></div>
+<div id="legend" class="legend"></div>
+<svg id="plot" role="img" aria-label="对照曲线，拖动下方滑块可逐点读数"></svg>
+<div class="timeline"><div class="tools"><button id="prev" aria-label="前一个时刻">←</button><button id="next" aria-label="后一个时刻">→</button></div><input id="time" aria-label="时间，单位分钟" type="range" min="0" max="20" step="0.5" value="7"><output for="time" id="timeOut"></output></div>
+<div class="readings" id="readings" aria-live="polite"></div>
+<p id="explain"></p>
+</section>
+<aside class="panel" aria-label="实验设置">
+<div><div class="row"><h2>改变实验条件</h2><small>20 min</small></div>
+<div class="presets" role="group" aria-label="示例工况"><button aria-pressed="true">进料升温</button><button aria-pressed="false">仅有噪声</button><button aria-pressed="false">进料增浓</button></div></div>
+<div class="param"><div class="row"><label for="delta">进料温度变化</label><output id="deltaOut" for="delta"></output></div>
+<p>控制器按进料 50 °C 做预测，看不到实际温度变化。</p><input type="range" id="delta" min="-6" max="8" step=".5" value="4"><div class="scale"><span>−6 °C</span><span>+8 °C</span></div></div>
+<div class="param"><div class="row"><label for="sigma">探头噪声标准差</label><output id="sigmaOut" for="sigma"></output></div>
+<p>增大噪声后，单次读数对估计温度的影响会减小。</p><input type="range" id="sigma" min="0" max="1.2" step=".1" value=".3"><div class="scale"><span>0 °C</span><span>1.2 °C</span></div></div>
+<div class="param"><div class="row"><label for="enrich">进料浓度增量</label><output id="enrichOut" for="enrich"></output></div>
+<p>初始进料为 1 mol/L。控制器能读到当前配料浓度。</p><input type="range" id="enrich" min="0" max=".5" step=".05" value="0"><div class="scale"><span>0 mol/L</span><span>0.5 mol/L</span></div></div>
+<div class="note" id="insight" aria-live="polite"></div>
+</aside>
+</main>
+<details class="panel"><summary>跟着读数算一步<span>查看温度更新、冷却决策和仿真假设</span></summary>
+<p id="worked"></p><p>釜内完全混合，体积恒定。每隔 0.5 min 用上一步的浓度 C、温度 T 和冷却强度 u 做一次欧拉更新。浓度单位为 mol/L，温度单位为 °C。</p>
+<code class="formula">ΔC = 0.5 × [0.1(Cᵢₙ − C) − 0.1C]<br>ΔT = 0.5 × [0.1(Tᵢₙ − T) + 2C − 0.05u(T − 30)]</code>
+<p>假设窄温区内反应速率常数不变，冷却只改变釜温。两条路线的浓度相同。探头每次读取滚动控制下的模拟釜温并叠加噪声，固定计划不读取探头。起点按已知稳态初始化。每个工况都使用种子 18。</p>
+<p>未来四步分成两段，每段从 0.5、0.75、1、1.25、1.5 中选一个冷却强度。将四步预测温差的平方与冷却改变量平方的 0.25 倍逐步相加，选择总和最小的方案。固定计划始终沿用初始稳态的强度 1。滚动控制每次只执行第一步，收到下一次读数再计算。</p>
+<p>最大温差取全程相对 50 °C 的最大绝对偏差。平均绝对温差取第 1 至 40 步的平均值。导出的表格包含 41 个时刻，最后一行不再下发冷却指令。</p>
+</details>
+<footer>G18 反应器案例组　·　教学模拟，未连接实体设备。参数仅用于本章算例。<span id="status" role="status"></span></footer>
+</div>
+<script id="simulator">
+// 与 code/ch18_exercises/cstr/simulate.py 的字段与时序一致。
+const FIELDS=['min','feed_C','feed_mol_L','c_mol_L','fixed_C','rolling_C','sensor_C','prior_C','estimate_C','gain','u_fixed','u_rolling'];
+const levels=[.5,.75,1,1.25,1.5];
+function step(c,t,u,feed=50,cin=1){
+  return [c+.5*(.1*(cin-c)-.1*c), t+.5*(.1*(feed-t)+2*c-.05*u*(t-30))];
+}
+function plan(c,t,last,cin){
+  let best=Infinity,choice=1;
+  for(const a of levels) for(const b of levels){
+    let C=c,T=t,prev=last,J=0;
+    for(const u of [a,a,b,b]){
+      [C,T]=step(C,T,u,50,cin);
+      J+=(T-50)**2+.25*(u-prev)**2;
+      prev=u;
+    }
+    if(J<best-1e-12){best=J; choice=a;}
+  }
+  return choice;
+}
+function simulate(delta=4,sigma=.3,seed=18,enrichment=0){
+  const uniform=()=> (seed=(16807*seed)%2147483647)/2147483647;
+  const noise=()=> Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+  let c=.5,fixed=50,t=50,prior=50,y=50,est=50,K=null,p=0,last=1;
+  const baseline=plan(c,50,1,1),rows=[];
+  for(let i=0;i<=40;i++){
+    const pulse=i>=10&&i<30,feed=50+(pulse?delta:0),cin=1+(pulse?enrichment:0);
+    const u=i===40?null:plan(c,est,last,cin);
+    rows.push([i/2,feed,cin,c,fixed,t,y,prior,est,K,i===40?null:baseline,u]);
+    if(i===40) break;
+    fixed=step(c,fixed,baseline,feed,cin)[1];
+    prior=step(c,est,u,50,cin)[1];
+    [c,t]=step(c,t,u,feed,cin);
+    y=t+sigma*noise();
+    const pm=(1-.5*(.1+.05*u))**2*p+.04;
+    K=pm/(pm+sigma**2);
+    est=prior+K*(y-prior); p=(1-K)*pm; last=u;
+  }
+  return rows;
+}
+function csvText(rows){
+  return [FIELDS.join(','),...rows.map(r=>r.map(x=>x===null?'':x.toFixed(8)).join(','))].join('\n')+'\n';
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('.tabs button')],presets=[...document.querySelectorAll('.presets button')];
+const inputs=['delta','sigma','enrich'].map($);
+const scenarios=[[4,.3,0],[0,1.2,0],[0,.3,.4]];
+const green='#007667',orange='#b45625',blue='#42689a',gray='#75888c';
+const views=[
+  [[4,'固定计划',orange,'7 4'],[5,'滚动控制',green],[null,'目标温度',gray,'2 4']],
+  [[6,'探头读数',gray,'2 4'],[5,'模拟釜温',green],[8,'估计温度',blue,'7 3']],
+  [[10,'固定计划',orange,'7 4'],[11,'滚动控制',green]],
+  [[2,'进料浓度',blue,'7 4'],[3,'釜内浓度',green]]
+];
+let mode=0,rows=[],left=0,span=1;
+function val(x,n=2){return x===null?'—':x.toFixed(n)}
+function plot(){
+  const svg=$('plot'),w=svg.clientWidth,h=svg.clientHeight;
+  if(w<100) return;
+  left=w<470?39:49;span=w-left-18;
+  const idx=Number($('time').value)*2,series=views[mode];
+  const xx=i=>left+span*i/40,point=(i,col)=>col===null?50:rows[i][col];
+  let list=series.flatMap(([col])=>rows.map((_,i)=>point(i,col))).filter(x=>x!==null);
+  let low=Math.min(...list),high=Math.max(...list);
+  if(mode<2){low=Math.min(49.65,low);high=Math.max(50.35,high)}
+  if(mode===2){low=.5; high=1.5}
+  const raw=(high-low)/4;
+  const stepSize=[.2,.25,.5,1,1.5,2,2.5,3,4,5,10].find(x=>x>=raw)||10;
+  let lo=Math.floor(low/stepSize)*stepSize,hi=Math.ceil(high/stepSize)*stepSize;
+  if(mode===2){lo=.5;hi=1.5}
+  if(mode===3){lo=.25;hi=1.5}
+  const yy=v=>h-30-(v-lo)*(h-62)/(hi-lo),unit=['°C','°C','u','mol/L'][mode];
+  let html='<g fill="#536a70" font-size="12" font-family="inherit">';
+  html+='<rect x="'+xx(10)+'" y="23" width="'+(span*.5)+'" height="'+(h-48)+'" fill="#eff7f4"/>';
+  html+='<text x="2" y="15">'+unit+'</text><text x="'+xx(20)+'" y="15" fill="#35766e" text-anchor="middle">'+(+$('delta').value||+$('enrich').value?'进料变化期间':'进料保持不变')+'</text>';
+  for(let v=lo;v<=hi+.0001;v+=stepSize){
+    const y=yy(v),digits=mode>=2||stepSize===.25?2:1;
+    html+='<line x1="'+left+'" y1="'+y+'" x2="'+xx(40)+'" y2="'+y+'" stroke="#dce6e3"/><text x="'+(left-7)+'" text-anchor="end" y="'+(y+4)+'">'+v.toFixed(digits)+'</text>';
+  }
+  for(let i=0;i<=40;i+=10)html+='<text x="'+xx(i)+'" y="'+(h-7)+'" text-anchor="middle">'+i/2+'</text>';
+  html+='<text x="'+(xx(35))+'" y="'+(h-7)+'" text-anchor="middle">min</text>';
+  for(const [col,,color,dash] of series){
+    let path='';
+    for(let i=0;i<=40;i++){
+      const v=point(i,col);
+      if(mode===2||col===2){
+        if(i>0)path+='H'+xx(i);
+        if(v!==null&&i<40)path+=i?'V'+yy(v):'M'+xx(0)+' '+yy(v);
+      }else path+=(i?'L':'M')+xx(i)+' '+yy(v);
+    }
+    html+='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(col===null?1.4:2.4)+'" stroke-linejoin="round" stroke-dasharray="'+(dash||'none')+'"/>';
+  }
+  html+='<path d="M'+xx(idx)+' 23V'+(h-25)+'" stroke="#52716e" stroke-width="1.1"/>';
+  for(const [col,,color] of series){
+    const v=point(idx,col);
+    if(col!==null&&v!==null)html+='<circle cx="'+xx(idx)+'" cy="'+yy(v)+'" r="4.4" fill="'+color+'" stroke="white" stroke-width="1.7"/>';
+  }
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.innerHTML=html+'</g>';
+  $('legend').innerHTML=series.map(([,name,color,dash])=>'<span><i style="border-top:2px '+(dash?(dash==='2 4'?'dotted':'dashed'):'solid')+' '+color+'"></i>'+name+'</span>').join('');
+}
+function read(){
+  const i=+$('time').value*2,r=rows[i],time=val(r[0],1);
+  $('timeOut').textContent=time+' min';
+  $('prev').disabled=i===0;$('next').disabled=i===40;
+  const columns=[
+    [['固定釜温',4],['滚动釜温',5],['估计温度',8],['下步冷却 u',11]],
+    [['预测温度',7],['探头读数',6],['估计温度',8],['测量权重 K',9]],
+    [['固定计划 u',10],['滚动控制 u',11],['估计温度',8],['模拟釜温',5]],
+    [['进料浓度',2],['釜内浓度',3],['进料温度',1],['模拟釜温',5]]
+  ][mode];
+  $('readings').innerHTML=columns.map(([label,j])=>'<div><small>'+label+(j===2||j===3?' · mol/L':j<9?' · °C':'')+'</small><b>'+val(r[j],j===3||j===9?3:2)+'</b></div>').join('');
+  const equation=i?'温度更新　'+val(r[7],3)+' + '+val(r[9],3)+' × ('+val(r[6],3)+' − '+val(r[7],3)+') ≈ '+val(r[8],3)+' °C。':'初始温度设为 50 °C，第一条带噪声的读数出现在 0.5 min。';
+  $('worked').textContent='第 '+time+' 分钟。'+equation;
+  let action=i===40?'仿真结束，末行没有新的冷却指令。':'接下来 30 秒，'+(i&&r[11]!==rows[i-1][11]?'冷却强度从 '+val(rows[i-1][11])+' 调到 '+val(r[11])+'。':'冷却强度维持在 '+val(r[11])+'。');
+  $('explain').textContent=mode===3?'反应速率常数固定。进料浓度从入口传到釜内需要时间，两种冷却方案得到同一条浓度曲线。':mode===1?equation+action:'此时进料温度为 '+val(r[1],1)+' °C，探头读数为 '+val(r[6])+' °C。'+action;
+  plot();
+}
+function show(which){
+  mode=which;
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  read();
+}
+function run(){
+  const [d,s,e]=inputs.map(x=>+x.value);
+  $('deltaOut').textContent=(d>0?'+':'')+val(d,1)+' °C';
+  $('sigmaOut').textContent=val(s,1)+' °C';
+  $('enrichOut').textContent=val(e)+' mol/L';
+  rows=simulate(d,s,18,e);
+  presets.forEach((b,i)=>b.setAttribute('aria-pressed',scenarios[i].every((n,j)=>n===+inputs[j].value)));
+  const peak=j=>Math.max(...rows.map(r=>Math.abs(r[j]-50)));
+  const a=peak(4),b=peak(5);
+  $('peakA').textContent=val(a);$('peakB').textContent=val(b);
+  $('avg').textContent=val(rows.slice(1).reduce((acc,r)=>acc+Math.abs(r[5]-50),0)/40);
+  $('insight').textContent=(Math.abs(a-b)<.005?'两条路线的最大温差相近。':a>b?'滚动控制的最大温差小了 '+val(a-b)+' °C。':'固定计划的最大温差小了 '+val(b-a)+' °C。')+
+    (!d&&!e?(s?'进料没有变化。留意探头噪声有没有引起多余的冷却动作。':'此时系统保持初始稳态。'):e?'增浓会增加反应放热。比较进料和釜内浓度的响应速度。':'切到测温与估计，比较探头读数和估计温度在第 5 分钟后的变化。');
+  $('status').textContent='';
+  read();
+}
+function choose(i){
+  inputs.forEach((x,j)=>x.value=scenarios[i][j]);
+  $('time').value=7;run();show([0,1,3][i]);
+}
+presets.forEach((b,i)=>b.onclick=()=>choose(i));
+tabs.forEach((b,i)=>b.onclick=()=>show(i));
+inputs.forEach(x=>x.oninput=run);
+$('reset').onclick=()=>choose(0);
+$('time').oninput=read;
+$('prev').onclick=()=>{$('time').stepDown();read()};
+$('next').onclick=()=>{$('time').stepUp();read()};
+$('plot').onclick=e=>{
+  const x=e.clientX-$('plot').getBoundingClientRect().left;
+  $('time').value=Math.max(0,Math.min(40,Math.round((x-left)/span*40)))/2;read();
+};
+$('export').onclick=()=>{
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csvText(rows)],{type:'text/csv;charset=utf-8'}));
+  a.href=url;a.download='cstr_'+inputs.map(x=>x.value).join('_')+'_seed18.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  $('status').textContent=' 已生成 41 行轨迹数据。';
+};
+window.addEventListener('resize',plot);run();
+</script>
+</body>
+</html>
