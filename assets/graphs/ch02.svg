@@ -1,11 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
-<defs><style>.t{font-family:'Noto Sans CJK SC','PingFang SC',sans-serif;fill:#172033}.h{font-size:34px;font-weight:700}.n{font-size:24px;font-weight:650}.s{font-size:19px}.b{fill:#f7fafc;stroke:#315b7d;stroke-width:2}.a{stroke:#315b7d;stroke-width:3;fill:none;marker-end:url(#m)}</style><marker id="m" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b7d"/></marker></defs>
-<rect width="1200" height="720" fill="#fff"/><text x="60" y="65" class="t h">第2章　化学数据：数值必须保留测量语境</text>
-<rect x="55" y="120" width="250" height="150" rx="16" class="b"/><text x="180" y="160" text-anchor="middle" class="t n">原始测量对象</text><text x="180" y="198" text-anchor="middle" class="t s">强度＋坐标轴</text><text x="180" y="230" text-anchor="middle" class="t s">样品身份＋元数据</text>
-<rect x="365" y="120" width="250" height="150" rx="16" class="b"/><text x="490" y="160" text-anchor="middle" class="t n">质量审计</text><text x="490" y="198" text-anchor="middle" class="t s">缺失、饱和、坏点</text><text x="490" y="230" text-anchor="middle" class="t s">重复与误差层级</text>
-<rect x="675" y="120" width="250" height="150" rx="16" class="b"/><text x="800" y="160" text-anchor="middle" class="t n">任务化划分</text><text x="800" y="198" text-anchor="middle" class="t s">样品/批次/时间/仪器</text><text x="800" y="230" text-anchor="middle" class="t s">训练、验证、测试</text>
-<rect x="365" y="360" width="250" height="170" rx="16" class="b"/><text x="490" y="400" text-anchor="middle" class="t n">机制化预处理</text><text x="490" y="438" text-anchor="middle" class="t s">基线、对齐、SNV/MSC</text><text x="490" y="470" text-anchor="middle" class="t s">平滑与导数</text><text x="490" y="502" text-anchor="middle" class="t s">只在训练折拟合</text>
-<rect x="675" y="360" width="250" height="170" rx="16" class="b"/><text x="800" y="400" text-anchor="middle" class="t n">诊断与矩阵输出</text><text x="800" y="438" text-anchor="middle" class="t s">原始图、残差图、批次图</text><text x="800" y="470" text-anchor="middle" class="t s">X / y / groups</text><text x="800" y="502" text-anchor="middle" class="t s">处理参数与质量标记</text>
-<path d="M305 195H365M615 195H675M800 270V360M675 445H615" class="a"/><path d="M490 360V300H180V270" class="a"/>
-<text x="60" y="635" class="t n">判据：</text><text x="150" y="635" class="t s">每一步都应回答“删除了哪种变化、保留了哪种化学信息、参数由哪部分数据估计”。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">第2章　从实验记录到建模矩阵</title>
+  <desc id="desc">从原始测量对象出发，检查数据质量，按任务划分独立样品，再拟合预处理参数。比较处理前后的信号，输出建模矩阵。诊断发现信息损失时，回查原始记录。</desc>
+  <defs>
+    <style>
+      text {font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif;fill:#172033}
+      .heading {font-size:34px;font-weight:700}
+      .name {font-size:26px;font-weight:700;fill:#204b6e}
+      .detail {font-size:22px}
+      .box {fill:#f7fafc;stroke:#315b7d;stroke-width:2}
+      .arrow {stroke:#315b7d;stroke-width:3;fill:none;marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0 0L0 6L9 3Z" fill="#315b7d"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="780" fill="#fff"/>
+  <text x="55" y="66" class="heading">第2章　从实验记录到建模矩阵</text>
+  <g id="workflow" text-anchor="middle">
+    <g id="measure" transform="translate(55 113)">
+      <rect width="318" height="200" rx="16" class="box"/>
+      <text x="159" y="48" class="name">原始测量对象</text>
+      <text x="159" y="93" class="detail">信号强度与坐标轴</text>
+      <text x="159" y="129" class="detail">样品编号与测量条件</text>
+      <text x="159" y="165" class="detail">记录单位和仪器参数</text>
+    </g>
+    <g id="audit" transform="translate(441 113)">
+      <rect width="318" height="200" rx="16" class="box"/>
+      <text x="159" y="48" class="name">质量审计</text>
+      <text x="159" y="93" class="detail">检查缺失、饱和与坏点</text>
+      <text x="159" y="129" class="detail">区分样品与重复测量</text>
+      <text x="159" y="165" class="detail">判断误差来自哪一层</text>
+    </g>
+    <g id="split" transform="translate(827 113)">
+      <rect width="318" height="200" rx="16" class="box"/>
+      <text x="159" y="48" class="name">划分数据集</text>
+      <text x="159" y="93" class="detail">按样品、批次、时间或仪器</text>
+      <text x="159" y="129" class="detail">划分训练集、验证集和测试集</text>
+      <text x="159" y="165" class="detail">同一样品的记录留在一组</text>
+    </g>
+    <g id="preprocess" transform="translate(827 374)">
+      <rect width="318" height="200" rx="16" class="box"/>
+      <text x="159" y="48" class="name">信号预处理</text>
+      <text x="159" y="93" class="detail">基线校正、对齐、SNV/MSC</text>
+      <text x="159" y="129" class="detail">平滑与导数</text>
+      <text x="159" y="165" class="detail">用训练集估计共享参数</text>
+    </g>
+    <g id="check" transform="translate(441 374)">
+      <rect width="318" height="200" rx="16" class="box"/>
+      <text x="159" y="48" class="name">诊断图</text>
+      <text x="159" y="93" class="detail">比较原始信号与处理结果</text>
+      <text x="159" y="129" class="detail">用残差图和批次图查偏差</text>
+      <text x="159" y="165" class="detail">异常时回查原始记录</text>
+    </g>
+    <g id="export" transform="translate(55 374)">
+      <rect width="318" height="200" rx="16" class="box"/>
+      <text x="159" y="48" class="name">矩阵输出</text>
+      <text x="159" y="93" class="detail">特征 X 与目标 y</text>
+      <text x="159" y="129" class="detail">分组标识 groups</text>
+      <text x="159" y="165" class="detail">保存处理参数和质量标记</text>
+    </g>
+  </g>
+  <g id="sequence">
+    <path class="arrow" d="M373 213H435"/>
+    <path class="arrow" d="M759 213H821"/>
+    <path class="arrow" d="M986 313V368"/>
+    <path class="arrow" d="M827 474H765"/>
+    <path class="arrow" d="M441 474H379"/>
+    <path class="arrow" stroke-dasharray="7 6" d="M600 374V344H214V319"/>
+  </g>
+  <g id="roi-example">
+    <path d="M55 616H1145" stroke="#315b7d" stroke-width="2"/>
+    <text x="55" y="665" class="name">双峰图示例</text>
+    <text x="242" y="665" class="detail">固定在同一行取样。平滑宽度为 24 像素时，红通道的峰谷差由 255 降到约 39。</text>
+    <text x="242" y="716" class="detail">用训练图估计各通道的均值和标准差，验证图和测试图沿用同一套参数。</text>
+  </g>
 </svg>
