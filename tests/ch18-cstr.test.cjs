@@ -64,3 +64,70 @@ test('物料衡算、状态更新、控制档位和观测因果性',()=>{
   assert.ok(noiseOnly.every(r=>r[4]===50));
   assert.ok(noiseOnly.some(r=>r[5]!==50));
 });
+
+// 直接执行实验页的两个脚本。用最小 DOM 代替浏览器，检查实际事件回调产生的文字和 SVG。
+function laboratory(){
+  const element=()=>({value:'',textContent:'',innerHTML:'',setAttribute(k,v){this[k]=String(v)}});
+  const nodes=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],element()]));
+  for(const m of html.matchAll(/<input [^>]*id="([^"]+)"[^>]*value="([^"]+)"/g))nodes[m[1]].value=m[2];
+  Object.assign(nodes.plot,{clientWidth:720,clientHeight:280});
+  const tabs=Array.from({length:4},element),presets=Array.from({length:3},element);
+  const document={
+    getElementById:id=>nodes[id],
+    querySelectorAll:selector=>({'.tabs button':tabs,'.presets button':presets})[selector]
+  };
+  const ctx=vm.createContext({document,window:{addEventListener(){}}});
+  for(const m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))vm.runInContext(m[1],ctx);
+  function change(id,value){nodes[id].value=String(value);nodes[id].oninput()}
+  return {nodes,tabs,presets,change};
+}
+
+test('页首与四个视图共用进料条件，手动调节和重置都能恢复底色',()=>{
+  const {nodes:n,tabs,presets,change}=laboratory();
+  function check(text,changed){
+    assert.ok(n.feedNote.textContent.includes(text));
+    for(const tab of tabs){
+      tab.onclick();
+      assert.equal(n.plot.innerHTML.includes('id="feedWindow"'),changed);
+      assert.ok(n.plot.innerHTML.includes(changed?'进料变化期间':'进料保持不变'));
+    }
+  }
+  check('改变进料温度，',true);
+  presets[1].onclick();check('进料全程不变',false);
+  presets[2].onclick();check('改变进料浓度',true);
+  change('delta',-2);check('温度和浓度',true);
+  change('enrich',0);check('改变进料温度，',true);
+  change('delta',0);check('进料全程不变',false);
+  n.reset.onclick();check('改变进料温度，',true);
+  assert.equal(n.timeOut.textContent,'7.0 min');
+});
+
+test('仅有噪声时定位到首次调档，关闭噪声后读数与模拟釜温一致',()=>{
+  const {nodes:n,presets,change}=laboratory();
+  presets[1].onclick();
+  assert.equal(n.timeOut.textContent,'4.5 min');
+  assert.match(n.explain.textContent,/50\.00 °C.*51\.73 °C.*50\.16 °C.*1\.00 调到 1\.25.*5\.0 分钟.*49\.875 °C/);
+  const noise=simulate(0,1.2);
+  assert.equal(noise.find(r=>r[11]!==1)[0],4.5);
+  assert.equal(noise[10][5],49.875);
+  change('time',5);assert.doesNotMatch(n.explain.textContent,/51\.73/);
+  change('sigma',0);change('time',4.5);
+  assert.match(n.sensorNote.textContent,/噪声已关闭/);
+  assert.match(n.explain.textContent,/维持在 1\.00/);
+  assert.equal(n.peakB.textContent,'0.00');
+  change('time',0);assert.doesNotMatch(n.worked.textContent,/带噪声/);
+  change('time',20);assert.match(n.explain.textContent,/没有新的冷却指令/);
+  n.reset.onclick();assert.match(n.sensorNote.textContent,/0\.30 °C/);
+});
+
+test('第 6.5 分钟测量权重下降，修正量绝对值却增大',()=>{
+  const {nodes:n,tabs,change}=laboratory();
+  tabs[1].onclick();change('time',6.5);
+  assert.match(n.explain.textContent,/-0\.13515.*0\.45453.*-0\.06143/);
+  change('sigma',1.2);
+  assert.match(n.explain.textContent,/-1\.56294.*0\.10444.*-0\.16323/);
+  for(const sigma of [.3,1.2]){
+    const row=simulate(4,sigma)[13];
+    assert.ok(Math.abs((row[8]-row[7])-row[9]*(row[6]-row[7]))<1e-12);
+  }
+});
