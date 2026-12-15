@@ -21,7 +21,7 @@
 
 ![红外与拉曼的测量路径及三种融合位置](../assets/graphs/ch13-ir-raman.svg)
 
-**图 1　同一样本的两条测量路径与三种融合位置。** 自绘，融合分类参照 [2]。每行表示一种测量。横向箭头表示从信号 X 到特征 T，再到单模态预测 ŷ。竖向虚线连接两路同类型输入，表示融合需核对它们是否对应同一对象。下方箭头标出可选择的融合位置。各层级是分别比较的候选方案。仅当对应关系、采样状态与质量符合任务要求时，才能把两路结果作为同一对象的联合证据。
+**图 1　同一样本的两条测量路径与三种融合位置。** 自绘，融合分类参照 [2]。每行表示一种测量。横向箭头表示从信号 X 到特征 T，再到单模态预测 ŷ。下标 i 表示红外，r 表示拉曼。竖向虚线连接两路同类型输入，表示融合需核对它们是否对应同一对象。下方箭头标出可选择的融合位置。各层级是分别比较的候选方案。仅当对应关系、采样状态与质量符合任务要求时，才能把两路结果作为同一对象的联合证据。
 
 ## 13.A.1 从分析对象定义模态
 
@@ -56,11 +56,11 @@
 
 | 层级 | 输入与流程 | 对齐、尺度与预处理 | 适用条件与实现代价 | 主要风险 |
 |---|---|---|---|---|
-| 数据级（早期） | 各自预处理后拼接两块整谱变量，再用 PLS 等方法拟合 | 配对行必须一致。每块检查自己的波数网格、背景、量纲和块权重 | 保留细节。拼接易实现，有效配对样本偏少时，高维模型与参数选择更难验证 | 高维块、噪声背景或冗余峰可能支配建模 |
-| 特征级（中间） | 分别提取峰面积、峰比、主成分或 PLS 得分，再拼接建模 | 逐样本配对。各块特征要检查尺度，提取器在训练折拟合 | 降维后可作为本科项目的小样本候选。需说明为何选峰或选潜变量，实现难度中等 | PCA 优先保留方差，可能舍弃低方差但与目标有关的信号。监督选峰若跨集合会泄漏 |
-| 决策级（后期） | 各模态单独建模，再组合回归值、校准概率或投票 | 单模态训练可各用有标签的样品。同一对象的输出才能合并，学习组合权重还需共同校准对象 | 便于替换仪器或设置回退。平均易实现，校准、组合验证及维护多个模型更费工 | 可能损失跨模态细节。未经校准的置信度可能使较弱模型权重过高 |
+| 数据级 | 各自预处理后拼接两块整谱变量，再用 PLS 等方法拟合 | 配对行必须一致。每块检查自己的波数网格、背景、量纲和块权重 | 保留细节。拼接易实现，有效配对样本偏少时，高维模型与参数选择更难验证 | 高维块、噪声背景或冗余峰可能支配建模 |
+| 特征级 | 分别提取峰面积、峰比、主成分或 PLS 得分，再拼接建模 | 逐样本配对。各块特征要检查尺度，提取器在训练折拟合 | 降维后可作为本科项目的小样本候选。需说明为何选峰或选潜变量，实现难度中等 | PCA 优先保留方差，可能舍弃低方差但与目标有关的信号。监督选峰若跨集合会泄漏 |
+| 决策级 | 各模态单独建模，再组合回归值、校准概率或投票 | 单模态训练可各用有标签的样品。同一对象的输出才能合并，学习组合权重还需共同校准对象 | 便于替换仪器或设置回退。平均易实现，校准、组合验证及维护多个模型更费工 | 可能损失跨模态细节。未经校准的置信度可能使较弱模型权重过高 |
 
-上表依据化学计量学中的融合分层整理。数据需求是相对判断，受目标复杂度、有效维度、独立制样组数和批次覆盖影响。[2,4]
+本表按化学计量学文献中被合并的对象区分层级，即信号、特征和预测值。第 13.2 节按模型中的合并时点分层，把预先算好峰面积再拼接也归入早期融合。这个操作在本表属于特征级。阅读论文时，先确认作者把什么量送入联合模型，再比较方法。样本需求取决于目标复杂度、有效维度、独立制样组数和批次覆盖。[2,4,10]
 
 **同一任务的三条路径。** 对掺假比例，数据级把预处理后的两套光谱横向拼接，特征级可分别提取两组潜变量后拼接，决策级则分别估计同一比例再加权。最简的决策级回归可以写作 ŷ = w × ŷᵢ + (1 − w) × ŷᵣ。权重 w 由独立校准集或训练集折外预测估计，最终测试集用来检验已固定的组合。
 
@@ -72,7 +72,7 @@
 |---|---|---|
 | 样本错配 | 光谱行数相同就按顺序拼接，偶然联系被模型利用 | 核对样本键、分样、时间和重复记录，统计未匹配或多重匹配 |
 | 批次或仪器混杂 | 品牌只在特定日期采集，模型从漂移推断品牌 | 按批次或仪器留出，检验跨批表现。完全混杂时需补足跨批交叉覆盖 |
-| 尺度与维度失衡 | 高量纲或变量多的模态支配模型 | 在训练折比较逐列和块级缩放，检查模态消融 |
+| 尺度与维度失衡 | 数值尺度大或变量多的模态支配模型 | 在训练折比较逐列和块级缩放，检查模态消融 |
 | 噪声与冗余叠加 | 两台仪器共同响应环境变化，重复证据让模型过于自信 | 核查空白、重复性、两模型残差相关与误差方向 |
 | 数据泄漏 | 同源样本的扫描跨训练和测试，或用全部数据预先选峰 | 先按物理样本或母样分组划分，数据驱动的预处理和调参均在训练折完成 |
 | 选择性缺失 | 易失效的配方从完整子集中消失，完整子集表现偏乐观 | 记录缺失原因，按配方、质量和批次统计缺失率、误差及覆盖率 |
@@ -131,7 +131,7 @@ Lösel 等用傅里叶变换近红外（FT-NIR）和空间偏移拉曼（SORS）
 
 ### 13.A.6.3 数据可用性与本作业范围
 
-**本作业实际运行的数据检查。** 食用油公开存档 [13] 同时提供 FTIR 和拉曼。原论文的仪器与样品段说明了样品和重复测量 [12]。下载文件与 Zenodo 公布的 MD5 一致。解包实际得到 4 个 XLSX 工作簿。用 <a href="./code/ch13_exercises/audit_olive.py" download>谱标题核查脚本</a> 读取每个首张表的第一列，跳过表头和空值，仅去除两端空白，再统计完全相同的标题。
+**本作业实际运行的数据检查。** 食用油公开存档 [13] 同时提供 FTIR 和拉曼。原论文的仪器与样品段说明了样品和重复测量 [12]。下载文件与 Zenodo 公布的 MD5 一致。存档说明写作 CSV，实际解包得到 4 个 XLSX 工作簿。用 <a href="./code/ch13_exercises/audit_olive.py" download>谱标题核查脚本</a> 读取每个首张表的第一列，跳过表头和空值，仅去除两端空白，再统计完全相同的标题。
 
 | 子研究 | FTIR 记录数（不同标题数） | Raman 记录数（不同标题数） | 完全相同的标题数 |
 |---|---:|---:|---:|
@@ -144,7 +144,7 @@ Lösel 等用傅里叶变换近红外（FT-NIR）和空间偏移拉曼（SORS）
 
 ## 13.A.7 前沿更新与本章小结
 
-<a href="#/resources/annual/2026-2027/references/ch13-ir-raman">2026–2027 学年前沿更新卡</a> 以缺失模态综述为依据，将训练和部署阶段的缺失分开组织。它对本章的hus实际改变是：评估应按可用模态组合和批次报告，不能只看完整样本的总体误差。较早的 ModDrop 原始研究在手势任务中尝试训练时遮挡输入通道，Ma 等的图文研究发现缺失鲁棒性随任务和融合方式变化。这些研究提供方法线索，迁移到光谱仍需用真实缺失、独立批次和单模态基线检查。[5–6,11]
+<a href="#/resources/annual/2026-2027/references/ch13-ir-raman">2026–2027 学年前沿更新卡</a> 以缺失模态综述为依据，区分训练阶段与部署阶段的缺失。据此，本章将评估对象从模态齐全的样本扩展到全部待测样本，按可用模态组合和批次分别报告结果。较早的 ModDrop 原始研究在手势任务中尝试训练时遮挡输入通道，Ma 等的图文研究发现缺失鲁棒性随任务和融合方式变化。这些研究提供方法线索，迁移到光谱仍需用真实缺失、独立批次和单模态基线检查。[5–6,11]
 
 共享表示可以把同一对象的谱图、结构或图像映射到邻近位置，用于检索或辅助判别。训练时应检查错配、同一结构被误作负样本和仪器批次捷径。知识增强可以用选择定则和谱带归属核查候选解释，并区分测量证据与模型生成的结果。[1,3,10]
 
@@ -160,7 +160,7 @@ Lösel 等用傅里叶变换近红外（FT-NIR）和空间偏移拉曼（SORS）
 | 选择错配与批次差异，再确认配对 | 从核对样本转为跨批验证 | 为什么配对正确也无法排除批次捷径？ |
 | 选择预测缺拉曼，再把两种模态均设为不可用 | 从检查红外回退转为暂缓判断 | 哪些验证证据支持红外模型输出？ |
 
-交互输出是可追踪的教学规则，三个操作展示策略变化。页面不训练模型，不输出实验性能。
+这三组操作用四个预设情境展示策略变化。再把“只有红外”改成“只有拉曼”，说明原先的红外验证记录为什么不能直接支持这次回退。页面只执行明示的教学规则，不训练模型，也不输出实验性能。
 
 ## 思考题与计算题
 
@@ -175,17 +175,15 @@ Lösel 等用傅里叶变换近红外（FT-NIR）和空间偏移拉曼（SORS）
 2. Azcarate SM, Ríos-Reina R, Amigo JM, Goicoechea HC. Data handling in data fusion: methodologies and applications. TrAC Trends in Analytical Chemistry, 2021, 143, 116355. [DOI](https://doi.org/10.1016/j.trac.2021.116355)
 3. Nakamoto K. Infrared and Raman Spectra of Inorganic and Coordination Compounds, Part A: Theory and Applications in Inorganic Chemistry. 6th ed. Wiley, 2009. 第 1 章选读。 [出版社](https://catalogimages.wiley.com/images/db/pdf/9780471743392.excerpt.pdf)
 4. Li Y, Huang Y, Xia J, Xiong Y, Min S. Quantitative analysis of honey adulteration by spectrum analysis combined with several high-level data fusion strategies. Vibrational Spectroscopy, 2020, 108, 103060. [DOI](https://doi.org/10.1016/j.vibspec.2020.103060) · [出版社预览](https://www.sciencedirect.com/science/article/pii/S0924203120300631)
-5. Ma M, Ren J, Zhao L, Testuggine D, Peng X. Are Multimodal Transformers Robust to Missing Modality? CVPR, 2022, 18177–18186. DOI 10.1109/CVPR52688.2022.01764. [会议全文](https://openaccess.thecvf.com/content/CVPR2022/papers/Ma_Are_Multimodal_Transformers_Robust_to_Missing_Modality_CVPR_2022_paper.pdf)
+5. Ma M, Ren J, Zhao L, Testuggine D, Peng X. Are Multimodal Transformers Robust to Missing Modality? CVPR, 2022, 18156–18165（IEEE 版页码）. [DOI](https://doi.org/10.1109/CVPR52688.2022.01764) · [会议全文](https://openaccess.thecvf.com/content/CVPR2022/papers/Ma_Are_Multimodal_Transformers_Robust_to_Missing_Modality_CVPR_2022_paper.pdf)
 6. Wu R, Wang H, Chen HT, Carneiro G. Deep Multimodal Learning with Missing Modality: A Survey. Transactions on Machine Learning Research, 2026. [期刊记录](https://openreview.net/forum?id=tc7RFcx4hT) · [作者稿](https://arxiv.org/abs/2409.07825)
 7. Lösel H, Shakiba N, Bachmann R, Wenck S, Le Tan P, Creydt M, Seifert S, Hackl T, Fischer M. Rapid testing in the food industry: the potential of Fourier transform near-infrared (FT-NIR) spectroscopy and spatially offset Raman spectroscopy (SORS) to detect raw material defects in hazelnuts (Corylus avellana L.). Food Analytical Methods, 2024, 17, 486–497. [出版社全文](https://link.springer.com/article/10.1007/s12161-024-02578-w)
 8. Alberts M, Schilter O, Zipoli F, Hartrampf N, Laino T. Unraveling Molecular Structure: A Multimodal Spectroscopic Dataset for Chemistry. NeurIPS Datasets and Benchmarks, 2024. [数据项目页及完整引文](https://rxn4chemistry.github.io/multimodal-spectroscopic-dataset/)
 9. Celestian A (data curator). Raman Databases for RamanLab software. Zenodo 数据存档，2025. [存档元数据](https://doi.org/10.5281/zenodo.15717961)
-10. 《智能分析化学》课程教材编写组. 第13章 多模态基础模型与知识增强分析. 课程在线教材，2026 年 11 月查阅. [章节源文](https://github.com/Oaham725/intelligent-analytical-chemistry/blob/main/docs/ch13.md)
+10. 《智能分析化学》课程教材编写组. 第13章 多模态基础模型与知识增强分析. 课程在线教材，2026 年 12 月 15 日复核. [章节源文](https://github.com/Oaham725/intelligent-analytical-chemistry/blob/main/docs/ch13.md)
 11. Neverova N, Wolf C, Taylor GW, Nebout F. ModDrop: Adaptive Multi-Modal Gesture Recognition. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2016, 38(8), 1692–1706. [DOI](https://doi.org/10.1109/TPAMI.2015.2461544) · [作者稿](https://arxiv.org/abs/1501.00102)
 12. Jiménez-Carvelo AM, Osorio MT, Koidis A, González-Casado A, Cuadros-Rodríguez L. Chemometric classification and quantification of olive oil in blends with any edible vegetable oils using FTIR-ATR and Raman spectroscopy. LWT, 2017, 86, 174–184. [DOI](https://doi.org/10.1016/j.lwt.2017.07.050) · [机构库作者稿](https://pure.qub.ac.uk/files/138088993/ms_LWT_D_17_00528R1_CLEAN.pdf)
-13. Jiménez-Carvelo AM（数据整理者）. Chemometric classification and quantification of olive oil in blends with any edible vegetable oils using FTIR-ATR and Raman spectroscopy. Zenodo 数据存档，2025. [数据 DOI](https://doi.org/10.5281/zenodo.14651816)
-
-
+13. Jiménez-Carvelo AM（数据整理者）. Chemometric classification and quantification of olive oil in blends with any edible vegetable oils using FTIR-ATR and Raman spectroscopy. Zenodo 数据集，2017（记录创建于 2025 年）. [数据 DOI](https://doi.org/10.5281/zenodo.14651816)
 14. Lösel H（联系人）. Vibrational spectroscopy for food analysis: Detection of storage-induced changes in hazelnuts (Corylus avellana L.) using low-resolution Fourier transform near-infrared (FT-NIR) spectroscopy and spatially offset Raman spectroscopy (SORS). Zenodo 数据存档，2023. [数据 DOI](https://doi.org/10.5281/zenodo.10059052)
 
 ## 年度课程资源、传承题与更新引文

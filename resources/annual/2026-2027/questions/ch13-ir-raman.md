@@ -25,3 +25,5 @@
 **常见扣分点**　把扫描数当独立样本数。用相同标签代替样本配对。只比较完整样本上的平均误差。把插补谱归为实测证据。
 
 **来源与数据说明**　题干是教学情境，未提供虚构光谱、数值或准确率。应用背景来自 [蜂蜜糖浆定量原始论文](https://doi.org/10.1016/j.vibspec.2020.103060)。训练与预测缺失的区分参照 [Wu 等的综述](https://arxiv.org/abs/2409.07825)。
+
+**配套练习与贡献**　本题可独立作答，无需外部数据。可用 <a href="./code/ch13_exercises/ir-raman.html">交互练习</a> 比较单模态回退和暂缓条件。见 [G13 · PR #18](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/18)。
