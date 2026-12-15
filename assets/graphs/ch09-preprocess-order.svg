@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="prepTitle prepDesc" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei',sans-serif">
+  <title id="prepTitle">图9-2 光谱预处理的顺序、假设与信息泄漏边界</title>
+  <desc id="prepDesc">从原始谱到建模的八步流程；每一步标注隐含假设与可检验指标。橙色虚线框表示所有参数必须在训练折内拟合，红色点线标出全数据拟合导致的信息泄漏。</desc>
+
+  <defs>
+    <marker id="prepArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b6095"/>
+    </marker>
+    <marker id="prepWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b03a2e"/>
+    </marker>
+    <filter id="prepShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#163b57" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="560" fill="#fbfdff"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#0b6095"/>
+
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#163b57">图9-2　预处理的顺序、假设与信息泄漏边界</text>
+  <text x="40" y="68" font-size="12" fill="#4a6c7f">每一步都在声明“哪一部分变化是噪声/背景/散射，不是化学信息”。顺序颠倒会制造伪影，参数越界会制造泄漏。</text>
+
+  <!-- 顶部拟合范围 -->
+  <g>
+    <path d="M180 116 L180 104 L1010 104 L1010 116" fill="none" stroke="#b26a00" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <rect x="470" y="92" width="250" height="22" rx="11" fill="#fff8ec" stroke="#e5c48f"/>
+    <text x="595" y="107" font-size="11" text-anchor="middle" fill="#8a5a12">拟合范围 = 训练折；测试折只做 transform</text>
+  </g>
+
+  <!-- 八步流程 -->
+  <g>
+    <rect x="45" y="140" width="128" height="92" rx="9" fill="#ffffff" stroke="#8fb9cb" filter="url(#prepShadow)"/>
+    <text x="59" y="164" font-size="12.5" font-weight="700" fill="#163b57">原始谱</text>
+    <text x="59" y="182" font-size="9.8" fill="#577488">只读 + 校验和</text>
+    <text x="59" y="198" font-size="9.8" fill="#577488">坐标 / 单位 / 饱和</text>
+    <text x="59" y="216" font-size="9.4" fill="#8a5a12">先审计，后处理</text>
+
+    <rect x="183" y="140" width="128" height="92" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="197" y="164" font-size="12.5" font-weight="700" fill="#163b57">坐标校准</text>
+    <text x="197" y="182" font-size="9.8" fill="#577488">标准物质 / 激光线</text>
+    <text x="197" y="198" font-size="9.8" fill="#577488">峰位偏差 &lt; 1 cm⁻¹</text>
+    <text x="197" y="216" font-size="9.4" fill="#8a5a12">校准 ≠ 标准化</text>
+
+    <rect x="321" y="140" width="128" height="92" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="335" y="164" font-size="12.5" font-weight="700" fill="#163b57">去尖峰 / 坏点</text>
+    <text x="335" y="182" font-size="9.8" fill="#577488">重复采集 / 中值</text>
+    <text x="335" y="198" font-size="9.8" fill="#577488">尖峰位置可复现</text>
+    <text x="335" y="216" font-size="9.4" fill="#8a5a12">别删真实窄峰</text>
+
+    <rect x="459" y="140" width="128" height="92" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="473" y="164" font-size="12.5" font-weight="700" fill="#163b57">基线</text>
+    <text x="473" y="182" font-size="9.8" fill="#577488">poly / ALS / airPLS</text>
+    <text x="473" y="198" font-size="9.8" fill="#577488">空白残差无结构</text>
+    <text x="473" y="216" font-size="9.4" fill="#8a5a12">λ 依背景尺度</text>
+
+    <rect x="597" y="140" width="128" height="92" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="611" y="164" font-size="12.5" font-weight="700" fill="#163b57">平滑 / 导数</text>
+    <text x="611" y="182" font-size="9.8" fill="#577488">Savitzky–Golay</text>
+    <text x="611" y="198" font-size="9.8" fill="#577488">峰高/面积保留率</text>
+    <text x="611" y="216" font-size="9.4" fill="#8a5a12">窗口 &lt; 最窄峰</text>
+
+    <rect x="735" y="140" width="128" height="92" rx="9" fill="#ffffff" stroke="#d9b57a"/>
+    <text x="749" y="164" font-size="12.5" font-weight="700" fill="#163b57">散射 / 归一化</text>
+    <text x="749" y="182" font-size="9.8" fill="#577488">SNV / MSC / 内标</text>
+    <text x="749" y="198" font-size="9.8" fill="#577488">重复性提高</text>
+    <text x="749" y="216" font-size="9.4" fill="#8a5a12">别删浓度信息</text>
+
+    <rect x="873" y="140" width="128" height="92" rx="9" fill="#ffffff" stroke="#8fb9cb"/>
+    <text x="887" y="164" font-size="12.5" font-weight="700" fill="#163b57">对齐 / 重采样</text>
+    <text x="887" y="182" font-size="9.8" fill="#577488">COW / icoshift</text>
+    <text x="887" y="198" font-size="9.8" fill="#577488">峰位方差下降</text>
+    <text x="887" y="216" font-size="9.4" fill="#8a5a12">漂移是信号就勿对齐</text>
+
+    <rect x="1011" y="140" width="128" height="92" rx="9" fill="#ffffff" stroke="#b9a7d6"/>
+    <text x="1025" y="164" font-size="12.5" font-weight="700" fill="#163b57">波段选择</text>
+    <text x="1025" y="182" font-size="9.8" fill="#577488">VIP / CARS / iPLS</text>
+    <text x="1025" y="198" font-size="9.8" fill="#577488">嵌套 CV 后仍提升</text>
+    <text x="1025" y="216" font-size="9.4" fill="#8a5a12">只能在训练折内选</text>
+
+    <g stroke="#0b6095" stroke-width="1.8" marker-end="url(#prepArrow)">
+      <line x1="174" y1="186" x2="179" y2="186"/>
+      <line x1="312" y1="186" x2="317" y2="186"/>
+      <line x1="450" y1="186" x2="455" y2="186"/>
+      <line x1="588" y1="186" x2="593" y2="186"/>
+      <line x1="726" y1="186" x2="731" y2="186"/>
+      <line x1="864" y1="186" x2="869" y2="186"/>
+      <line x1="1002" y1="186" x2="1007" y2="186"/>
+    </g>
+  </g>
+
+  <!-- 泄漏边界 -->
+  <g>
+    <rect x="459" y="246" width="680" height="24" rx="12" fill="#fdecea" stroke="#d98880"/>
+    <text x="799" y="262" font-size="11" text-anchor="middle" fill="#a93226">边界：基线、平滑、归一化、对齐、波段选择的参数一旦用全数据拟合，交叉验证即失效</text>
+    <path d="M459 270 L459 282 L1139 282 L1139 270" fill="none" stroke="#b03a2e" stroke-width="1.4" stroke-dasharray="2 4"/>
+    <line x1="799" y1="232" x2="799" y2="246" stroke="#b03a2e" stroke-width="1.4" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- 三种顺序错误 -->
+  <g>
+    <text x="40" y="322" font-size="13" font-weight="700" fill="#163b57">顺序颠倒会制造什么伪影？</text>
+
+    <rect x="40" y="338" width="352" height="126" rx="10" fill="#fffaf8" stroke="#efcfc9"/>
+    <text x="58" y="363" font-size="12" font-weight="700" fill="#a93226">① 先平滑，后去宇宙射线</text>
+    <text x="58" y="384" font-size="10.4" fill="#7b3b32">尖峰被卷成 3–5 个点宽的“宽峰”，</text>
+    <text x="58" y="401" font-size="10.4" fill="#7b3b32">再去尖峰时已无法与真实窄峰区分。</text>
+    <text x="58" y="424" font-size="10.4" fill="#3f5f72">可检验：同一位置重复采集，尖峰</text>
+    <text x="58" y="440" font-size="10.4" fill="#3f5f72">位置是否随机；平滑前后峰宽变化。</text>
+
+    <rect x="408" y="338" width="352" height="126" rx="10" fill="#fffaf8" stroke="#efcfc9"/>
+    <text x="426" y="363" font-size="12" font-weight="700" fill="#a93226">② 先归一化，后基线校正</text>
+    <text x="426" y="384" font-size="10.4" fill="#7b3b32">基线被当成信号一起缩放，</text>
+    <text x="426" y="401" font-size="10.4" fill="#7b3b32">校正时又把它当作背景减掉，</text>
+    <text x="426" y="418" font-size="10.4" fill="#7b3b32">浓度信息被两次改变。</text>
+    <text x="426" y="440" font-size="10.4" fill="#3f5f72">可检验：校正后 883/1450 面积比。</text>
+
+    <rect x="776" y="338" width="384" height="126" rx="10" fill="#fffaf8" stroke="#efcfc9"/>
+    <text x="794" y="363" font-size="12" font-weight="700" fill="#a93226">③ 先在全数据上选波段，再做 CV</text>
+    <text x="794" y="384" font-size="10.4" fill="#7b3b32">测试折的信息已经参与了“哪些波长</text>
+    <text x="794" y="401" font-size="10.4" fill="#7b3b32">重要”的选择，误差被系统性低估。</text>
+    <text x="794" y="424" font-size="10.4" fill="#3f5f72">可检验：嵌套 CV 与普通 CV 的差距；</text>
+    <text x="794" y="440" font-size="10.4" fill="#3f5f72">换一个随机种子后是否仍成立。</text>
+  </g>
+
+  <!-- 底部原则 -->
+  <g>
+    <rect x="40" y="486" width="1120" height="50" rx="10" fill="#f0faf5" stroke="#b9d8c6"/>
+    <text x="58" y="507" font-size="11.5" font-weight="700" fill="#145d44">可操作规则</text>
+    <text x="58" y="525" font-size="10.6" fill="#28596d">① 先校准坐标，再处理强度；② 先去尖峰，再做平滑；③ 先校正基线，再归一化；④ 所有参数只在训练折内拟合，测试折只 transform；⑤ 每一步都记录参数、拟合样本和软件版本。</text>
+  </g>
+
+  <g font-size="10.3" fill="#4a6c7f">
+    <line x1="40" y1="552" x2="80" y2="552" stroke="#0b6095" stroke-width="2" marker-end="url(#prepArrow)"/>
+    <text x="88" y="556">数据流</text>
+    <line x1="170" y1="552" x2="210" y2="552" stroke="#b26a00" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="218" y="556">拟合范围边界</text>
+    <line x1="340" y1="552" x2="380" y2="552" stroke="#b03a2e" stroke-width="1.4" stroke-dasharray="2 4"/>
+    <text x="388" y="556">失效边界</text>
+    <text x="520" y="556">本图与正文 9.6 节、表 9-3 对应；互动 9.6 可实时观察窗口与归一化对峰参数的影响。</text>
+  </g>
+</svg>

@@ -57,8 +57,82 @@
 <a id="ch09"></a>
 ## 第9章 光谱分析与智能谱学
 
-1. McNaughton, A. D. *et al.* [Machine Learning Models for Predicting Molecular UV–Vis Spectra with Quantum Mechanical Properties](https://doi.org/10.1021/acs.jcim.2c01662). *Journal of Chemical Information and Modeling* **63**, 1462–1471 (2023).
-   - 用途：以 UV–Vis 谱预测为例，连接量子化学、分子表示和机器学习，讨论模型对异构体谱学差异的预测边界。
+1. Raman, C. V.; Krishnan, K. S. [A New Type of Secondary Radiation](https://doi.org/10.1038/121501c0). *Nature* **121**, 501–502 (1928).
+   - 用途：拉曼效应的原始报道；用于说明拉曼位移与激发波长无关的实验起点。
+2. Mayerhöfer, T. G.; Pahlow, S.; Popp, J. [The Bouguer–Beer–Lambert Law: Shining Light on the Obscure](https://doi.org/10.1002/cphc.202000464). *ChemPhysChem* **21**, 2029–2046 (2020).
+   - 用途：系统讨论 Beer–Lambert 定律的适用条件与常见误用；支撑 9.3 节的偏离分析。
+3. Pasquini, C. [Near infrared spectroscopy: A mature analytical technique with new perspectives – A review](https://doi.org/10.1016/j.aca.2018.04.004). *Analytica Chimica Acta* **1026**, 8–36 (2018).
+   - 用途：NIR 仪器、化学计量学与应用边界的综述；支撑 9.4 节。
+4. Langer, J. *et al.* [Present and Future of Surface-Enhanced Raman Scattering](https://doi.org/10.1021/acsnano.9b04224). *ACS Nano* **14**, 28–117 (2020).
+   - 用途：SERS 增强因子、热点与定量挑战的权威综述；支撑 9.5.3 与前沿卡 9-A。
+5. Crocombe, R. A. [Portable Spectroscopy](https://doi.org/10.1177/0003702818809719). *Applied Spectroscopy* **72**, 1701–1751 (2018).
+   - 用途：便携光谱仪器的性能边界与现场应用；支撑 9.9 节药品鉴别案例。
+6. Savitzky, A.; Golay, M. J. E. [Smoothing and Differentiation of Data by Simplified Least Squares Procedures](https://doi.org/10.1021/ac60214a047). *Analytical Chemistry* **36**, 1627–1639 (1964).
+   - 用途：SG 平滑/导数的原始方法；支撑 9.6.3 的偏差—方差分析。
+7. Barnes, R. J.; Dhanoa, M. S.; Lister, S. J. [Standard Normal Variate Transformation and De-Trending of Near-Infrared Diffuse Reflectance Spectra](https://doi.org/10.1366/0003702894202201). *Applied Spectroscopy* **43**, 772–777 (1989).
+   - 用途：SNV 的原始文献；支撑 9.6.4。
+8. Eilers, P. H. C. [A Perfect Smoother](https://doi.org/10.1021/ac034173t). *Analytical Chemistry* **75**, 3631–3636 (2003).
+   - 用途：惩罚最小二乘基线/平滑；支撑 9.6.2 的 ALS 思想。
+9. Zhang, Z.-M.; Chen, S.; Liang, Y.-Z. [Baseline correction using adaptive iteratively reweighted penalized least squares](https://doi.org/10.1039/b922045c). *Analyst* **135**, 1138–1146 (2010).
+   - 用途：airPLS 基线校正；支撑 9.6.2 的参数选择与失效边界。
+10. Rinnan, Å.; van den Berg, F.; Engelsen, S. B. [Review of the most common pre-processing techniques for near-infrared spectra](https://doi.org/10.1016/j.trac.2009.07.007). *TrAC Trends in Analytical Chemistry* **28**, 1201–1222 (2009).
+    - 用途：预处理技术的目的、参数与副作用比较；支撑 9.6 节整体框架。
+11. Wold, S.; Sjöström, M.; Eriksson, L. [PLS-regression: a basic tool of chemometrics](https://doi.org/10.1016/S0169-7439%2801%2900155-1). *Chemometrics and Intelligent Laboratory Systems* **58**, 109–130 (2001).
+    - 用途：PLS 回归的系统入门；支撑 9.7.1。
+12. Barker, M.; Rayens, W. [Partial least squares for discrimination](https://doi.org/10.1002/cem.785). *Journal of Chemometrics* **17**, 166–173 (2003).
+    - 用途：PLS-DA 的方法与阈值问题；支撑 9.7.2。
+13. Wang, Y.; Veltkamp, D. J.; Kowalski, B. R. [Multivariate instrument standardization](https://doi.org/10.1021/ac00023a016). *Analytical Chemistry* **63**, 2750–2756 (1991).
+    - 用途：多元仪器标准化（S/B、PDS 前身）的经典工作；支撑 9.8.2。
+14. Rodriguez, J. D.; Westenberger, B. J.; Buhse, L. F.; Kauffman, J. F. [Standardization of Raman spectra for transfer of spectral libraries across different instruments](https://doi.org/10.1039/c1an15636e). *Analyst* **136**, 4232–4240 (2011).
+    - 用途：拉曼谱库跨仪器迁移的标准化；支撑 9.8.4 的检索前提。
+15. Yang, J. *et al.* [Deep learning for vibrational spectral analysis: Recent progress and a practical guide](https://doi.org/10.1016/j.aca.2019.06.012). *Analytica Chimica Acta* **1081**, 6–17 (2019).
+    - 用途：深度学习在振动光谱中的进展与实践指南；支撑 9.7.3 的模型选择与失败模式。
+16. Luo, R.; Popp, J.; Bocklitz, T. [Deep Learning for Raman Spectroscopy: A Review](https://doi.org/10.3390/analytica3030020). *Analytica* **3**, 287–301 (2022).
+    - 用途：拉曼深度学习的任务、数据与验证综述；支撑 9.7.3。
+17. McNaughton, A. D. *et al.* [Machine Learning Models for Predicting Molecular UV–Vis Spectra with Quantum Mechanical Properties](https://doi.org/10.1021/acs.jcim.2c01662). *Journal of Chemical Information and Modeling* **63**, 1462–1471 (2023).
+    - 用途：从量子化学性质正向预测 UV–Vis 谱；支撑 9.3.4 对“正向预测 vs 反向推断”的区分。
+18. Wu, S. *et al.* [Self-Supervised Learning for Generic Raman Spectrum Denoising](https://doi.org/10.1021/acs.analchem.4c01550). *Analytical Chemistry* **96**, 17476–17485 (2024).
+    - 用途：自监督拉曼去噪；支撑前沿卡 9-B 与 9.7.3。
+19. Georgiev, D. *et al.* [RamanSPy: An Open-Source Python Package for Integrative Raman Spectroscopy Data Analysis](https://doi.org/10.1021/acs.analchem.4c00383). *Analytical Chemistry* **96**, 8492–8500 (2024).
+    - 用途：开源拉曼分析工具链；支撑 9.6 节的可复现预处理与前沿卡 9-B。
+20. Ju, Y. *et al.* [Identifying Surface-Enhanced Raman Spectra with a Raman Library Using Machine Learning](https://doi.org/10.1021/acsnano.3c05510). *ACS Nano* **17**, 21251–21261 (2023).
+    - 用途：SERS 谱图与标准拉曼库的机器学习匹配；支撑前沿卡 9-A。
+21. Srivastava, S. *et al.* [Machine Learning-Assisted Surface-Enhanced Raman Spectroscopy Detection for Environmental Applications: A Review](https://doi.org/10.1021/acs.est.4c06737). *Environmental Science & Technology* **58**, 20830–20848 (2024).
+    - 用途：SERS + ML 在环境检测中的分类、回归与迁移综述；支撑前沿卡 9-A。
+22. Mishra, P.; Passos, D. [Deep calibration transfer: Transferring deep learning models between infrared spectroscopy instruments](https://doi.org/10.1016/j.infrared.2021.103863). *Infrared Physics & Technology* **117**, 103863 (2021).
+    - 用途：深度迁移用于跨仪器校准；支撑 9.8.3 与前沿卡 9-C。
+23. Cheng, F. *et al.* [Semi-Supervised Deep Learning-Based Multi-component Spectral Calibration Modeling for UV–vis and Near-Infrared Spectroscopy without Information Loss](https://doi.org/10.1021/acs.analchem.3c01132). *Analytical Chemistry* **95**, 13446–13455 (2023).
+    - 用途：半监督多组分光谱校准；支撑 9.8.3 与前沿卡 9-C。
+24. Currie, L. A. [Limits for qualitative detection and quantitative determination](https://doi.org/10.1021/ac60259a007). *Analytical Chemistry* **40**, 586–593 (1968).
+    - 用途：检出限/定量限的统计框架；支撑 9.9.4。
+25. Lorber, A. [Error propagation and figures of merit for quantification by solving matrix equations](https://doi.org/10.1021/ac00297a042). *Analytical Chemistry* **58**, 1167–1172 (1986).
+    - 用途：净分析信号与多元校准品质因子；支撑 9.9.5。
+26. Korshin, G. V.; Li, C.-W.; Benjamin, M. M. [Monitoring the properties of natural organic matter through UV spectroscopy: A consistent theory](https://doi.org/10.1016/S0043-1354%2897%2900006-7). *Water Research* **31**, 1787–1795 (1997).
+    - 用途：UV254 与 DOM 芳香性/反应性的“一致理论”；支撑 9.3.4。
+27. Guan, L.; Zhou, Y.; Yang, S. [An improved prediction model for COD measurements using UV-Vis spectroscopy](https://doi.org/10.1039/d3ra05472a). *RSC Advances* **14**, 193–205 (2024).
+    - 用途：UV–Vis + 深度学习预测 COD，处理浊度干扰；支撑 9.3.4。
+28. Santos, P. A.; Santos, P. M. [Green analytical method for COD determination using UV–Vis spectroscopy combined with machine learning](https://doi.org/10.1007/s11696-025-03941-9). *Chemical Papers* **79**, 2453–2460 (2025).
+    - 用途：UV–Vis + ML 的绿色 COD 方法；支撑 9.3.4。
+29. Ntziouni, A. *et al.* [Review of Existing Standards, Guides, and Practices for Raman Spectroscopy](https://doi.org/10.1177/00037028221090988). *Applied Spectroscopy* **76**, 747–772 (2022).
+    - 用途：拉曼标准、校准与性能验证的综述；支撑 9.2.5 与 9.9 节。
+30. Bartholomew, P. R. *et al.* [The Raman Spectra Database (RSDB): A Curated and Managed Raman Reference Database for Mineral Identification](https://doi.org/10.2138/am-2025-10048). *American Mineralogist* (2026).
+    - 用途：策展型拉曼谱库；支撑 9.8.4 与前沿卡 9-D。
+31. Sahigara, F. *et al.* [Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions](https://doi.org/10.1186/1758-2946-5-27). *Journal of Cheminformatics* **5**, 27 (2013).
+    - 用途：适用域定义与比较；支撑 9.7.4 与 9.9.7。
+32. Cattaneo, T. M. P.; Holroyd, S. E. [The Use of Near Infrared Spectroscopy for Determination of Adulteration and Contamination in Milk and Milk Powder](https://doi.org/10.1255/jnirs.1077). *Journal of Near Infrared Spectroscopy* **21**, 341–349 (2013).
+    - 用途：NIR 食品掺假检测的策略与局限；支撑 9.9.2。
+33. Zumbusch, A.; Holtom, G. R.; Xie, X. S. [Three-Dimensional Vibrational Imaging by Coherent Anti-Stokes Raman Scattering](https://doi.org/10.1103/PhysRevLett.82.4142). *Physical Review Letters* **82**, 4142–4145 (1999).
+    - 用途：CARS 三维振动成像；支撑 9.5.3 的相干拉曼。
+34. Freudiger, C. W. *et al.* [Label-Free Biomedical Imaging with High Sensitivity by Stimulated Raman Scattering Microscopy](https://doi.org/10.1126/science.1165758). *Science* **322**, 1857–1861 (2008).
+    - 用途：SRS 高灵敏无标记成像；支撑 9.5.3。
+35. ASTM International. [ASTM E1840-96(2022): Standard Guide for Raman Shift Standards for Spectrometer Calibration](https://www.astm.org/e1840-96r22.html). West Conshohocken, PA (2022).
+    - 用途：拉曼波数校准标准物质（聚苯乙烯、硅等）；支撑 9.2.5。
+36. United States Pharmacopeial Convention. *USP General Chapter &lt;1120&gt;: Raman Spectroscopy*. USP–NF (2020).
+    - 用途：拉曼仪器的校准、验证与光谱匹配要求；支撑 9.9.2。
+37. Cowger, W. *et al.* [Microplastic Spectral Classification Needs an Open Source Community: Open Specy to the Rescue!](https://doi.org/10.1021/acs.analchem.1c00123). *Analytical Chemistry* **93**, 7543–7548 (2021).
+    - 用途：开放光谱分类平台；支撑 9.8.4 的开放数据讨论。
+
+> 本章新增/修订引文的检索范围：2023-01 至 2026-10，Web of Science/Crossref/出版社官网；优先原始研究、权威综述、标准与官方文档。更新 PR：#待填写。
 
 <a id="ch10"></a>
 ## 第10章 质谱、色谱、核磁与结构解析

@@ -1,0 +1,11 @@
+material,shift_cm-1,assignment,source
+polystyrene,1001.4,芳环呼吸振动,ASTM E1840
+polystyrene,1602.3,芳环 C=C 伸缩,ASTM E1840
+silicon,520.7,Si–Si 光学声子,ASTM E1840 / 仪器校准
+calcite,1086.0,CO3^2- 对称伸缩,RRUFF
+anatase TiO2,144.0,Eg 模式,RRUFF
+rutile TiO2,447.0,Eg 模式,RRUFF
+rutile TiO2,612.0,A1g 模式,RRUFF
+ethanol,883.0,C–C–O 对称伸缩,常见拉曼归属
+methanol,1035.0,C–O 伸缩,常见拉曼归属
+water,1640.0,H–O–H 弯曲,常见拉曼归属

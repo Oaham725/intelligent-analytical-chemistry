@@ -1,0 +1,296 @@
+/* 长表格（代码文件表、报告字段表）在窄屏内横向滚动，避免撑破页面 */
+.markdown-section table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-section td code {
+  word-break: break-all;
+}
+
+/* 长公式在窄屏内横向滚动，避免撑破页面 */
+.markdown-section .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .2em 0;
+}
+
+/* 第9章 互动模块补充样式：只作用于 .ch09-* 与 .lab-shell 内部，避免影响其他章节 */
+
+/* 行内代码的可读性：docsify 默认 #e96900 在浅灰底上对比度不足（Lighthouse 3.04:1）。
+   这里只调整颜色，不改变排版；对全书行内代码同样生效。 */
+.markdown-section code {
+  color: #a63f00;
+}
+.ch09-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: .75rem 1.1rem;
+  padding: 1rem 1.25rem 0;
+}
+
+.ch09-control {
+  display: block;
+  padding: .62rem .72rem .7rem;
+  border: 1px solid #d5e6ee;
+  border-radius: 10px;
+  background: #fbfeff;
+}
+
+.ch09-control > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .45rem;
+  color: #28596d;
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.ch09-control output {
+  color: #0b6095;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.ch09-control input[type="range"] {
+  width: 100%;
+  height: 1.1rem;
+  accent-color: #0b6095;
+  cursor: pointer;
+}
+
+.ch09-control select {
+  width: 100%;
+  padding: .42rem .5rem;
+  border: 1px solid #a9c6d4;
+  border-radius: 7px;
+  background: #fff;
+  color: #163b57;
+  font: inherit;
+  font-size: .88rem;
+}
+
+.ch09-toggle {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.6rem;
+  padding: .62rem .72rem;
+  border: 1px solid #d5e6ee;
+  border-radius: 10px;
+  background: #fbfeff;
+  color: #28596d;
+  font-size: .86rem;
+  cursor: pointer;
+}
+
+.ch09-toggle input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: #147d54;
+}
+
+.ch09-side {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+}
+
+.ch09-metric {
+  padding: .62rem .7rem;
+  border: 1px solid #d5e6ee;
+  border-radius: 10px;
+  background: #f7fbfd;
+}
+
+.ch09-metric span {
+  display: block;
+  color: #4f6a7a;
+  font-size: .74rem;
+  letter-spacing: .02em;
+}
+
+.ch09-metric strong {
+  display: block;
+  margin-top: .14rem;
+  color: #0b4d76;
+  font-size: 1.12rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch09-metric small {
+  display: block;
+  margin-top: .12rem;
+  color: #4f6a7a;
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
+.ch09-hint {
+  margin: .1rem 0 0;
+  color: #4f6a7a;
+  font-size: .75rem;
+  line-height: 1.55;
+}
+
+.ch09-mini-bar {
+  position: relative;
+  height: .5rem;
+  margin: .15rem 0 .1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e9eef2, #cfe6f2 55%, #0b6095);
+}
+
+.ch09-mini-bar span {
+  display: block;
+  height: 100%;
+  border-right: 3px solid #b03a2e;
+  background: rgba(255, 255, 255, .18);
+}
+
+.ch09-question {
+  margin: .2rem 0 .1rem !important;
+  font-size: .95rem !important;
+  line-height: 1.55;
+}
+
+.ch09-option-stack {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.ch09-option-stack .lab-option {
+  padding: .58rem .65rem;
+}
+
+.ch09-peak-row,
+.ch09-method-row,
+.ch09-k-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  padding: .85rem 1.25rem 0;
+}
+
+.ch09-k-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.ch09-control-label {
+  color: #28596d;
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.ch09-score {
+  align-self: center;
+  color: #4a6c7f;
+  font-size: .84rem;
+}
+
+.ch09-subplot {
+  padding: .2rem 1.25rem 0;
+}
+
+.ch09-audit-list {
+  padding: .35rem 1.25rem 0;
+}
+
+.ch09-audit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  padding: .62rem 0;
+  border-bottom: 1px dashed #d7e5eb;
+}
+
+.ch09-audit-row p {
+  margin: 0;
+  color: #28596d;
+  line-height: 1.55;
+}
+
+.ch09-audit-row.is-correct {
+  border-left: 3px solid #22a06b;
+  padding-left: .6rem;
+  background: #f6fcf9;
+}
+
+.ch09-audit-row.is-incorrect {
+  border-left: 3px solid #df8c42;
+  padding-left: .6rem;
+  background: #fffaf3;
+}
+
+.ch09-audit-btns {
+  display: flex;
+  gap: .35rem;
+}
+
+.ch09-audit-btns .lab-tab {
+  padding: .38rem .55rem;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.ch09-audit-why {
+  margin: -.25rem 0 .5rem !important;
+  padding: .35rem .65rem .45rem;
+  border-left: 2px solid #c9dfeb;
+  color: #5b7889;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+
+/* 让长谱图在窄屏仍然可读 */
+.lab-plot-wrap .lab-spectrum {
+  min-height: 240px;
+}
+
+@media (max-width: 760px) {
+  .ch09-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-plot-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch09-audit-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+  }
+
+  .ch09-audit-btns {
+    justify-content: flex-start;
+  }
+
+  .lab-stage {
+    grid-template-columns: 1.8rem minmax(0, 1fr);
+  }
+
+  .lab-stage-number {
+    width: 1.8rem;
+    height: 1.8rem;
+    font-size: .82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch09-control,
+  .lab-option,
+  .lab-tab {
+    transition: none !important;
+  }
+}
