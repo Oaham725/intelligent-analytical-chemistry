@@ -76,10 +76,17 @@ def sg_weights(window: int, order: int, deriv: int, step: float) -> np.ndarray:
 
 
 def sg_filter(y: np.ndarray, window: int, order: int, deriv: int = 0, step: float = 4.0) -> np.ndarray:
+    """Savitzky–Golay 滤波/求导。
+
+    sg_weights 返回的系数已按坐标 t=-half..+half 的顺序排列，直接对应
+    “左侧样本配左系数”。np.convolve 会把第二个参数反转，导致一阶导数符号
+    相反（线性递增信号导数为 -1 而非 +1）。这里用 np.correlate：它不反转
+    权重，等价于 np.convolve(padded, w[::-1])，符合 SG 系数的定义。
+    """
     w = sg_weights(window, order, deriv, step)
     half = len(w) // 2
     padded = np.pad(np.asarray(y, dtype=float), half, mode="reflect")
-    return np.convolve(padded, w, mode="valid")
+    return np.correlate(padded, w, mode="valid")
 
 
 def poly_baseline(y: np.ndarray, axis: np.ndarray, order: int = 3,
@@ -143,13 +150,22 @@ def pls1_fit(X: np.ndarray, y: np.ndarray, n_components: int) -> dict:
     if not W:
         return {"B": np.zeros(X.shape[1]), "x_mean": x_mean, "y_mean": y_mean,
                 "W": np.zeros((X.shape[1], 0)), "P": np.zeros((X.shape[1], 0)),
-                "k": 0}
+                "t_mean": np.zeros(0), "t_scale": np.ones(0), "k": 0}
     W_arr = np.column_stack(W)
     P_arr = np.column_stack(P)
     q_arr = np.asarray(q)
     B = W_arr @ np.linalg.solve(P_arr.T @ W_arr, q_arr)
+    # 训练潜空间的尺度必须在训练时固定并随模型保存，预测时复用同一把尺子。
+    # 否则 ad_scores 用当前批次的 std 归一化，会让同一批样品在不同批次大小下
+    # 得到不同的 T²，且单样本 ddof=1 会产生 NaN。
+    # 注意 Xc 在 NIPALS 循环中已被逐步 deflate，必须用原始中心化数据重算潜变量得分。
+    T_cal = (X - x_mean) @ W_arr
+    t_mean = T_cal.mean(axis=0)
+    t_scale = T_cal.std(axis=0, ddof=1)
+    t_scale[~np.isfinite(t_scale) | (t_scale < 1e-12)] = 1.0
     return {"B": B, "x_mean": x_mean, "y_mean": y_mean,
-            "W": W_arr, "P": P_arr, "k": len(W)}
+            "W": W_arr, "P": P_arr,
+            "t_mean": t_mean, "t_scale": t_scale, "k": len(W)}
 
 
 def pls1_predict(model: dict, X: np.ndarray) -> np.ndarray:
@@ -210,15 +226,27 @@ def group_cv(X: np.ndarray, y: np.ndarray, batches: np.ndarray,
 
 
 def ad_scores(model: dict, X: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Hotelling T²（潜空间）与 Q 残差（重建误差）。"""
-    Xc = np.asarray(X, dtype=float) - model["x_mean"]
+    """Hotelling T²（潜空间）与 Q 残差（重建误差）。
+
+    T² 用【训练集固定尺度】归一化：尺度在 pls1_fit 时保存到 model["t_mean"] /
+    model["t_scale"]，预测时复用。这样同一批样品的 T² 不随输入批次大小改变，
+    单样本也不会因 ddof=1 而产生 NaN，且训练阈值与测试得分共用同一尺度。
+    旧模型（无 t_scale 字段）回退到按当前批次计算，保持向后兼容。
+    """
+    X = np.asarray(X, dtype=float)
+    Xc = X - model["x_mean"]
     if model["W"].size == 0:
         return np.zeros(X.shape[0]), np.sum(Xc ** 2, axis=1)
     T = Xc @ model["W"]
     Q = np.sum((Xc - T @ model["P"].T) ** 2, axis=1)
-    tsd = T.std(axis=0, ddof=1)
-    tsd[tsd < 1e-12] = 1.0
-    T2 = np.sum((T / tsd) ** 2, axis=1)
+    if "t_scale" in model and "t_mean" in model:
+        t_mean = np.asarray(model["t_mean"], dtype=float)
+        t_scale = np.asarray(model["t_scale"], dtype=float)
+    else:  # 兼容旧模型
+        t_mean = T.mean(axis=0)
+        t_scale = T.std(axis=0, ddof=1)
+        t_scale = np.where(np.isfinite(t_scale) & (t_scale >= 1e-12), t_scale, 1.0)
+    T2 = np.sum(((T - t_mean) / t_scale) ** 2, axis=1)
     return T2, Q
 
 
