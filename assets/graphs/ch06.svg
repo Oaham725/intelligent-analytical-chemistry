@@ -9,7 +9,7 @@
 <line class="edge" x1="800" y1="520" x2="254.0" y2="597.9"/>
 <line class="edge" x1="800" y1="520" x2="362.2" y2="301.8"/>
 <rect class="core" x="520" y="425" width="560" height="190" rx="28"/>
-<text class="ct" x="800" y="520">分子表征与结构—性质关系</text>
+<text class="ct" x="800" y="520">分子表示与结构—性质关系</text>
 <rect class="node" x="595.0" y="102.0" width="410" height="136" rx="20"/>
 <text class="t" x="800.0" y="153.0">6.1 从QSAR/QSPR到分子</text>
 <text class="t" x="800.0" y="187.0">机器学习</text>
