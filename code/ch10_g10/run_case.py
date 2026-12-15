@@ -105,6 +105,12 @@ def self_test():
             raise AssertionError('Invalid input was not rejected')
     assert decision([{'score': .99}, {'score': .70}], .7).startswith('拒判')
     assert decision([{'score': .99}, {'score': .98}], 1.5).startswith('拒判')
+    # Declared teaching boundaries: equality passes; each lower side refuses.
+    assert decision([{'score': .80}, {'score': .75}], 1.0).startswith('优先')
+    assert decision([{'score': .80}, {'score': .75}], .9999).startswith('拒判：共洗脱')
+    assert decision([{'score': .7999}, {'score': .70}], 1.5).startswith('拒判')
+    assert decision([{'score': .85}, {'score': .8001}], 1.5).startswith('拒判')
+    print('Boundary checks passed: Rs=1.0, score=0.80, gap=0.05; below-boundary refusal.')
     print('Self-test passed: scale invariance, disjoint peaks, LRI, invalid inputs, refusal.')
 
 
