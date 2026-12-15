@@ -59,7 +59,8 @@
 <path d="M1240,665 L1240,710" fill="none" stroke="#60778c" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="50" y="720" width="1400" height="178" rx="16" fill="#e4f2ef" stroke="#9bc8bc"/>
 <text x="78" y="761.0" font-size="26" fill="#126d64" font-weight="700">证据融合：B的谱图最像，但A的保留信息更一致</text>
-<text x="78" y="804.0" font-size="23" fill="#182c43" font-weight="400">S = 0.7 cos + 0.3 exp[−0.5(ΔRI/15)²]　→　A：0.9994　B：0.7406　→　A优先验证</text>
+<text x="78" y="844.0" font-size="20" fill="#182c43" font-weight="400">教学门槛：Rs ≥ 1.0，S第一 ≥ 0.80，前两名分差 ≥ 0.05；通过后仅优先验证，未确证。</text>
+<text x="78" y="879.0" font-size="18" fill="#182c43" font-weight="400">σ = 15 是连续RI惩罚的教学尺度，无“40/10”硬规则；余弦与融合S须分开比较，S不是概率。</text>
 <text x="78" y="853.0" font-size="21" fill="#182c43" font-weight="400">权重与容差为教学设定，S不是后验概率；若共洗脱、方法不可比或候选接近，应拒绝唯一输出。</text>
 <path d="M750,901 L750,936" fill="none" stroke="#60778c" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
 <rect x="50" y="948" width="1400" height="112" rx="16" fill="#fff4e3" stroke="#e9c38b"/>
