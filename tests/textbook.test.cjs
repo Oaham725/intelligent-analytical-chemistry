@@ -83,3 +83,22 @@ test('existing Python workbook and all legacy labs are retained',()=>{
  const c=fs.readFileSync(path.join(root,'docs/ch02.md'),'utf8');assert.ok(c.includes('assets/labs/python-basics/index.html?embedded=1'));assert.ok(c.includes('ch02-quality-console'));
  assert.ok(fs.existsSync(path.join(root,'assets/labs/python-basics/index.html')));
 });
+test('ch05 Raman case numbers and chapter references stay consistent',()=>{
+ const rows=fs.readFileSync(path.join(root,'code/ch05_exercises/raman.csv'),'utf8').trim().split(/\r?\n/).slice(1).map(line=>line.split(',').map(Number));
+ const at=(p,t)=>rows.find(row=>row[0]===p&&row[1]===t);
+ const effect=t=>at(3,t)[2]-at(1,t)[2];
+ assert.equal(effect(2),10);assert.equal(effect(6),-6);assert.equal((effect(6)-effect(2))/4,-4);
+ const center=rows.filter(row=>row[0]===2&&row[1]===4).map(row=>row[2]);
+ const centerSum=center.reduce((sum,value)=>sum+value,0);
+ assert.equal(centerSum/center.length,24);
+ const variance=1/(1/4+center.length),mean=variance*(20/4+centerSum);
+ assert.ok(Math.abs(mean-308/13)<1e-12);assert.ok(Math.abs(Math.sqrt(variance+1)-Math.sqrt(17/13))<1e-12);
+ const chapter=fs.readFileSync(path.join(root,'docs/ch05.md'),'utf8');
+ assert.ok(chapter.includes('## 本章知识图谱'));
+ assert.ok(chapter.includes('![第5章知识图谱](../assets/graphs/ch05.svg)'));
+ assert.ok(chapter.includes('![短积分时提高功率使信噪比增加10，长积分时反而降低6](../assets/graphs/ch05-raman.svg)'));
+ const svg=fs.readFileSync(path.join(root,'assets/graphs/ch05-raman.svg'),'utf8');
+ assert.ok(svg.includes('M80 60V321H500'));assert.ok(!svg.includes('M80 90V321H500'));
+ const html=fs.readFileSync(path.join(root,'code/ch05_exercises/raman.html'),'utf8');
+ assert.ok(!html.includes('再试着用三次补点超过中心均值 24'));
+});

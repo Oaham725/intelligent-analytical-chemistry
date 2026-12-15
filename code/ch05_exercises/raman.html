@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第5章 | 拉曼弱峰选点实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8f8;color:#14334b;font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1050px,94%);margin:24px auto}h1{font-size:clamp(24px,4vw,38px);margin:4px 0}h2{font-size:21px;margin:0 0 12px}small,b,summary{color:#006959}summary,button,input,select{cursor:pointer}section,details{background:white;padding:20px;margin:14px 0;border:1px solid #cfdfdf;border-radius:12px}.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}#grid{display:grid;grid-template-columns:42px repeat(5,1fr);gap:5px;text-align:center;align-items:center}.cell{font-size:16px;min-height:54px;padding:4px;border:0;background:#e3f1f6;color:#10334a}.seen{background:#135c62;color:white}.blocked{background:#eef0f1;color:#626970}.pick{background:#ffe1a2;outline:3px solid #a75300}button,select{font:inherit;border:1px solid #b0c9cc;background:white;padding:7px 12px;color:inherit;border-radius:6px}button:hover,button:focus-visible{outline:3px solid #e07927}button:disabled{opacity:.5}#next{background:#006959;color:white}input{accent-color:#007568;width:100%}label{display:block;margin:8px 0}#result{font-weight:bold;color:#924709;font-size:21px}#inspect{min-height:58px}p{margin:8px 0}table{border-collapse:collapse;width:100%;text-align:center}th,td{border-bottom:1px solid #d5e0e4;padding:5px}output{font-weight:bold;color:#006959}@media(max-width:760px){.cols{grid-template-columns:1fr}.cell{font-size:13px}section{padding:12px}body{font-size:15px}}
+</style><main>
+<small>智能分析化学　/　第五组　/　合成教学数据</small>
+<h1>下一次拉曼测量，选哪个条件？</h1>
+<p>先预测把探索权重 κ 从 0 调到 4 后，推荐点会不会改变。重置后连续补测三次，观察能否超过中心均值 24，并说明原因。</p>
+<section class="cols"><div><h2>候选条件与信噪比</h2>
+<div id="grid"></div><p>行表示积分时间 t（秒），列表示相对功率 P。</p>
+<small>深绿为历史均值，浅蓝为预测均值，橙色为下一点，× 为超限未测点。点击任意格查看详情。</small>
+<p id="inspect" aria-live="polite"></p></div>
+<div><h2>选点规则</h2><label>策略 <select id="mode"><option value="ucb">贝叶斯优化 UCB</option><option value="sd">主动学习 · 最大标准差</option></select></label>
+<label>探索权重 κ　<output id="kv"></output><input id="k" type="range" min="0" max="5" step=".25" value="2"></label>
+<label>后续相对剂量上限 Pt　<output id="cv"></output><input id="cap" type="range" min="2" max="18" value="12"></label>
+<div id="result" aria-live="polite"></div><p id="detail"></p>
+<button id="next">模拟一次测量</button> <button id="undo">撤销</button> <button id="reset">重置</button></div></section>
+<details><summary>为什么单独提高功率可能适得其反？</summary><p>固定 2 s，功率从 1 升到 3，SNR 从 11 升至 21。固定 6 s，同样改变功率，SNR 从 17 降至 11。平均效应 +2 会掩盖方向反转。角点均值 15，中心三次为 23、24、25，提示响应弯曲。</p>
+<p>这个教学曲面与教材的理想光子计数模型不同。用 A=P−2，B=(t−4)/2 表示两个编码变量。补点时才调用无噪声模拟器 24+A−B−4AB−6A²−3B²。实际测量有噪声，模拟得分无法证明样品发生热损伤。</p></details>
+<details><summary>高斯过程怎样给候选点打分？</summary><p>先验均值 18，径向基核 k=36 exp[−距离²/(2×0.8²)]，距离按 A、B 计算。观测噪声方差设为 1。用全部历史记录求潜在函数后验均值 μ 和标准差 σ。UCB 取 μ+κσ，最大标准差策略只看 σ。分数相同优先短时间，再取低功率。</p><p>剂量限制只约束未来选点。旧数据仍参与回归。程序不重复选择相同条件，真实实验应另留独立确认预算。所有参数只供教学。</p></details>
+<section><h2>测量记录　<button id="save">导出 CSV</button></h2><div id="log"></div></section></main>
+<script>
+const $=id=>document.getElementById(id), initial=[[1,2,11],[3,2,21],[1,6,17],[3,6,11],[2,4,23],[2,4,24],[2,4,25]];
+let rows=initial.slice(), extra=[], best;
+const kernel=(a,b)=>36*Math.exp(-((a[0]-b[0])**2+((a[1]-b[1])/2)**2)/1.28);
+function predict(x){
+ const v=rows.map(r=>kernel(r,x)),n=rows.length;
+ const M=rows.map((r,i)=>[...rows.map((s,j)=>kernel(r,s)+(i===j)),v[i]]);
+ // Positive definite covariance plus independent noise.
+ for(let i=0;i<n;i++){
+  const d=M[i][i];M[i]=M[i].map(a=>a/d);
+  for(let j=0;j<n;j++)if(i!==j){const f=M[j][i];M[j]=M[j].map((a,k)=>a-f*M[i][k])}
+ }
+ let m=18,w=36;
+ M.forEach((r,i)=>{m+=r[n]*(rows[i][2]-18);w-=r[n]*v[i]});
+ return [m,Math.sqrt(Math.max(w,0))]
+}
+function draw(){
+ const k=+$('k').value,c=+$('cap').value,sd=$('mode').value==='sd';
+ $('k').disabled=sd;$('kv').textContent=sd?'不参与评分':k;$('cv').textContent=c;
+ $('inspect').textContent='';best=null;
+ const g=$('grid');g.innerHTML='<b>t / P</b>'+[1,1.5,2,2.5,3].map(p=>'<b>'+p+'</b>').join('');
+ for(let t=2;t<=6;t++){
+  const label=document.createElement('b');label.textContent=t+' s';g.append(label);
+  for(let p=1;p<=3;p+=.5){
+   const hits=rows.filter(r=>r[0]===p&&r[1]===t),seen=hits.length>0,blocked=p*t>c;
+   const [m,s]=predict([p,t]),score=sd?s:m+k*s;
+   const btn=document.createElement('button');btn.className='cell '+(seen?'seen':blocked?'blocked':'');
+   btn.textContent=seen?(hits.reduce((a,b)=>a+b[2],0)/hits.length).toFixed(2):blocked?'×':m.toFixed(2);
+   const info='P='+p+'，t='+t+' s，Pt='+p*t+(blocked?'（超出当前上限）':'')+'，μ='+m.toFixed(3)+'，σ='+s.toFixed(3)+(seen?'，记录 '+hits.length+' 次':'，评分 '+score.toFixed(3));
+   btn.setAttribute('aria-label',info);btn.onclick=()=>$('inspect').textContent=info;g.append(btn);
+   if(!seen&&!blocked&&(!best||Math.round(score*1e8)>Math.round(best.score*1e8)))best={p,t,m,s,score,btn}
+  }
+ }
+ if(best)best.btn.classList.add('pick');
+ $('result').textContent=best?'推荐 P = '+best.p+'，t = '+best.t+' s':'没有可补测的条件';
+ $('detail').textContent=best?'μ = '+best.m.toFixed(3)+'，σ = '+best.s.toFixed(3)+'，评分 '+best.score.toFixed(3):'可调高模拟上限或重置。';
+ $('next').disabled=!best;$('undo').disabled=!extra.length;
+ $('log').innerHTML='<table><tr><th>来源</th><th>P</th><th>t / s</th><th>Pt</th><th>SNR</th></tr>'+rows.map(([p,t,y],i)=>'<tr><td>'+(i<7?'初始':'补点 '+(i-6))+'</td><td>'+p+'</td><td>'+t+'</td><td>'+p*t+'</td><td>'+y+'</td></tr>').join('')+'</table>'
+}
+for(const id of ['k','cap','mode'])$(id).oninput=draw;
+$('next').onclick=()=>{if(!best)return;const {p,t,m,s,score}=best,a=p-2,b=(t-4)/2;rows.push([p,t,24+a-b-4*a*b-6*a*a-3*b*b]);extra.push([$('mode').value,$('k').value,$('cap').value,m,s,score]);draw()};
+$('undo').onclick=()=>{if(extra.length){rows.pop();extra.pop();draw()}};
+$('reset').onclick=()=>{rows=initial.slice();extra=[];$('k').value=2;$('cap').value=12;$('mode').value='ucb';draw()};
+$('save').onclick=()=>{const csv=['power_relative,time_s,snr,mode,kappa,cap,mu,sd,score',...rows.map((r,i)=>r.concat(extra[i-7]||['initial','','','','','']).join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='raman-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+draw();
+</script></html>

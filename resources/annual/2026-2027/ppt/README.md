@@ -39,7 +39,7 @@
 
 ### ch05
 
-第5章相关课件将归入编号 04–05。
+第5章与第4章共用已归档课件 04–05。<a href="./resources/annual/2026-2027/ppt/4-5Machine-Learning.pdf" target="_blank" rel="noopener">打开课程 PDF</a>
 
 ### ch06
 

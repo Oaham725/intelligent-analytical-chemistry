@@ -36,6 +36,23 @@
 1. Box, G. E. P.; Wilson, K. B. [On the Experimental Attainment of Optimum Conditions](https://doi.org/10.1111/j.2517-6161.1951.tb00067.x). *Journal of the Royal Statistical Society: Series B* **13**, 1–38 (1951).
    - 用途：响应面与多因素实验设计的经典起点；用于说明实验设计不是逐一控制变量，而是主动刻画因素间的联合作用。
 
+2. MacKay, D. J. C. [Information-Based Objective Functions for Active Data Selection](https://authors.library.caltech.edu/records/efefp-2j353). *Neural Computation* **4**, 590–604 (1992).
+   - 用途：5.6 比较信息增益与响应改进。
+3. Jones, D. R.; Schonlau, M.; Welch, W. J. [Efficient Global Optimization of Expensive Black-Box Functions](https://doi.org/10.1023/A:1008306431147). *Journal of Global Optimization* **13**, 455–492 (1998).
+   - 用途：5.6 期望改进准则与昂贵函数搜索。
+4. Rasmussen, C. E.; Williams, C. K. I. [Gaussian Processes for Machine Learning](https://gaussianprocess.org/gpml/chapters/RW2.pdf). MIT Press, Ch. 2 (2006).
+   - 用途：5.5 潜在函数与新读数的方差差异。
+5. Shields, B. J. et al. [Bayesian reaction optimization as a tool for chemical synthesis](https://doi.org/10.1038/s41586-021-03213-y). *Nature* **590**, 89–96 (2021).
+   - 用途：5.6 比较真实化学条件搜索与数值模拟的评价对象。
+6. Daulton, S.; Balandat, M.; Bakshy, E. [Parallel Bayesian Optimization of Multiple Noisy Objectives with Expected Hypervolume Improvement](https://proceedings.neurips.cc/paper_files/paper/2021/file/11704817e347269b7254e744b5e22dac-Paper.pdf). *Advances in Neural Information Processing Systems* **34**, 2187–2200 (2021).
+   - 用途：5.8 带噪前沿的积分与并行选点。
+7. Fitzner, M.; Šošić, A.; Hopp, A. V. et al. [BayBE: a Bayesian Back End for experimental planning in the low-to-no-data regime](https://doi.org/10.1039/D5DD00050E). *Digital Discovery* (2025).
+   - 用途：5.6 混合变量实验规划、约束与停止决策。
+8. Niezen, L. E.; Cabooter, D.; Desmet, G. [Retention-model-informed Bayesian optimization for chromatographic method development](https://doi.org/10.1016/j.chroma.2026.467675). *Journal of Chromatography A*, article 467675 (online 2026). [PubMed 记录](https://pubmed.ncbi.nlm.nih.gov/43142863/)
+   - 用途：5.5、5.8 以保留模型作先验均值，学习残差。100 个生成混合物的模拟结果仍需在真实体系中验证。
+9. NIST/SEMATECH. [e-Handbook of Statistical Methods, Chapter 5: Process Improvement](https://www.itl.nist.gov/div898/handbook/pri/pri.htm). 在线手册。
+   - 用途：5.1–5.3 设计选择、交互、曲率及确认实验。
+
 <a id="ch06"></a>
 ## 第6章 分子表征与结构—性质关系
 
