@@ -1,0 +1,8 @@
+﻿query_id,simulation_source_label,baseline_forced_top1,fused_selected,fused_status,explanation
+Q1_clean_o,o-xylene,o-xylene,o-xylene,tentative_candidate,规则支持暂定候选；仍需同条件标准品等确认
+Q2_attenuated_p,p-xylene,m-xylene,p-xylene,tentative_candidate,规则支持暂定候选；仍需同条件标准品等确认
+Q3_isomer_ambiguity,p-xylene,p-xylene,,ambiguous,前两位融合分差小于0.03：保留异构体歧义
+Q4_missing_ri,p-xylene,p-xylene,,candidate_only_missing_ri,缺少RI：只报告谱图候选
+Q5_ri_conflict,o-xylene,o-xylene,,reject_ri_conflict,可用谱图候选均与RI窗口冲突
+Q6_outside_library,outside_library,ethylbenzene,,reject_low_similarity,最高余弦低于教学阈值
+Q7_zero,,ethylbenzene,,reject_no_signal,零谱：无有效信号

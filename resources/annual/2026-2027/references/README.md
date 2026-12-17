@@ -63,8 +63,24 @@
 <a id="ch10"></a>
 ## 第10章 质谱、色谱、核磁与结构解析
 
-1. Wei, J. N.; Duvenaud, D.; Aspuru-Guzik, A. [Rapid Prediction of Electron–Ionization Mass Spectrometry Using Neural Networks](https://doi.org/10.1021/acscentsci.9b00085). *ACS Central Science* **5**, 700–708 (2019).
-   - 用途：说明基于分子结构快速预测 EI 质谱的思路，并引出碎片化规律、谱库检索与结构约束的关系。
+1. Wei, J. N.; Belanger, D.; Adams, R. P.; Sculley, D. [Rapid Prediction of Electron–Ionization Mass Spectrometry Using Neural Networks](https://doi.org/10.1021/acscentsci.9b00085). *ACS Central Science* **5**(4), 700–708 (2019).
+   - 用途：作为 10.6.2 结构到 EI 质谱正向预测和预测谱扩充检索库的基础研究，与从谱图反推结构的逆问题区分（本条属于基础引文，不充当近三年前沿；核验日期：2026-10-17）。
+2. van der Nol, E.; Haupt, N. A.; Gao, Q. Q.; et al. [Barcode-free hit discovery from massive libraries enabled by automated small molecule structure annotation](https://doi.org/10.1038/s41467-025-65282-1). *Nature Communications* **16**, 9479 (2025).
+   - 用途：**本年度近三年前沿更新（已同行评审，CC BY 4.0）**；更新 10.5.5、10.6.1 与 10.8：在 SIRIUS 6 注释前利用已知组合库空间和骨架碎裂约束（COMET）筛选信号，展示候选排序、错误注释检查与实验回查的关系；研究对象为 nanoLC-MS/MS 组合化学库，不能据此推断 GC-EI+RI 演示的性能；补充材料见 [SI PDF](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-025-65282-1/MediaObjects/41467_2025_65282_MOESM1_ESM.pdf)（核验日期：2026-10-17）。
+3. SIRIUS developers. [Frequently asked questions (FAQ): Does SIRIUS support data from GC-MS or DIA experiments?](https://v6.docs.sirius-ms.io/faq/). *SIRIUS 6 Documentation*.
+   - 用途：限定软件适用范围；官方明确传统 EI 谱目前不受支持，GC-MS 须具备软电离、CID 及高分辨率/质量准确度等适当数据条件（官方技术文档，不作为近三年前沿论文；访问及核验日期：2026-10-17）。
+4. MassBank-data. [Fac_Eng_Univ_Tokyo EI 70 eV 参考谱（固定发布版 2025.05.1）](https://github.com/MassBank/MassBank-data/tree/2025.05.1/Fac_Eng_Univ_Tokyo).
+   - 用途：支撑 10.8.4 与配套代码案例的 7 种芳香烃实测参考谱（记录 `JP000961`、`JP000207`、`JP000208`、`JP000209`、`JP002103`、`JP004693`、`JP001537`，CC BY-NC-SA，原始文件未改写；下载日期：2026-10-16，核验日期：2026-10-17）。
+5. Shervashidze, N. 等. [Weisfeiler-Lehman Graph Kernels](https://jmlr.org/papers/v12/shervashidze11a.html). *JMLR* **12**, 2539–2561 (2011)。
+   - 支持 10.6.4 的邻域标签计数及图 11 中的结构表示。计算细节见本章案例。
+6. Xu, K. 等. [How Powerful are Graph Neural Networks?](https://openreview.net/forum?id=ryGs6iA5Km). ICLR 2019。
+   - 用于解释邻居聚合能否区分不同结构，以及固定计数与可训练图网络的区别。
+7. Bushuiev, R. 等. [Self-supervised learning of molecular representations from millions of tandem mass spectra using DreaMS](https://doi.org/10.1038/s41587-025-02663-3). *Nature Biotechnology*，2025 年在线发表。
+   - 对应 10.6.4 和年度研究对照。区分 MS/MS 表示学习和 EI 正向预测。
+8. [MassBank-data 2025.05.1 固定发布版](https://github.com/MassBank/MassBank-data/releases/tag/2025.05.1)，Fac_Eng_Univ_Tokyo。
+   - 图 11 从 60 条候选记录筛出 47 条 70 eV 正离子 EI 谱，包括前述 7 条。作者、仪器、原始 URL、SHA-256 与筛选情况见 `code/ch10_massbank/ch10_exercises/ai_ei/selection.csv`。原谱及相应派生材料沿用 CC BY-NC-SA。
+
+[COMET 原文核验记录](./COMET核验记录.md) · [MassBank 案例组任务单 #45](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/45)
 
 <a id="ch11"></a>
 ## 第11章 化学成像、空间分辨率与多维数据

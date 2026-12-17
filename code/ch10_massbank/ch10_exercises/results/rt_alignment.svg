@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#203044} .small{font-size:15px}.label{font-size:18px}.title{font-size:25px;font-weight:700}</style>
+<rect width="1160" height="540" fill="#f7fafc"/>
+<text x="44" y="44" class="title">内标RT对齐：未参与拟合的模拟检查点残差</text>
+<text x="44" y="76" class="small">仿射漂移是人为设定；四内标拟合，三个检查点只用于检查；全是教学模拟</text>
+<text x="55" y="170" class="label">CHECK1</text>
+<rect x="190" y="150" width="335.3620474407004" height="26" fill="#d18841"/>
+<text x="535.3620474407004" y="170" class="small">对齐前 18.420 s</text>
+<rect x="190" y="184" width="1" height="18" fill="#277d9c"/>
+<text x="215" y="199" class="small">对齐后 -0.029 s（带符号）</text>
+<text x="55" y="270" class="label">CHECK2</text>
+<rect x="190" y="250" width="439.13857677902774" height="26" fill="#d18841"/>
+<text x="639.1385767790277" y="270" class="small">对齐前 24.120 s</text>
+<rect x="190" y="284" width="3.731313444005914" height="18" fill="#277d9c"/>
+<text x="215" y="299" class="small">对齐后 -0.205 s（带符号）</text>
+<text x="55" y="370" class="label">CHECK3</text>
+<rect x="190" y="350" width="583.3333333333334" height="26" fill="#d18841"/>
+<text x="783.3333333333334" y="370" class="small">对齐前 32.040 s</text>
+<rect x="190" y="384" width="6.395169474122523" height="18" fill="#277d9c"/>
+<text x="215" y="399" class="small">对齐后 0.351 s（带符号）</text>
+<text x="55" y="487" class="label">检查点RMSE：25.480 s → 0.235 s</text>
+<text x="55" y="517" class="small">仅说明这组人为漂移的纠正效果，不能外推至真实保留时间漂移。</text>
+</svg>

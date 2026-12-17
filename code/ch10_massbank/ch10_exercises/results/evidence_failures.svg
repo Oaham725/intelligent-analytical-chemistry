@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="760" viewBox="0 0 1160 760">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#203044} .small{font-size:15px}.label{font-size:18px}.title{font-size:25px;font-weight:700}</style>
+<rect width="1160" height="760" fill="#f7fafc"/>
+<text x="44" y="44" class="title">相似谱图不等于唯一结构：四种证据结局</text>
+<text x="44" y="76" class="small">真实公开EI库谱 + 明确标记的模拟查询/RI；教学阈值不能解释为概率</text>
+<rect x="44" y="106" width="530" height="270" rx="14" fill="white" stroke="#d6e1eb"/>
+<text x="62" y="137" class="label">Q2 关键离子衰减：排序改变</text>
+<text x="62" y="185" class="small">m-xylene</text>
+<rect x="177" y="172" width="244.80" height="11" fill="#2a76a6"/>
+<text x="430" y="183" class="small">c=0.9992</text>
+<rect x="177" y="185" width="232.65" height="7" fill="#db8b33"/>
+<text x="62" y="220" class="small">p-xylene</text>
+<rect x="177" y="207" width="244.28" height="11" fill="#2a76a6"/>
+<text x="430" y="218" class="small">c=0.9971</text>
+<rect x="177" y="220" width="244.64" height="7" fill="#db8b33"/>
+<text x="62" y="255" class="small">o-xylene</text>
+<rect x="177" y="242" width="243.49" height="11" fill="#2a76a6"/>
+<text x="430" y="253" class="small">c=0.9938</text>
+<rect x="177" y="255" width="121.74" height="7" fill="#c9cfd5"/>
+<text x="62" y="290" class="small">ethylbenzene</text>
+<rect x="177" y="277" width="224.47" height="11" fill="#2a76a6"/>
+<text x="430" y="288" class="small">c=0.9162</text>
+<rect x="177" y="290" width="124.48" height="7" fill="#db8b33"/>
+<text x="62" y="337" class="small">规则支持暂定候选；仍需同条件标准品等确认</text>
+<text x="62" y="359" class="small">余弦Top-1: m-xylene；RI: 878.0</text>
+<rect x="602" y="106" width="530" height="270" rx="14" fill="white" stroke="#d6e1eb"/>
+<text x="620" y="137" class="label">Q3 间/对二甲苯：保留歧义</text>
+<text x="620" y="185" class="small">p-xylene</text>
+<rect x="735" y="172" width="245.00" height="11" fill="#2a76a6"/>
+<text x="988" y="183" class="small">c=1.0000</text>
+<rect x="735" y="185" width="238.87" height="7" fill="#db8b33"/>
+<text x="620" y="220" class="small">m-xylene</text>
+<rect x="735" y="207" width="244.48" height="11" fill="#2a76a6"/>
+<text x="988" y="218" class="small">c=0.9979</text>
+<rect x="735" y="220" width="238.61" height="7" fill="#db8b33"/>
+<text x="620" y="255" class="small">o-xylene</text>
+<rect x="735" y="242" width="241.29" height="11" fill="#2a76a6"/>
+<text x="988" y="253" class="small">c=0.9849</text>
+<rect x="735" y="255" width="120.65" height="7" fill="#c9cfd5"/>
+<text x="620" y="290" class="small">ethylbenzene</text>
+<rect x="735" y="277" width="217.33" height="11" fill="#2a76a6"/>
+<text x="988" y="288" class="small">c=0.8871</text>
+<rect x="735" y="290" width="114.79" height="7" fill="#db8b33"/>
+<text x="620" y="337" class="small">前两位融合分差小于0.03：保留异构体歧义</text>
+<text x="620" y="359" class="small">余弦Top-1: p-xylene；RI: 879.0</text>
+<rect x="44" y="400" width="530" height="270" rx="14" fill="white" stroke="#d6e1eb"/>
+<text x="62" y="431" class="label">Q4 无RI：只给候选</text>
+<text x="62" y="479" class="small">p-xylene</text>
+<rect x="177" y="466" width="245.00" height="11" fill="#2a76a6"/>
+<text x="430" y="477" class="small">c=1.0000</text>
+<text x="62" y="514" class="small">m-xylene</text>
+<rect x="177" y="501" width="244.48" height="11" fill="#2a76a6"/>
+<text x="430" y="512" class="small">c=0.9979</text>
+<text x="62" y="549" class="small">o-xylene</text>
+<rect x="177" y="536" width="241.29" height="11" fill="#2a76a6"/>
+<text x="430" y="547" class="small">c=0.9849</text>
+<text x="62" y="584" class="small">ethylbenzene</text>
+<rect x="177" y="571" width="217.33" height="11" fill="#2a76a6"/>
+<text x="430" y="582" class="small">c=0.8871</text>
+<text x="62" y="631" class="small">缺少RI：只报告谱图候选</text>
+<text x="62" y="653" class="small">余弦Top-1: p-xylene；RI: 缺失</text>
+<rect x="602" y="400" width="530" height="270" rx="14" fill="white" stroke="#d6e1eb"/>
+<text x="620" y="431" class="label">Q5 RI冲突：拒识</text>
+<text x="620" y="479" class="small">o-xylene</text>
+<rect x="735" y="466" width="245.00" height="11" fill="#2a76a6"/>
+<text x="988" y="477" class="small">c=1.0000</text>
+<rect x="735" y="479" width="122.50" height="7" fill="#c9cfd5"/>
+<text x="620" y="514" class="small">m-xylene</text>
+<rect x="735" y="501" width="243.02" height="11" fill="#2a76a6"/>
+<text x="988" y="512" class="small">c=0.9919</text>
+<rect x="735" y="514" width="121.51" height="7" fill="#c9cfd5"/>
+<text x="620" y="549" class="small">p-xylene</text>
+<rect x="735" y="536" width="241.29" height="11" fill="#2a76a6"/>
+<text x="988" y="547" class="small">c=0.9849</text>
+<rect x="735" y="549" width="120.65" height="7" fill="#c9cfd5"/>
+<text x="620" y="584" class="small">ethylbenzene</text>
+<rect x="735" y="571" width="231.46" height="11" fill="#2a76a6"/>
+<text x="988" y="582" class="small">c=0.9447</text>
+<rect x="735" y="584" width="115.73" height="7" fill="#c9cfd5"/>
+<text x="620" y="631" class="small">可用谱图候选均与RI窗口冲突</text>
+<text x="620" y="653" class="small">余弦Top-1: o-xylene；RI: 1040.0</text>
+<text x="44" y="726" class="small">蓝：余弦；橙：合格候选融合分；灰：不合格融合分。Q2为故意设计的扰动，不能估计真实识别性能。</text>
+</svg>

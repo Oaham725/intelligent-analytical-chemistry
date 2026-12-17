@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="690" viewBox="0 0 1280 690">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#203044} .small{font-size:15px}.label{font-size:18px}.title{font-size:25px;font-weight:700}</style>
+<rect width="1280" height="690" fill="#f7fafc"/>
+<text x="44" y="44" class="title">移除来源化合物后：相似库外谱仍可能被错误接纳</text>
+<text x="44" y="76" class="small">每次从7种库移除1种，再用被移除谱派生的查询检索剩余6种；原规则与模拟RI不改</text>
+<text x="45" y="130" class="label">来源化合物</text>
+<text x="260" y="130" class="label">最高余弦</text>
+<text x="435" y="130" class="label">规则输出</text>
+<text x="780" y="130" class="label">情境结局</text>
+<rect x="35" y="142" width="1200" height="52" rx="6" fill="#fff1e5"/>
+<text x="45" y="175" class="small">ethylbenzene</text>
+<text x="260" y="175" class="small">0.944733</text>
+<text x="435" y="175" class="small">p-xylene</text>
+<text x="780" y="175" class="small">库外物被错误暂定为库内候选</text>
+<rect x="35" y="203" width="1200" height="52" rx="6" fill="#fff1e5"/>
+<text x="45" y="236" class="small">o-xylene</text>
+<text x="260" y="236" class="small">0.991926</text>
+<text x="435" y="236" class="small">m-xylene</text>
+<text x="780" y="236" class="small">库外物被错误暂定为库内候选</text>
+<rect x="35" y="264" width="1200" height="52" rx="6" fill="#fff1e5"/>
+<text x="45" y="297" class="small">m-xylene</text>
+<text x="260" y="297" class="small">0.997864</text>
+<text x="435" y="297" class="small">p-xylene</text>
+<text x="780" y="297" class="small">库外物被错误暂定为库内候选</text>
+<rect x="35" y="325" width="1200" height="52" rx="6" fill="#fff1e5"/>
+<text x="45" y="358" class="small">p-xylene</text>
+<text x="260" y="358" class="small">0.997864</text>
+<text x="435" y="358" class="small">m-xylene</text>
+<text x="780" y="358" class="small">库外物被错误暂定为库内候选</text>
+<rect x="35" y="386" width="1200" height="52" rx="6" fill="#eaf5f4"/>
+<text x="45" y="419" class="small">benzene</text>
+<text x="260" y="419" class="small">0.122355</text>
+<text x="435" y="419" class="small">拒识</text>
+<text x="780" y="419" class="small">低相似拒识</text>
+<rect x="35" y="447" width="1200" height="52" rx="6" fill="#eaf5f4"/>
+<text x="45" y="480" class="small">toluene</text>
+<text x="260" y="480" class="small">0.808471</text>
+<text x="435" y="480" class="small">拒识</text>
+<text x="780" y="480" class="small">RI冲突拒识</text>
+<rect x="35" y="508" width="1200" height="52" rx="6" fill="#eaf5f4"/>
+<text x="45" y="541" class="small">cumene</text>
+<text x="260" y="541" class="small">0.330066</text>
+<text x="435" y="541" class="small">拒识</text>
+<text x="780" y="541" class="small">低相似拒识</text>
+<text x="45" y="630" class="label">4种C8H10在来源缺席时仍被错误暂定；“较大分差”不能证明真实结构在库中。</text>
+<text x="45" y="664" class="small">仅7个人工留一情境的行为检查；不是独立实测准确率。所有RI为模拟，未调整默认阈值以改善结果。</text>
+</svg>
