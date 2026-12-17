@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#203044} .small{font-size:15px}.label{font-size:18px}.title{font-size:25px;font-weight:700}</style>
+<rect width="1200" height="750" fill="#f7fafc"/>
+<text x="44" y="44" class="title">七种真实公开EI谱的相似性矩阵</text>
+<text x="44" y="76" class="small">MassBank-data 2025.05.1；全部EI 70 eV；普通原强度余弦；所有原始来源与许可见清单</text>
+<text x="45" y="202" class="small">ethylbenzene</text>
+<text transform="translate(245,145) rotate(-30)" class="small">ethylbenzene</text>
+<rect x="225" y="160" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="232" y="200" font-size="14" fill="white">1.000</text>
+<rect x="295" y="160" width="68" height="68" fill="rgb(74,130,176)"/>
+<text x="302" y="200" font-size="14" fill="white">0.945</text>
+<rect x="365" y="160" width="68" height="68" fill="rgb(81,135,179)"/>
+<text x="372" y="200" font-size="14" fill="white">0.911</text>
+<rect x="435" y="160" width="68" height="68" fill="rgb(85,138,181)"/>
+<text x="442" y="200" font-size="14" fill="white">0.887</text>
+<rect x="505" y="160" width="68" height="68" fill="rgb(226,235,243)"/>
+<text x="512" y="200" font-size="14" fill="#203044">0.105</text>
+<rect x="575" y="160" width="68" height="68" fill="rgb(99,147,187)"/>
+<text x="582" y="200" font-size="14" fill="white">0.808</text>
+<rect x="645" y="160" width="68" height="68" fill="rgb(221,232,241)"/>
+<text x="652" y="200" font-size="14" fill="#203044">0.131</text>
+<text x="45" y="272" class="small">o-xylene</text>
+<text transform="translate(315,145) rotate(-30)" class="small">o-xylene</text>
+<rect x="225" y="230" width="68" height="68" fill="rgb(74,130,176)"/>
+<text x="232" y="270" font-size="14" fill="white">0.945</text>
+<rect x="295" y="230" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="302" y="270" font-size="14" fill="white">1.000</text>
+<rect x="365" y="230" width="68" height="68" fill="rgb(66,125,172)"/>
+<text x="372" y="270" font-size="14" fill="white">0.992</text>
+<rect x="435" y="230" width="68" height="68" fill="rgb(67,125,173)"/>
+<text x="442" y="270" font-size="14" fill="white">0.985</text>
+<rect x="505" y="230" width="68" height="68" fill="rgb(222,233,242)"/>
+<text x="512" y="270" font-size="14" fill="#203044">0.122</text>
+<rect x="575" y="230" width="68" height="68" fill="rgb(110,155,192)"/>
+<text x="582" y="270" font-size="14" fill="#203044">0.746</text>
+<rect x="645" y="230" width="68" height="68" fill="rgb(197,216,231)"/>
+<text x="652" y="270" font-size="14" fill="#203044">0.262</text>
+<text x="45" y="342" class="small">m-xylene</text>
+<text transform="translate(385,145) rotate(-30)" class="small">m-xylene</text>
+<rect x="225" y="300" width="68" height="68" fill="rgb(81,135,179)"/>
+<text x="232" y="340" font-size="14" fill="white">0.911</text>
+<rect x="295" y="300" width="68" height="68" fill="rgb(66,125,172)"/>
+<text x="302" y="340" font-size="14" fill="white">0.992</text>
+<rect x="365" y="300" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="372" y="340" font-size="14" fill="white">1.000</text>
+<rect x="435" y="300" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="442" y="340" font-size="14" fill="white">0.998</text>
+<rect x="505" y="300" width="68" height="68" fill="rgb(228,237,244)"/>
+<text x="512" y="340" font-size="14" fill="#203044">0.092</text>
+<rect x="575" y="300" width="68" height="68" fill="rgb(117,160,195)"/>
+<text x="582" y="340" font-size="14" fill="#203044">0.706</text>
+<rect x="645" y="300" width="68" height="68" fill="rgb(191,212,228)"/>
+<text x="652" y="340" font-size="14" fill="#203044">0.295</text>
+<text x="45" y="412" class="small">p-xylene</text>
+<text transform="translate(455,145) rotate(-30)" class="small">p-xylene</text>
+<rect x="225" y="370" width="68" height="68" fill="rgb(85,138,181)"/>
+<text x="232" y="410" font-size="14" fill="white">0.887</text>
+<rect x="295" y="370" width="68" height="68" fill="rgb(67,125,173)"/>
+<text x="302" y="410" font-size="14" fill="white">0.985</text>
+<rect x="365" y="370" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="372" y="410" font-size="14" fill="white">0.998</text>
+<rect x="435" y="370" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="442" y="410" font-size="14" fill="white">1.000</text>
+<rect x="505" y="370" width="68" height="68" fill="rgb(228,237,244)"/>
+<text x="512" y="410" font-size="14" fill="#203044">0.093</text>
+<rect x="575" y="370" width="68" height="68" fill="rgb(121,163,197)"/>
+<text x="582" y="410" font-size="14" fill="#203044">0.687</text>
+<rect x="645" y="370" width="68" height="68" fill="rgb(185,207,225)"/>
+<text x="652" y="410" font-size="14" fill="#203044">0.330</text>
+<text x="45" y="482" class="small">benzene</text>
+<text transform="translate(525,145) rotate(-30)" class="small">benzene</text>
+<rect x="225" y="440" width="68" height="68" fill="rgb(226,235,243)"/>
+<text x="232" y="480" font-size="14" fill="#203044">0.105</text>
+<rect x="295" y="440" width="68" height="68" fill="rgb(222,233,242)"/>
+<text x="302" y="480" font-size="14" fill="#203044">0.122</text>
+<rect x="365" y="440" width="68" height="68" fill="rgb(228,237,244)"/>
+<text x="372" y="480" font-size="14" fill="#203044">0.092</text>
+<rect x="435" y="440" width="68" height="68" fill="rgb(228,237,244)"/>
+<text x="442" y="480" font-size="14" fill="#203044">0.093</text>
+<rect x="505" y="440" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="512" y="480" font-size="14" fill="white">1.000</text>
+<rect x="575" y="440" width="68" height="68" fill="rgb(236,243,248)"/>
+<text x="582" y="480" font-size="14" fill="#203044">0.046</text>
+<rect x="645" y="440" width="68" height="68" fill="rgb(224,234,242)"/>
+<text x="652" y="480" font-size="14" fill="#203044">0.116</text>
+<text x="45" y="552" class="small">toluene</text>
+<text transform="translate(595,145) rotate(-30)" class="small">toluene</text>
+<rect x="225" y="510" width="68" height="68" fill="rgb(99,147,187)"/>
+<text x="232" y="550" font-size="14" fill="white">0.808</text>
+<rect x="295" y="510" width="68" height="68" fill="rgb(110,155,192)"/>
+<text x="302" y="550" font-size="14" fill="#203044">0.746</text>
+<rect x="365" y="510" width="68" height="68" fill="rgb(117,160,195)"/>
+<text x="372" y="550" font-size="14" fill="#203044">0.706</text>
+<rect x="435" y="510" width="68" height="68" fill="rgb(121,163,197)"/>
+<text x="442" y="550" font-size="14" fill="#203044">0.687</text>
+<rect x="505" y="510" width="68" height="68" fill="rgb(236,243,248)"/>
+<text x="512" y="550" font-size="14" fill="#203044">0.046</text>
+<rect x="575" y="510" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="582" y="550" font-size="14" fill="white">1.000</text>
+<rect x="645" y="510" width="68" height="68" fill="rgb(230,239,245)"/>
+<text x="652" y="550" font-size="14" fill="#203044">0.079</text>
+<text x="45" y="622" class="small">cumene</text>
+<text transform="translate(665,145) rotate(-30)" class="small">cumene</text>
+<rect x="225" y="580" width="68" height="68" fill="rgb(221,232,241)"/>
+<text x="232" y="620" font-size="14" fill="#203044">0.131</text>
+<rect x="295" y="580" width="68" height="68" fill="rgb(197,216,231)"/>
+<text x="302" y="620" font-size="14" fill="#203044">0.262</text>
+<rect x="365" y="580" width="68" height="68" fill="rgb(191,212,228)"/>
+<text x="372" y="620" font-size="14" fill="#203044">0.295</text>
+<rect x="435" y="580" width="68" height="68" fill="rgb(185,207,225)"/>
+<text x="442" y="620" font-size="14" fill="#203044">0.330</text>
+<rect x="505" y="580" width="68" height="68" fill="rgb(224,234,242)"/>
+<text x="512" y="620" font-size="14" fill="#203044">0.116</text>
+<rect x="575" y="580" width="68" height="68" fill="rgb(230,239,245)"/>
+<text x="582" y="620" font-size="14" fill="#203044">0.079</text>
+<rect x="645" y="580" width="68" height="68" fill="rgb(65,124,172)"/>
+<text x="652" y="620" font-size="14" fill="white">1.000</text>
+<text x="765" y="220" class="label">最接近的异构体对：</text>
+<text x="765" y="254" class="small">m-/p-xylene: 0.997864</text>
+<text x="765" y="306" class="small">苯：主要EI峰与C8H10不同</text>
+<text x="765" y="338" class="small">甲苯—乙苯：0.808471</text>
+<text x="765" y="370" class="small">异丙苯—对二甲苯：0.330066</text>
+<text x="45" y="705" class="small">原始EI为公开实验谱；查询、RI及后续扰动均为模拟。数据许可CC BY-NC-SA，作者见extended_source_manifest.json。</text>
+</svg>

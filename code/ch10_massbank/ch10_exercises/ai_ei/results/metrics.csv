@@ -1,0 +1,7 @@
+﻿model,mean_true_cosine,unique_correct,tied_top,unique_wrong
+mean,0.6992165263,0,8,0
+atom_mix,0.8042395724,0,7,1
+graph_abs,0.5885346441,2,0,6
+graph_loss,0.7754025146,2,0,6
+graph_mix,0.7705267843,1,0,7
+other_record,0.7930821026,3,0,5

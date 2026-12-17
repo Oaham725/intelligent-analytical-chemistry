@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#203044} .small{font-size:15px}.label{font-size:18px}.title{font-size:25px;font-weight:700}</style>
+<rect width="1280" height="840" fill="#f7fafc"/>
+<text x="44" y="44" class="title">阈值敏感性：减少错误接纳会改变候选保留数量</text>
+<text x="44" y="76" class="small">固定派生查询σ=.15、缺峰10%，每格70例；仅探索性对照，不按本表挑选“最佳参数”</text>
+<text x="65" y="120" class="label">来源保留：回到来源标签 / 70</text>
+<text x="175" y="157" class="small">RI窗5</text>
+<text x="277" y="157" class="small">RI窗10</text>
+<text x="379" y="157" class="small">RI窗20</text>
+<text x="481" y="157" class="small">RI窗40</text>
+<text x="50" y="227" class="small">c≥0.8</text>
+<rect x="163" y="175" width="96" height="96" fill="#d9eef4"/>
+<text x="195" y="229" class="label">66</text>
+<rect x="265" y="175" width="96" height="96" fill="#d9eef4"/>
+<text x="297" y="229" class="label">66</text>
+<rect x="367" y="175" width="96" height="96" fill="#d9eef4"/>
+<text x="399" y="229" class="label">66</text>
+<rect x="469" y="175" width="96" height="96" fill="#d9eef4"/>
+<text x="501" y="229" class="label">51</text>
+<text x="50" y="329" class="small">c≥0.9</text>
+<rect x="163" y="277" width="96" height="96" fill="#d9eef4"/>
+<text x="195" y="331" class="label">65</text>
+<rect x="265" y="277" width="96" height="96" fill="#d9eef4"/>
+<text x="297" y="331" class="label">65</text>
+<rect x="367" y="277" width="96" height="96" fill="#d9eef4"/>
+<text x="399" y="331" class="label">65</text>
+<rect x="469" y="277" width="96" height="96" fill="#d9eef4"/>
+<text x="501" y="331" class="label">50</text>
+<text x="50" y="431" class="small">c≥0.95</text>
+<rect x="163" y="379" width="96" height="96" fill="#d9eef4"/>
+<text x="195" y="433" class="label">61</text>
+<rect x="265" y="379" width="96" height="96" fill="#d9eef4"/>
+<text x="297" y="433" class="label">61</text>
+<rect x="367" y="379" width="96" height="96" fill="#d9eef4"/>
+<text x="399" y="433" class="label">61</text>
+<rect x="469" y="379" width="96" height="96" fill="#d9eef4"/>
+<text x="501" y="433" class="label">46</text>
+<text x="50" y="533" class="small">c≥0.99</text>
+<rect x="163" y="481" width="96" height="96" fill="#d9eef4"/>
+<text x="195" y="535" class="label">40</text>
+<rect x="265" y="481" width="96" height="96" fill="#d9eef4"/>
+<text x="297" y="535" class="label">40</text>
+<rect x="367" y="481" width="96" height="96" fill="#d9eef4"/>
+<text x="399" y="535" class="label">40</text>
+<rect x="469" y="481" width="96" height="96" fill="#d9eef4"/>
+<text x="501" y="535" class="label">28</text>
+<text x="50" y="635" class="small">c≥0.999</text>
+<rect x="163" y="583" width="96" height="96" fill="#d9eef4"/>
+<text x="195" y="637" class="label">0</text>
+<rect x="265" y="583" width="96" height="96" fill="#d9eef4"/>
+<text x="297" y="637" class="label">0</text>
+<rect x="367" y="583" width="96" height="96" fill="#d9eef4"/>
+<text x="399" y="637" class="label">0</text>
+<rect x="469" y="583" width="96" height="96" fill="#d9eef4"/>
+<text x="501" y="637" class="label">0</text>
+<text x="690" y="120" class="label">来源移除：错误接纳 / 70</text>
+<text x="800" y="157" class="small">RI窗5</text>
+<text x="902" y="157" class="small">RI窗10</text>
+<text x="1004" y="157" class="small">RI窗20</text>
+<text x="1106" y="157" class="small">RI窗40</text>
+<text x="675" y="227" class="small">c≥0.8</text>
+<rect x="788" y="175" width="96" height="96" fill="#f5dec9"/>
+<text x="820" y="229" class="label">20</text>
+<rect x="890" y="175" width="96" height="96" fill="#f5dec9"/>
+<text x="922" y="229" class="label">20</text>
+<rect x="992" y="175" width="96" height="96" fill="#f5dec9"/>
+<text x="1024" y="229" class="label">38</text>
+<rect x="1094" y="175" width="96" height="96" fill="#f5dec9"/>
+<text x="1126" y="229" class="label">23</text>
+<text x="675" y="329" class="small">c≥0.9</text>
+<rect x="788" y="277" width="96" height="96" fill="#f5dec9"/>
+<text x="820" y="331" class="label">19</text>
+<rect x="890" y="277" width="96" height="96" fill="#f5dec9"/>
+<text x="922" y="331" class="label">19</text>
+<rect x="992" y="277" width="96" height="96" fill="#f5dec9"/>
+<text x="1024" y="331" class="label">37</text>
+<rect x="1094" y="277" width="96" height="96" fill="#f5dec9"/>
+<text x="1126" y="331" class="label">32</text>
+<text x="675" y="431" class="small">c≥0.95</text>
+<rect x="788" y="379" width="96" height="96" fill="#f5dec9"/>
+<text x="820" y="433" class="label">16</text>
+<rect x="890" y="379" width="96" height="96" fill="#f5dec9"/>
+<text x="922" y="433" class="label">16</text>
+<rect x="992" y="379" width="96" height="96" fill="#f5dec9"/>
+<text x="1024" y="433" class="label">27</text>
+<rect x="1094" y="379" width="96" height="96" fill="#f5dec9"/>
+<text x="1126" y="433" class="label">22</text>
+<text x="675" y="533" class="small">c≥0.99</text>
+<rect x="788" y="481" width="96" height="96" fill="#f5dec9"/>
+<text x="820" y="535" class="label">12</text>
+<rect x="890" y="481" width="96" height="96" fill="#f5dec9"/>
+<text x="922" y="535" class="label">12</text>
+<rect x="992" y="481" width="96" height="96" fill="#f5dec9"/>
+<text x="1024" y="535" class="label">13</text>
+<rect x="1094" y="481" width="96" height="96" fill="#f5dec9"/>
+<text x="1126" y="535" class="label">13</text>
+<text x="675" y="635" class="small">c≥0.999</text>
+<rect x="788" y="583" width="96" height="96" fill="#f5dec9"/>
+<text x="820" y="637" class="label">0</text>
+<rect x="890" y="583" width="96" height="96" fill="#f5dec9"/>
+<text x="922" y="637" class="label">0</text>
+<rect x="992" y="583" width="96" height="96" fill="#f5dec9"/>
+<text x="1024" y="637" class="label">0</text>
+<rect x="1094" y="583" width="96" height="96" fill="#f5dec9"/>
+<text x="1126" y="637" class="label">0</text>
+<text x="45" y="750" class="small">默认阈值仍为c≥.8、RI窗20、融合差.03；未使用敏感性查询进行训练或阈值校准。</text>
+<text x="45" y="785" class="small">RI为模拟。部署真实分析任务需要独立真实样品、库外干扰物与实验条件相容的验证数据。</text>
+</svg>

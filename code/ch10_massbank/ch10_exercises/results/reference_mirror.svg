@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#203044} .small{font-size:15px}.label{font-size:18px}.title{font-size:25px;font-weight:700}</style>
+<rect width="1160" height="600" fill="#f7fafc"/>
+<text x="44" y="44" class="title">公开EI参考谱：间二甲苯与对二甲苯高度相似</text>
+<text x="44" y="76" class="small">MassBank JP000208 / JP000209，EI 70 eV；CC BY-NC-SA；镜像显示原始强度，非新测数据</text>
+<path d="M74 310 H1080" stroke="#7a8898"/>
+<path d="M144.00 310 V303.52" stroke="#2a76a6" stroke-width="3"/>
+<path d="M254.00 310 V308.35" stroke="#2a76a6" stroke-width="3"/>
+<path d="M264.00 310 V297.91" stroke="#2a76a6" stroke-width="3"/>
+<path d="M284.00 310 V307.84" stroke="#2a76a6" stroke-width="3"/>
+<path d="M374.00 310 V304.82" stroke="#2a76a6" stroke-width="3"/>
+<path d="M384.00 310 V293.91" stroke="#2a76a6" stroke-width="3"/>
+<path d="M394.00 310 V303.52" stroke="#2a76a6" stroke-width="3"/>
+<path d="M404.00 310 V306.22" stroke="#2a76a6" stroke-width="3"/>
+<path d="M494.00 310 V307.95" stroke="#2a76a6" stroke-width="3"/>
+<path d="M504.00 310 V304.18" stroke="#2a76a6" stroke-width="3"/>
+<path d="M524.00 310 V300.40" stroke="#2a76a6" stroke-width="3"/>
+<path d="M644.00 310 V290.35" stroke="#2a76a6" stroke-width="3"/>
+<path d="M654.00 310 V301.68" stroke="#2a76a6" stroke-width="3"/>
+<path d="M664.00 310 V295.41" stroke="#2a76a6" stroke-width="3"/>
+<path d="M764.00 310 V307.51" stroke="#2a76a6" stroke-width="3"/>
+<path d="M784.00 310 V145.02" stroke="#2a76a6" stroke-width="3"/>
+<text x="777.00" y="136.02" class="small">91</text>
+<path d="M794.00 310 V297.79" stroke="#2a76a6" stroke-width="3"/>
+<path d="M894.00 310 V308.17" stroke="#2a76a6" stroke-width="3"/>
+<path d="M904.00 310 V299.21" stroke="#2a76a6" stroke-width="3"/>
+<path d="M914.00 310 V306.44" stroke="#2a76a6" stroke-width="3"/>
+<path d="M924.00 310 V268.63" stroke="#2a76a6" stroke-width="3"/>
+<text x="917.00" y="259.63" class="small">105</text>
+<path d="M934.00 310 V226.86" stroke="#2a76a6" stroke-width="3"/>
+<text x="927.00" y="217.86" class="small">106</text>
+<path d="M944.00 310 V302.99" stroke="#2a76a6" stroke-width="3"/>
+<path d="M144.00 310 V313.58" stroke="#db8b33" stroke-width="3"/>
+<path d="M254.00 310 V311.85" stroke="#db8b33" stroke-width="3"/>
+<path d="M264.00 310 V323.91" stroke="#db8b33" stroke-width="3"/>
+<path d="M284.00 310 V312.39" stroke="#db8b33" stroke-width="3"/>
+<path d="M374.00 310 V314.67" stroke="#db8b33" stroke-width="3"/>
+<path d="M384.00 310 V322.06" stroke="#db8b33" stroke-width="3"/>
+<path d="M394.00 310 V314.24" stroke="#db8b33" stroke-width="3"/>
+<path d="M404.00 310 V313.15" stroke="#db8b33" stroke-width="3"/>
+<path d="M494.00 310 V312.39" stroke="#db8b33" stroke-width="3"/>
+<path d="M504.00 310 V316.85" stroke="#db8b33" stroke-width="3"/>
+<path d="M524.00 310 V319.78" stroke="#db8b33" stroke-width="3"/>
+<path d="M644.00 310 V327.82" stroke="#db8b33" stroke-width="3"/>
+<path d="M654.00 310 V318.91" stroke="#db8b33" stroke-width="3"/>
+<path d="M664.00 310 V323.05" stroke="#db8b33" stroke-width="3"/>
+<path d="M764.00 310 V312.82" stroke="#db8b33" stroke-width="3"/>
+<path d="M784.00 310 V474.98" stroke="#db8b33" stroke-width="3"/>
+<text x="777.00" y="496.98" class="small">91</text>
+<path d="M794.00 310 V321.96" stroke="#db8b33" stroke-width="3"/>
+<path d="M894.00 310 V311.65" stroke="#db8b33" stroke-width="3"/>
+<path d="M904.00 310 V320.43" stroke="#db8b33" stroke-width="3"/>
+<path d="M914.00 310 V313.15" stroke="#db8b33" stroke-width="3"/>
+<path d="M924.00 310 V343.91" stroke="#db8b33" stroke-width="3"/>
+<text x="917.00" y="365.91" class="small">105</text>
+<path d="M934.00 310 V383.47" stroke="#db8b33" stroke-width="3"/>
+<text x="927.00" y="405.47" class="small">106</text>
+<path d="M944.00 310 V315.76" stroke="#db8b33" stroke-width="3"/>
+<text x="64.0" y="535" class="small">20</text>
+<text x="164.0" y="535" class="small">30</text>
+<text x="264.0" y="535" class="small">40</text>
+<text x="364.0" y="535" class="small">50</text>
+<text x="464.0" y="535" class="small">60</text>
+<text x="564.0" y="535" class="small">70</text>
+<text x="664.0" y="535" class="small">80</text>
+<text x="764.0" y="535" class="small">90</text>
+<text x="864.0" y="535" class="small">100</text>
+<text x="964.0" y="535" class="small">110</text>
+<text x="1064.0" y="535" class="small">120</text>
+<text x="80" y="118" class="label">上：对二甲苯（p-xylene）</text>
+<text x="80" y="490" class="label">下：间二甲苯（m-xylene）</text>
+<text x="1060" y="567" class="small">m/z</text>
+<text x="585" y="118" class="label">稀疏匹配余弦 c = 0.997864</text>
+<text x="80" y="592" class="small">数据作者：TAJIMA S, GUNMA COLLEGE OF TECHNOLOGY；MassBank-data 2025.05.1</text>
+</svg>

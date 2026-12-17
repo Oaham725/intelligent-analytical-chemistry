@@ -1,0 +1,628 @@
+[
+  {
+    "query": {
+      "id": "m-xylene_s0_d0_r0",
+      "source_label": "m-xylene",
+      "peaks": [
+        [
+          27.04,
+          2.17
+        ],
+        [
+          38.04,
+          1.12
+        ],
+        [
+          39.04,
+          8.43
+        ],
+        [
+          41.04,
+          1.45
+        ],
+        [
+          50.04,
+          2.83
+        ],
+        [
+          51.04,
+          7.31
+        ],
+        [
+          52.04,
+          2.57
+        ],
+        [
+          53.04,
+          1.91
+        ],
+        [
+          62.04,
+          1.45
+        ],
+        [
+          63.04,
+          4.15
+        ],
+        [
+          65.04,
+          5.93
+        ],
+        [
+          77.04,
+          10.8
+        ],
+        [
+          78.04,
+          5.4
+        ],
+        [
+          79.04,
+          7.91
+        ],
+        [
+          89.04,
+          1.71
+        ],
+        [
+          91.04,
+          99.99
+        ],
+        [
+          92.04,
+          7.25
+        ],
+        [
+          102.04,
+          1.0
+        ],
+        [
+          103.04,
+          6.32
+        ],
+        [
+          104.04,
+          1.91
+        ],
+        [
+          105.04,
+          20.55
+        ],
+        [
+          106.04,
+          44.53
+        ],
+        [
+          107.04,
+          3.49
+        ]
+      ],
+      "ri": 880.0,
+      "data_origin": "teaching simulation from MSBNK-Fac_Eng_Univ_Tokyo-JP000208; simulated RI; not an independent measurement",
+      "sigma": 0.0,
+      "missing_fraction": 0.0,
+      "repeat": 0,
+      "removed_peak_count": 0
+    },
+    "mode": "open_set",
+    "rules": {
+      "mz_tolerance_da": 0.3,
+      "minimum_cosine": 0.8,
+      "ri_window": 20.0,
+      "cosine_weight": 0.5,
+      "ri_weight": 0.5,
+      "ambiguity_gap": 0.03
+    },
+    "removed_original_mz": [],
+    "result": {
+      "query_id": "m-xylene_s0_d0_r0",
+      "baseline_forced_top1": "p-xylene",
+      "baseline_top3": [
+        "p-xylene",
+        "o-xylene",
+        "ethylbenzene"
+      ],
+      "fused_order": [
+        "p-xylene",
+        "o-xylene",
+        "ethylbenzene"
+      ],
+      "status": "tentative_candidate",
+      "selected": "p-xylene",
+      "reason_zh": "规则支持暂定候选；仍需同条件标准品等确认",
+      "evidence": [
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.997863927178879,
+          "matched_peak_count": 23,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": 880.0,
+          "delta_ri": 2.0,
+          "ri_score": 0.9,
+          "fused_score": 0.9489319635894395,
+          "eligible": true
+        },
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.9919262053193615,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": 880.0,
+          "delta_ri": 20.0,
+          "ri_score": 0.0,
+          "fused_score": 0.49596310265968074,
+          "eligible": true
+        },
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.9108367101515886,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 860.0,
+          "query_ri": 880.0,
+          "delta_ri": 20.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4554183550757943,
+          "eligible": true
+        },
+        {
+          "candidate": "toluene",
+          "name_zh": "甲苯",
+          "cosine": 0.7061676578946561,
+          "matched_peak_count": 11,
+          "cosine_defined": true,
+          "reference_ri": 760.0,
+          "query_ri": 880.0,
+          "delta_ri": 120.0,
+          "ri_score": 0.0,
+          "fused_score": 0.35308382894732804,
+          "eligible": false
+        },
+        {
+          "candidate": "cumene",
+          "name_zh": "异丙苯",
+          "cosine": 0.2945624981582494,
+          "matched_peak_count": 20,
+          "cosine_defined": true,
+          "reference_ri": 930.0,
+          "query_ri": 880.0,
+          "delta_ri": 50.0,
+          "ri_score": 0.0,
+          "fused_score": 0.1472812490791247,
+          "eligible": false
+        },
+        {
+          "candidate": "benzene",
+          "name_zh": "苯",
+          "cosine": 0.09204137033605124,
+          "matched_peak_count": 10,
+          "cosine_defined": true,
+          "reference_ri": 650.0,
+          "query_ri": 880.0,
+          "delta_ri": 230.0,
+          "ri_score": 0.0,
+          "fused_score": 0.04602068516802562,
+          "eligible": false
+        }
+      ],
+      "source_label": "m-xylene",
+      "data_origin": "teaching simulation from MSBNK-Fac_Eng_Univ_Tokyo-JP000208; simulated RI; not an independent measurement"
+    }
+  },
+  {
+    "query": {
+      "id": "ethylbenzene_s0_d0_r0",
+      "source_label": "ethylbenzene",
+      "peaks": [
+        [
+          39.04,
+          6.5
+        ],
+        [
+          50.04,
+          5.3
+        ],
+        [
+          51.04,
+          10.7
+        ],
+        [
+          52.04,
+          0.35
+        ],
+        [
+          62.04,
+          2.0
+        ],
+        [
+          63.04,
+          4.9
+        ],
+        [
+          65.04,
+          10.9
+        ],
+        [
+          77.04,
+          0.92
+        ],
+        [
+          78.04,
+          8.0
+        ],
+        [
+          79.04,
+          4.2
+        ],
+        [
+          89.04,
+          2.8
+        ],
+        [
+          91.04,
+          99.99
+        ],
+        [
+          92.04,
+          7.6
+        ],
+        [
+          103.04,
+          3.1
+        ],
+        [
+          105.04,
+          4.5
+        ],
+        [
+          106.04,
+          2.73
+        ],
+        [
+          107.04,
+          2.5
+        ]
+      ],
+      "ri": 860.0,
+      "data_origin": "teaching simulation from MSBNK-Fac_Eng_Univ_Tokyo-JP000961; simulated RI; not an independent measurement",
+      "sigma": 0.0,
+      "missing_fraction": 0.0,
+      "repeat": 0,
+      "removed_peak_count": 0
+    },
+    "mode": "open_set",
+    "rules": {
+      "mz_tolerance_da": 0.3,
+      "minimum_cosine": 0.8,
+      "ri_window": 20.0,
+      "cosine_weight": 0.5,
+      "ri_weight": 0.5,
+      "ambiguity_gap": 0.03
+    },
+    "removed_original_mz": [],
+    "result": {
+      "query_id": "ethylbenzene_s0_d0_r0",
+      "baseline_forced_top1": "o-xylene",
+      "baseline_top3": [
+        "o-xylene",
+        "m-xylene",
+        "p-xylene"
+      ],
+      "fused_order": [
+        "p-xylene",
+        "m-xylene"
+      ],
+      "status": "tentative_candidate",
+      "selected": "p-xylene",
+      "reason_zh": "规则支持暂定候选；仍需同条件标准品等确认",
+      "evidence": [
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.944733462242429,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": 860.0,
+          "delta_ri": 40.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4723667311212145,
+          "eligible": false
+        },
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.9108367101515886,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 880.0,
+          "query_ri": 860.0,
+          "delta_ri": 20.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4554183550757943,
+          "eligible": true
+        },
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.8870771868730255,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": 860.0,
+          "delta_ri": 18.0,
+          "ri_score": 0.09999999999999998,
+          "fused_score": 0.49353859343651274,
+          "eligible": true
+        },
+        {
+          "candidate": "toluene",
+          "name_zh": "甲苯",
+          "cosine": 0.8084706787116256,
+          "matched_peak_count": 10,
+          "cosine_defined": true,
+          "reference_ri": 760.0,
+          "query_ri": 860.0,
+          "delta_ri": 100.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4042353393558128,
+          "eligible": false
+        },
+        {
+          "candidate": "cumene",
+          "name_zh": "异丙苯",
+          "cosine": 0.1307230297428766,
+          "matched_peak_count": 15,
+          "cosine_defined": true,
+          "reference_ri": 930.0,
+          "query_ri": 860.0,
+          "delta_ri": 70.0,
+          "ri_score": 0.0,
+          "fused_score": 0.0653615148714383,
+          "eligible": false
+        },
+        {
+          "candidate": "benzene",
+          "name_zh": "苯",
+          "cosine": 0.10542055532224925,
+          "matched_peak_count": 8,
+          "cosine_defined": true,
+          "reference_ri": 650.0,
+          "query_ri": 860.0,
+          "delta_ri": 210.0,
+          "ri_score": 0.0,
+          "fused_score": 0.05271027766112463,
+          "eligible": false
+        }
+      ],
+      "source_label": "ethylbenzene",
+      "data_origin": "teaching simulation from MSBNK-Fac_Eng_Univ_Tokyo-JP000961; simulated RI; not an independent measurement"
+    }
+  },
+  {
+    "query": {
+      "id": "m-xylene_s0.15_d0.1_r1",
+      "source_label": "m-xylene",
+      "peaks": [
+        [
+          27.04,
+          2.656681457433465
+        ],
+        [
+          38.04,
+          1.3542460255530844
+        ],
+        [
+          39.04,
+          7.789236212576585
+        ],
+        [
+          41.04,
+          1.5623542005126532
+        ],
+        [
+          50.04,
+          3.458348091333496
+        ],
+        [
+          51.04,
+          7.202032042810435
+        ],
+        [
+          52.04,
+          2.5681005661617937
+        ],
+        [
+          53.04,
+          2.1204781062348457
+        ],
+        [
+          62.04,
+          1.5314308711063542
+        ],
+        [
+          63.04,
+          5.027284079883078
+        ],
+        [
+          65.04,
+          5.567449607094849
+        ],
+        [
+          78.04,
+          6.230656310901875
+        ],
+        [
+          79.04,
+          7.905822873014073
+        ],
+        [
+          89.04,
+          1.7412838598126918
+        ],
+        [
+          91.04,
+          96.60651057437353
+        ],
+        [
+          92.04,
+          5.689386647800414
+        ],
+        [
+          102.04,
+          0.9901377025936535
+        ],
+        [
+          103.04,
+          5.695040258535036
+        ],
+        [
+          104.04,
+          1.9204387641722755
+        ],
+        [
+          105.04,
+          17.788078646134114
+        ],
+        [
+          107.04,
+          3.290934542967982
+        ]
+      ],
+      "ri": 880.0,
+      "data_origin": "teaching simulation from MSBNK-Fac_Eng_Univ_Tokyo-JP000208; simulated RI; not an independent measurement",
+      "sigma": 0.15,
+      "missing_fraction": 0.1,
+      "repeat": 1,
+      "removed_peak_count": 2
+    },
+    "mode": "closed_set",
+    "rules": {
+      "mz_tolerance_da": 0.3,
+      "minimum_cosine": 0.95,
+      "ri_window": 20.0,
+      "cosine_weight": 0.5,
+      "ri_weight": 0.5,
+      "ambiguity_gap": 0.03
+    },
+    "removed_original_mz": [
+      77.0,
+      106.0
+    ],
+    "result": {
+      "query_id": "m-xylene_s0.15_d0.1_r1",
+      "baseline_forced_top1": "ethylbenzene",
+      "baseline_top3": [
+        "ethylbenzene",
+        "o-xylene",
+        "m-xylene"
+      ],
+      "fused_order": [
+        "ethylbenzene"
+      ],
+      "status": "tentative_candidate",
+      "selected": "ethylbenzene",
+      "reason_zh": "规则支持暂定候选；仍需同条件标准品等确认",
+      "evidence": [
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.9858408532166967,
+          "matched_peak_count": 15,
+          "cosine_defined": true,
+          "reference_ri": 860.0,
+          "query_ri": 880.0,
+          "delta_ri": 20.0,
+          "ri_score": 0.0,
+          "fused_score": 0.49292042660834834,
+          "eligible": true
+        },
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.9431616279633664,
+          "matched_peak_count": 20,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": 880.0,
+          "delta_ri": 20.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4715808139816832,
+          "eligible": false
+        },
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.914783105426057,
+          "matched_peak_count": 21,
+          "cosine_defined": true,
+          "reference_ri": 880.0,
+          "query_ri": 880.0,
+          "delta_ri": 0.0,
+          "ri_score": 1.0,
+          "fused_score": 0.9573915527130286,
+          "eligible": false
+        },
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.8950108798351278,
+          "matched_peak_count": 21,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": 880.0,
+          "delta_ri": 2.0,
+          "ri_score": 0.9,
+          "fused_score": 0.8975054399175639,
+          "eligible": false
+        },
+        {
+          "candidate": "toluene",
+          "name_zh": "甲苯",
+          "cosine": 0.7684607529634363,
+          "matched_peak_count": 10,
+          "cosine_defined": true,
+          "reference_ri": 760.0,
+          "query_ri": 880.0,
+          "delta_ri": 120.0,
+          "ri_score": 0.0,
+          "fused_score": 0.38423037648171815,
+          "eligible": false
+        },
+        {
+          "candidate": "cumene",
+          "name_zh": "异丙苯",
+          "cosine": 0.25560663018498825,
+          "matched_peak_count": 18,
+          "cosine_defined": true,
+          "reference_ri": 930.0,
+          "query_ri": 880.0,
+          "delta_ri": 50.0,
+          "ri_score": 0.0,
+          "fused_score": 0.12780331509249412,
+          "eligible": false
+        },
+        {
+          "candidate": "benzene",
+          "name_zh": "苯",
+          "cosine": 0.0910264575123532,
+          "matched_peak_count": 9,
+          "cosine_defined": true,
+          "reference_ri": 650.0,
+          "query_ri": 880.0,
+          "delta_ri": 230.0,
+          "ri_score": 0.0,
+          "fused_score": 0.0455132287561766,
+          "eligible": false
+        }
+      ],
+      "source_label": "m-xylene",
+      "data_origin": "teaching simulation from MSBNK-Fac_Eng_Univ_Tokyo-JP000208; simulated RI; not an independent measurement"
+    }
+  }
+]
