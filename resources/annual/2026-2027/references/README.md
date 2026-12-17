@@ -17,6 +17,23 @@
 
 1. Wilkinson, M. D. *et al.* [The FAIR Guiding Principles for scientific data management and stewardship](https://doi.org/10.1038/sdata.2016.18). *Scientific Data* **3**, 160018 (2016).
    - 用途：支撑化学数据的可发现、可访问、可互操作和可复用要求，以及实验元数据的组织方式。
+2. Mineharu Suzuki；Hiroko Nagao；Yoshitomo Harada 等．[Raw-to-repository characterization data conversion for repeatable, replicable, and reproducible measurements](https://doi.org/10.1116/1.5128408)．*Journal of Vacuum Science & Technology A* **38**, 023204（2020）。
+   - 用途：支撑可建模数据对象的结构、标识与元数据组织。
+   - 关键变化：提出 Raw-to-repository（R2R）流程，把 XPS、XRD、电镜等仪器的原始数据转换为带完整元数据的结构化数据包，使原始数据到仓储的转换步骤可以重复、复现和复用。
+   - 适用对象：多种表征数据的结构化归档与跨实验室交换；本章用来支撑可建模数据对象的标识、元数据和结构化要求。
+   - 限制：重点是表征数据的转换与归档流程，不是下游建模方法；不能据此认为转换后的数据一定提升模型性能，其他仪器、实时数据和多模态数据仍需另行适配。
+
+3. F. L. Boariu；M. Rössle；A. von Reppert；M. Bargheer．[Declarative Parameter Management for Automated Beamline Data Analysis: The Spice Concept](https://arxiv.org/abs/2611.37987)．arXiv:2611.37987（2026，预印本）。
+   - 用途：支撑处理参数、版本管理与溯源。
+   - 关键变化：用声明式参数管理描述束线数据从原始探测器数据到物理表示的处理过程，把处理参数、步骤和版本显式记录下来，减少对散落脚本和口头约定的依赖。
+   - 适用对象：同步辐射和束线等自动化数据分析流程；本章用来支撑处理参数、版本管理与处理溯源的讨论。
+   - 限制：预印本，尚未经过同行评审；对象是束线数据处理，不能直接等同于所有化学实验室的数据规范化，也没有说明对通用建模任务的适用性。
+
+4. Karlo Berket；Patrick Huck；Tyler Mathis 等．[From Raw to Curated Data: A Lakehouse Approach for Scientific Workflows](https://escholarship.org/uc/item/7049c4mp)．LBNL Technical Report LBNL-2001748（2026，技术报告）。
+   - 用途：支撑raw→cleaned→curated的分层组织、批量访问与标签管理。
+   - 关键变化：按 raw→cleaned→curated 分层组织科学数据，用 Lakehouse 管理批量访问、元数据和数据生命周期，把“数据可建模”拆成不同成熟度的加工层次。
+   - 适用对象：多来源、大规模科学数据的存储、批量访问和治理；本章用来说明批处理布局、元数据与生命周期管理。
+   - 限制：技术报告，未经同行评审；依赖 Lakehouse 数据基础设施，不能代替领域质控，也不能单靠数据分层解决仪器差异、标签噪声和模型性能问题。
 
 <a id="ch03"></a>
 ## 第3章 化学计量学：从测量信号到化学信息

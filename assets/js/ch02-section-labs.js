@@ -283,6 +283,192 @@
     draw();
   }
 
+  function previewTable(headers, rows) {
+    var head = headers.map(function (header) { return '<th>' + header + '</th>'; }).join('');
+    var body = rows.map(function (row) {
+      return '<tr>' + row.map(function (cell) { return '<td>' + cell + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    return '<div style="overflow-x:auto"><table><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+  }
+
+  function labFeedback(type, title, body) {
+    return '<div class="lab-feedback lab-feedback--' + type + '" role="status" aria-live="polite"><strong>' + title + '</strong><p>' + body + '</p></div>';
+  }
+
+  function taskProgressDots(current, total) {
+    var dots = [];
+    for (var index = 0; index < total; index += 1) {
+      dots.push('<span class="lab-progress-dot ' + (index < current ? 'is-done' : '') + '" aria-hidden="true"></span>');
+    }
+    return dots.join('');
+  }
+
+  function taskThreeLab(root) {
+    var initial = { table: 'A', join: '', steps: {}, format: '', criteria: {}, checked: false };
+    var state = read('task-three', initial);
+    var tables = [
+      {
+        id: 'A', label: '仪器 A 原始表', file: 'instrument_A_raw.csv', total: 246,
+        headers: ['file', 'sample', 'instrument', 'run', 'x_value', 'x_unit', 'y_value', 'y_unit', 'data_origin'],
+        rows: [
+          ['A_S01_R1.txt', 'S01', 'Inst-A', '1', '400', 'cm-1', '153.09815', 'counts', 'synthetic_teaching'],
+          ['A_S01_R1.txt', 'S01', 'Inst-A', '1', '435', 'cm-1', '192.20864', 'counts', 'synthetic_teaching'],
+          ['A_S01_R1.txt', 'S01', 'Inst-A', '1', '470', 'cm-1', '173.13537', 'counts', 'synthetic_teaching'],
+          ['A_S01_R1.txt', 'S01', 'Inst-A', '1', '505', 'cm-1', '162.39842', 'counts', 'synthetic_teaching']
+        ],
+        note: '仪器 A：列名 x_value / y_value，坐标单位 cm-1，强度单位 counts；样品 ID 大写。'
+      },
+      {
+        id: 'B', label: '仪器 B 原始表', file: 'instrument_B_raw.csv', total: 246,
+        headers: ['file', 'sample', 'instrument', 'run', 'shift', 'shift_unit', 'intensity', 'intensity_unit', 'data_origin'],
+        rows: [
+          ['B_S01_R1.txt', 's01', 'Inst-B', '1', '40000', 'm-1', '0.16517', 'kcounts', 'synthetic_teaching'],
+          ['B_S01_R1.txt', 's01', 'Inst-B', '1', '43500', 'm-1', '0.16516', 'kcounts', 'synthetic_teaching'],
+          ['B_S01_R1.txt', 's01', 'Inst-B', '1', '47000', 'm-1', '0.14773', 'kcounts', 'synthetic_teaching'],
+          ['B_S01_R1.txt', 's01', 'Inst-B', '1', '50500', 'm-1', '0.18844', 'kcounts', 'synthetic_teaching']
+        ],
+        note: '仪器 B：列名 shift / intensity，坐标单位 m-1，强度单位 kcounts；样品 ID 小写。'
+      },
+      {
+        id: 'samples', label: '样品表', file: 'sample_table.csv', total: 6,
+        headers: ['sample', 'batch', 'label'],
+        rows: [
+          ['S01', 'B01', 'A'], ['S02', 'B01', 'B'], ['S03', 'B01', 'A'],
+          ['S04', 'B02', 'B'], ['S05', 'B02', 'A'], ['S06', 'B02', 'B']
+        ],
+        note: '样品表：batch 与 label 不在信号表里，需要按样品连接。'
+      },
+      {
+        id: 'metadata', label: '仪器元数据表', file: 'instrument_metadata.csv', total: 2,
+        headers: ['instrument', 'technique', 'laser_nm', 'integration_s', 'calibration_id', 'calibration_date', 'uncertainty_unit', 'uncertainty_value'],
+        rows: [
+          ['Inst-A', 'Raman', '785', '1.0', 'CAL-A-01', '2026-11-02', 'counts', '12'],
+          ['Inst-B', 'Raman', '785', '1.0', 'CAL-B-02', '2026/11/03', 'kcounts', '0.015']
+        ],
+        note: '仪器元数据表：校准日期、激光波长、积分时间与不确定度需要按仪器连接。'
+      }
+    ];
+    var joinOptions = [
+      { id: 'signals', label: '只合并 A、B 两张信号表', detail: '这样还不知道样品批次、标签和仪器校准。', correct: false },
+      { id: 'labels', label: '信号表 + 样品表', detail: '有了标签和批次，但仍缺仪器校准与不确定度。', correct: false },
+      { id: 'metadata', label: '信号表 + 仪器元数据表', detail: '有了仪器信息，但仍不知道样品标签与批次。', correct: false },
+      { id: 'all', label: '信号表 + 样品表 + 仪器元数据表', detail: '三类信息都随记录保存，才能检查四项判据。', correct: true }
+    ];
+    var steps = [
+      { id: 'fields', label: '统一字段名', correct: true },
+      { id: 'axis', label: '统一坐标轴', correct: true },
+      { id: 'intensity', label: '统一强度单位', correct: true },
+      { id: 'ids', label: '统一并区分 ID', correct: true },
+      { id: 'join', label: '连接样品表与仪器元数据', correct: true },
+      { id: 'layout', label: '改为批处理宽表', correct: true },
+      { id: 'baseline', label: '顺手做基线校正', correct: false },
+      { id: 'snv', label: '顺手做 SNV 归一化', correct: false }
+    ];
+    var formatOptions = [
+      { id: 'long', label: '继续用长表，一行一个采样点', detail: '元数据随每个点重复，不便按记录批量读取。', correct: false },
+      { id: 'matrix', label: '一行一条记录，固定特征列/张量，标签与分组随记录保存', detail: '这是可训练数据的基本形状。', correct: true },
+      { id: 'delete', label: '只保留强度列，删掉标签和 record_id', detail: '模型不知道预测什么，也无法追溯和划分。', correct: false },
+      { id: 'filename', label: '把每条谱写进文件名，训练时再解析', detail: '训练读取依赖命名约定，不是批处理友好的数据对象。', correct: false }
+    ];
+    var comparisonRows = [
+      { label: '标识', raw: 'A_S01_R1.txt / S01 / Inst-A；没有 record_id', normalized: 'record_id=INSTA-S01-R1；sample_id=S01；instrument_id=INSTA' },
+      { label: '字段', raw: 'A 用 x_value、y_value；B 用 shift、intensity', normalized: 'x_axis、y_axis 与元数据字段统一' },
+      { label: '单位', raw: 'cm-1 / counts；m-1 / kcounts', normalized: 'x_unit=cm^-1；y_unit=counts' },
+      { label: '坐标', raw: '400–1800 cm-1；40000–180000 m-1', normalized: '400–1800 cm^-1，步长 35' },
+      { label: '元数据', raw: '标签、批次、校准分散在另外两张表', normalized: 'batch、label、校准、不确定度、版本随记录保存' },
+      { label: '布局', raw: '长表；列名不同；元数据随每个点重复', normalized: '12 行 × 60 列；一条记录一行' }
+    ];
+    var criteria = [
+      { id: 'id', label: '唯一标识', correct: true },
+      { id: 'metadata', label: '最小完整元数据', correct: true },
+      { id: 'layout', label: '批处理布局', correct: true },
+      { id: 'groups', label: '标签与分组', correct: true }
+    ];
+
+    function itemsCorrect(items, values) {
+      return items.every(function (item) { return Boolean(values[item.id]) === item.correct; });
+    }
+
+    function optionMarkup(options, action, value) {
+      return options.map(function (option, index) {
+        var active = value === option.id;
+        var status = state.checked && active ? (option.correct ? ' is-correct' : ' is-incorrect') : '';
+        return '<button type="button" class="lab-option' + (active ? ' is-selected' : '') + status + '" data-action="' + action + '" data-id="' + option.id + '" aria-pressed="' + active + '"><span class="lab-option-letter">' + String.fromCharCode(65 + index) + '</span><span><strong>' + option.label + '</strong><small>' + option.detail + '</small></span></button>';
+      }).join('');
+    }
+
+    function chipMarkup(items, action, values) {
+      return items.map(function (item) {
+        var active = Boolean(values[item.id]);
+        var status = state.checked ? (active === item.correct ? ' is-correct' : ' is-incorrect') : '';
+        return '<button type="button" class="lab-chip' + (active ? ' is-selected' : '') + status + '" data-action="' + action + '" data-id="' + item.id + '" aria-pressed="' + active + '"><span aria-hidden="true">' + (active ? '✓' : '+') + '</span> ' + item.label + '</button>';
+      }).join('');
+    }
+
+    function draw() {
+      var activeTable = tables.filter(function (item) { return item.id === state.table; })[0];
+      var tableTabs = tables.map(function (item) {
+        return '<button type="button" role="tab" aria-selected="' + (state.table === item.id) + '" class="lab-tab' + (state.table === item.id ? ' is-selected' : '') + '" data-action="task-table" data-id="' + item.id + '">' + item.label + '</button>';
+      }).join('');
+      var joinCorrect = state.join === 'all';
+      var stepsCorrect = itemsCorrect(steps, state.steps);
+      var formatCorrect = state.format === 'matrix';
+      var criteriaCorrect = itemsCorrect(criteria, state.criteria);
+      var readyCount = [joinCorrect, stepsCorrect, formatCorrect, criteriaCorrect].filter(Boolean).length;
+
+      var stageOne = '<article class="lab-stage"><div class="lab-stage-number">1</div><div class="lab-stage-content"><p class="lab-stage-kicker">任务 1 · 原始 CSV</p><h4>先看原始表：哪些表必须连接？</h4><p>先点开四张原始 CSV 表，比较列名、单位和样品 ID 写法，再判断要连接哪些表。</p>'
+        + '<div class="lab-mode-tabs" role="tablist" aria-label="原始CSV表">' + tableTabs + '</div>'
+        + previewTable(activeTable.headers, activeTable.rows)
+        + '<p class="section-lab-caption">预览前 ' + activeTable.rows.length + ' 行 / 共 ' + activeTable.total + ' 行</p>'
+        + '<div class="lab-plot-note" style="margin-top:.7rem"><strong>' + activeTable.file + '</strong><p>' + activeTable.note + '</p></div>'
+        + '<section class="lab-inline-question" aria-label="连接哪些表"><h5>要把 A、B 两台仪器的记录变成带标签和校准信息的对象，至少应连接哪些表？</h5><div class="lab-option-grid">' + optionMarkup(joinOptions, 'task-join', state.join) + '</div></section>'
+        + (state.checked && state.join ? labFeedback(joinCorrect ? 'success' : 'warning', joinCorrect ? '连接范围正确' : '信息还不完整', joinCorrect ? '标签与批次来自样品表，校准与不确定度来自仪器元数据表；两类信息都必须随记录保存。' : '只合并信号表会缺少标签、批次或校准/不确定度，无法满足最小完整元数据与标签分组判据。') : '')
+        + '</div></article>';
+
+      var stageTwo = '<article class="lab-stage"><div class="lab-stage-number">2</div><div class="lab-stage-content"><p class="lab-stage-kicker">任务 2 · 对应 04_standardize_object.py</p><h4>选择处理步骤</h4><p>哪些操作属于“表示层规范化”？注意：平滑、基线、SNV 会改变信号，不属于这一步。</p><div class="lab-chip-grid">' + chipMarkup(steps, 'task-step', state.steps) + '</div>'
+        + (state.checked ? labFeedback(stepsCorrect ? 'success' : 'warning', stepsCorrect ? '处理步骤选择正确' : '处理步骤还不完整', stepsCorrect ? '统一字段、坐标、单位、ID、连接元数据和宽表布局，都是为了让记录可定位、可解释、可批量读取。' : '需要选全六项表示层规范化步骤，并且不要把基线校正或 SNV 归一化混进来。') : '')
+        + '</div></article>';
+
+      var stageThree = '<article class="lab-stage"><div class="lab-stage-number">3</div><div class="lab-stage-content"><p class="lab-stage-kicker">任务 3 · 对应 05_train_baseline.py</p><h4>生成可训练数据：什么格式才能进训练流水线？</h4><p>完成上一步后，一条记录一行、信号列为 I_400…I_1800，标签与分组随记录保存。下面哪种格式最适合直接进入训练？</p><div class="lab-option-grid">' + optionMarkup(formatOptions, 'task-format', state.format) + '</div>'
+        + (state.checked && state.format ? labFeedback(formatCorrect ? 'success' : 'warning', formatCorrect ? '训练格式判断正确' : '这个格式还不能直接训练', formatCorrect ? '表格/数组模型需要固定特征列或张量、标签与分组、稳定 record_id 和元数据；规模化训练可用 Parquet/Arrow、HDF5/NetCDF 或分片数组，语言/多模态大模型常用 JSONL 或 token 化张量。' : '长表、只留强度列或把信息写进文件名，都会让读取依赖人工约定；训练输入需要固定 schema、可批量读取，并保留标签、分组与溯源信息。') : '')
+        + '</div></article>';
+
+      var comparison = comparisonRows.map(function (row) { return [row.label, row.raw, row.normalized]; });
+      var stageFour = '<article class="lab-stage"><div class="lab-stage-number">4</div><div class="lab-stage-content"><p class="lab-stage-kicker">任务 4 · 规范化输出检查</p><h4>规范化前后：四项判据是否成立？</h4><p>下面是同一条记录的原始视图与规范化视图。请选择规范化对象满足的判据。</p>'
+        + previewTable(['检查项', '原始记录', '规范化对象'], comparison)
+        + '<div class="lab-chip-grid">' + chipMarkup(criteria, 'task-criterion', state.criteria) + '</div>'
+        + (state.checked ? labFeedback(criteriaCorrect ? 'success' : 'warning', criteriaCorrect ? '四项判据都成立' : '判据还没有选全', criteriaCorrect ? '唯一标识、最小完整元数据、批处理布局、标签与分组都已满足。' : '规范化对象应同时满足四项判据；原始记录则四项都未满足。') : '')
+        + '</div></article>';
+
+      root.innerHTML = '<section class="lab-shell lab-shell--ch02" aria-labelledby="ch02-task3-title">'
+        + '<header class="lab-header"><div><p class="lab-eyebrow">互动案例 · 约 15 分钟 · 浏览器本地保存进度</p><h3 id="ch02-task3-title">任务三：从原始 CSV 到可训练数据</h3><p>你接手了两台仪器导出的原始表。目标不是“把表格变整齐”，而是判断哪些信息必须连接、哪些处理属于表示层规范化，以及最后能否直接进入训练流水线。</p></div>'
+        + '<div class="lab-progress" aria-label="已完成 ' + readyCount + ' / 4 项任务">' + taskProgressDots(readyCount, 4) + '<span>' + readyCount + ' / 4</span></div></header>'
+        + '<div class="lab-brief"><strong>批次背景</strong><ul><li>数据来自两台仪器：A 用 cm-1 / counts，B 用 m-1 / kcounts；列名和样品 ID 写法也不一致。</li><li>信号、标签、批次和仪器校准备份放在四张 CSV 表里。</li><li>后面还要按样品分组划分训练集和测试集。</li></ul></div>'
+        + stageOne + stageTwo + stageThree + stageFour
+        + '<div class="lab-plot-note"><strong>脚本对应：</strong><code>04_standardize_object.py</code> 负责任务 1–2：12 条记录、2 台仪器、6 个样品，唯一标识/字段/坐标检查 PASS；<code>05_train_baseline.py</code> 负责任务 3 之后的训练验证：按 group_id 分为 4 个训练样品、2 个测试样品，本教学数据测试准确率 1.000（仅 4 条测试记录，只验证流水线）。</div>'
+        + '<div class="lab-actions"><button type="button" class="lab-primary" data-action="task-check">执行任务三审计</button><button type="button" class="lab-secondary" data-action="task-reset">重置本题</button></div>'
+        + (state.checked ? labFeedback(readyCount === 4 ? 'success' : 'warning', readyCount === 4 ? '这批原始表已经变成可训练的数据对象' : '还需回到未闭合的判断', readyCount === 4 ? '你连接了标签与校准信息，只做了表示层规范化，并保留了标签、分组与可追溯标识。这样才能按样品分组划分，而不让同一记录泄漏到训练与测试两边。' : '当前 ' + readyCount + ' / 4 个判断成立。先补齐未成立的任务，再谈模型。') : '')
+        + '<aside class="lab-note"><strong>带走的原则：</strong>可训练数据不是“更整齐的 CSV”。它需要稳定的记录标识、足以解释记录的元数据、批处理友好的布局，以及随记录保存的标签与分组。</aside></section>';
+    }
+
+    root.onclick = function (event) {
+      var target = event.target.closest('[data-action]');
+      if (!target || !root.contains(target)) return;
+      var action = target.getAttribute('data-action');
+      var id = target.getAttribute('data-id');
+      if (action === 'task-table') state.table = id;
+      if (action === 'task-join') state.join = id;
+      if (action === 'task-step') state.steps[id] = !state.steps[id];
+      if (action === 'task-format') state.format = id;
+      if (action === 'task-criterion') state.criteria[id] = !state.criteria[id];
+      if (action === 'task-check') state.checked = true;
+      if (action === 'task-reset') { reset('task-three'); state = { table: 'A', join: '', steps: {}, format: '', criteria: {}, checked: false }; }
+      save('task-three', state);
+      draw();
+    };
+    draw();
+  }
+
   function mountSectionLabs() {
     document.querySelectorAll('.interactive-lab[data-lab]').forEach(function (root) {
       if (root.getAttribute('data-section-mounted') === 'true') return;
@@ -292,7 +478,8 @@
         'ch02-quality-console': qualityConsoleLab,
         'ch02-preprocessing-bench': preprocessingLab,
         'ch02-diagnostic-studio': diagnosticStudioLab,
-        'ch02-pipeline-builder': pipelineBuilderLab
+        'ch02-pipeline-builder': pipelineBuilderLab,
+        'ch02-task-three': taskThreeLab
       }[name];
       if (renderer) { root.setAttribute('data-section-mounted', 'true'); renderer(root); }
     });

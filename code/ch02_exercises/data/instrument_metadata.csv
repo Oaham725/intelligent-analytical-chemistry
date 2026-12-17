@@ -1,0 +1,3 @@
+instrument,technique,laser_nm,integration_s,calibration_id,calibration_date,uncertainty_unit,uncertainty_value
+Inst-A,Raman,785,1.0,CAL-A-01,2026-11-02,counts,12
+Inst-B,Raman,785,1.0,CAL-B-02,2026/11/03,kcounts,0.015

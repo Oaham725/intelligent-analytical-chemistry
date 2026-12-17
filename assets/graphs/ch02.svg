@@ -1,11 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1200 960">
 <defs><style>.t{font-family:'Noto Sans CJK SC','PingFang SC',sans-serif;fill:#172033}.h{font-size:34px;font-weight:700}.n{font-size:24px;font-weight:650}.s{font-size:19px}.b{fill:#f7fafc;stroke:#315b7d;stroke-width:2}.a{stroke:#315b7d;stroke-width:3;fill:none;marker-end:url(#m)}</style><marker id="m" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b7d"/></marker></defs>
-<rect width="1200" height="720" fill="#fff"/><text x="60" y="65" class="t h">第2章　化学数据：数值必须保留测量语境</text>
+<rect width="1200" height="960" fill="#fff"/><text x="60" y="65" class="t h">第2章　化学数据：数值必须保留测量语境</text>
 <rect x="55" y="120" width="250" height="150" rx="16" class="b"/><text x="180" y="160" text-anchor="middle" class="t n">原始测量对象</text><text x="180" y="198" text-anchor="middle" class="t s">强度＋坐标轴</text><text x="180" y="230" text-anchor="middle" class="t s">样品身份＋元数据</text>
 <rect x="365" y="120" width="250" height="150" rx="16" class="b"/><text x="490" y="160" text-anchor="middle" class="t n">质量审计</text><text x="490" y="198" text-anchor="middle" class="t s">缺失、饱和、坏点</text><text x="490" y="230" text-anchor="middle" class="t s">重复与误差层级</text>
 <rect x="675" y="120" width="250" height="150" rx="16" class="b"/><text x="800" y="160" text-anchor="middle" class="t n">任务化划分</text><text x="800" y="198" text-anchor="middle" class="t s">样品/批次/时间/仪器</text><text x="800" y="230" text-anchor="middle" class="t s">训练、验证、测试</text>
-<rect x="365" y="360" width="250" height="170" rx="16" class="b"/><text x="490" y="400" text-anchor="middle" class="t n">机制化预处理</text><text x="490" y="438" text-anchor="middle" class="t s">基线、对齐、SNV/MSC</text><text x="490" y="470" text-anchor="middle" class="t s">平滑与导数</text><text x="490" y="502" text-anchor="middle" class="t s">只在训练折拟合</text>
+<rect x="55" y="360" width="250" height="170" rx="16" class="b"/><text x="180" y="400" text-anchor="middle" class="t n">机制化预处理</text><text x="180" y="438" text-anchor="middle" class="t s">基线、对齐、SNV/MSC</text><text x="180" y="470" text-anchor="middle" class="t s">平滑与导数</text><text x="180" y="502" text-anchor="middle" class="t s">只在训练折拟合</text>
 <rect x="675" y="360" width="250" height="170" rx="16" class="b"/><text x="800" y="400" text-anchor="middle" class="t n">诊断与矩阵输出</text><text x="800" y="438" text-anchor="middle" class="t s">原始图、残差图、批次图</text><text x="800" y="470" text-anchor="middle" class="t s">X / y / groups</text><text x="800" y="502" text-anchor="middle" class="t s">处理参数与质量标记</text>
-<path d="M305 195H365M615 195H675M800 270V360M675 445H615" class="a"/><path d="M490 360V300H180V270" class="a"/>
+<path d="M305 195H365M615 195H675M800 270V360M675 445H305" class="a"/><path d="M180 360V270" class="a"/>
 <text x="60" y="635" class="t n">判据：</text><text x="150" y="635" class="t s">每一步都应回答“删除了哪种变化、保留了哪种化学信息、参数由哪部分数据估计”。</text>
+<line x1="55" y1="662" x2="1145" y2="662" stroke="#d7e0ea" stroke-width="2"/>
+<text x="60" y="708" class="t" style="font-size:26px;font-weight:650">可建模对象判据（对应上方流程）</text>
+
+<rect x="55" y="730" width="250" height="150" rx="14" fill="#eef4fb" stroke="#2b6cb0" stroke-width="2"/>
+<circle cx="84" cy="764" r="17" fill="#2b6cb0"/><text x="84" y="771" text-anchor="middle" class="t" style="font-size:20px;font-weight:700;fill:#fff">1</text>
+<text x="110" y="772" class="t" style="font-size:23px;font-weight:650">持久唯一标识</text>
+<text x="75" y="806" class="t" style="font-size:17px">每条记录指向具体测量</text>
+<text x="75" y="831" class="t" style="font-size:17px">不混同不同来源与仪器</text>
+<text x="75" y="862" class="t" style="font-size:15px;fill:#2b6cb0">对应：原始测量对象→质量审计</text>
+
+<rect x="335" y="730" width="250" height="150" rx="14" fill="#edf8f6" stroke="#0f766e" stroke-width="2"/>
+<circle cx="364" cy="764" r="17" fill="#0f766e"/><text x="364" y="771" text-anchor="middle" class="t" style="font-size:20px;font-weight:700;fill:#fff">2</text>
+<text x="390" y="772" class="t" style="font-size:23px;font-weight:650">最小完整元数据</text>
+<text x="355" y="806" class="t" style="font-size:17px">单位、条件、仪器与校准</text>
+<text x="355" y="831" class="t" style="font-size:17px">不确定度、溯源与版本</text>
+<text x="355" y="862" class="t" style="font-size:15px;fill:#0f766e">对应：原始测量对象/机制化预处理</text>
+
+<rect x="615" y="730" width="250" height="150" rx="14" fill="#fdf7ec" stroke="#b7791f" stroke-width="2"/>
+<circle cx="644" cy="764" r="17" fill="#b7791f"/><text x="644" y="771" text-anchor="middle" class="t" style="font-size:20px;font-weight:700;fill:#fff">3</text>
+<text x="670" y="772" class="t" style="font-size:23px;font-weight:650">批处理友好布局</text>
+<text x="635" y="806" class="t" style="font-size:17px">规范字段、统一坐标布局</text>
+<text x="635" y="831" class="t" style="font-size:17px">可按数据集批量加载</text>
+<text x="635" y="862" class="t" style="font-size:15px;fill:#b7791f">对应：诊断与矩阵输出</text>
+
+<rect x="895" y="730" width="250" height="150" rx="14" fill="#f5effd" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="924" cy="764" r="17" fill="#7c3aed"/><text x="924" y="771" text-anchor="middle" class="t" style="font-size:20px;font-weight:700;fill:#fff">4</text>
+<text x="950" y="772" class="t" style="font-size:23px;font-weight:650">标签与分组</text>
+<text x="915" y="806" class="t" style="font-size:17px">关联标签、样品与批次</text>
+<text x="915" y="831" class="t" style="font-size:17px">按组切分，防止泄漏</text>
+<text x="915" y="862" class="t" style="font-size:15px;fill:#7c3aed">对应：任务化划分</text>
+
+<text x="600" y="925" text-anchor="middle" class="t" style="font-size:18px;fill:#475569">原始记录（原始测量对象） → 规范化对象（质量审计＋机制化预处理） → 建模输入（任务化划分＋诊断与矩阵输出）</text>
 </svg>
