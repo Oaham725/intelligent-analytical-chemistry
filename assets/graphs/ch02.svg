@@ -6,6 +6,7 @@
 <rect x="675" y="120" width="250" height="150" rx="16" class="b"/><text x="800" y="160" text-anchor="middle" class="t n">任务化划分</text><text x="800" y="198" text-anchor="middle" class="t s">样品/批次/时间/仪器</text><text x="800" y="230" text-anchor="middle" class="t s">训练、验证、测试</text>
 <rect x="365" y="360" width="250" height="170" rx="16" class="b"/><text x="490" y="400" text-anchor="middle" class="t n">机制化预处理</text><text x="490" y="438" text-anchor="middle" class="t s">基线、对齐、SNV/MSC</text><text x="490" y="470" text-anchor="middle" class="t s">平滑与导数</text><text x="490" y="502" text-anchor="middle" class="t s">只在训练折拟合</text>
 <rect x="675" y="360" width="250" height="170" rx="16" class="b"/><text x="800" y="400" text-anchor="middle" class="t n">诊断与矩阵输出</text><text x="800" y="438" text-anchor="middle" class="t s">原始图、残差图、批次图</text><text x="800" y="470" text-anchor="middle" class="t s">X / y / groups</text><text x="800" y="502" text-anchor="middle" class="t s">处理参数与质量标记</text>
-<path d="M305 195H365M615 195H675M800 270V360M675 445H615" class="a"/><path d="M490 360V300H180V270" class="a"/>
+<path d="M305 195H357" class="a"/><path d="M615 195H667" class="a"/>
+<path d="M800 270V313H490V352" class="a"/><path d="M615 445H667" class="a"/>
 <text x="60" y="635" class="t n">判据：</text><text x="150" y="635" class="t s">每一步都应回答“删除了哪种变化、保留了哪种化学信息、参数由哪部分数据估计”。</text>
 </svg>

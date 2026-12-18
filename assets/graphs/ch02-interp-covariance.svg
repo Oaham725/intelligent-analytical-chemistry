@@ -23,7 +23,7 @@
   </defs>
 
   <rect width="1200" height="730" fill="#ffffff"/>
-  <text x="60" y="56" class="t h">坐标插值会制造相关误差：Σ* = AΣAᵀ</text>
+  <text x="60" y="56" class="t h">中点插值如何改变噪声相关性：Σ* = AΣAᵀ</text>
   <text x="60" y="94" class="t sub">线性中点插值：先对每个强度向量做 x* = A x，再传播协方差</text>
 
   <!-- 原始协方差 -->
@@ -113,15 +113,15 @@
     <rect x="700" y="322" width="58" height="52" class="zero"/><text x="729" y="354" text-anchor="middle" class="t cell">0</text>
     <rect x="758" y="322" width="58" height="52" class="zero"/><text x="787" y="354" text-anchor="middle" class="t cell">0</text>
     <rect x="816" y="322" width="58" height="52" class="band"/><text x="845" y="354" text-anchor="middle" class="t cell">0.25σ²</text>
-    <rect x="874" y="322" width="58" height="52" class="band"/><text x="903" y="354" text-anchor="middle" class="t cell">0.25σ²</text>
+    <rect x="874" y="322" width="58" height="52" class="diag"/><text x="903" y="354" text-anchor="middle" class="t cell">0.5σ²</text>
   </g>
   <text x="700" y="414" class="t note">相邻中点：Cov = 0.25σ²，ρ = 0.5</text>
-  <text x="700" y="442" class="t note muted">非相邻：Cov = 0；原始对角元缩小为 0.5σ²</text>
+  <text x="700" y="442" class="t note muted">非相邻：Cov = 0；中点方差为 0.5σ²</text>
 
   <!-- 底部推导与边界 -->
   <line x1="60" y1="492" x2="1140" y2="492" stroke="#d7e0ea" stroke-width="2"/>
   <text x="60" y="536" class="t note">Var(mᵢ) = 0.5σ²，Cov(mᵢ, mᵢ₊₁) = 0.25σ²，因此 ρ = 0.25 / 0.5 = 0.5。</text>
   <text x="60" y="574" class="t note">若保留原点，原点与相邻中点的 Cov = 0.5σ²、ρ ≈ 0.71；不要把“0.5”套到所有相邻点上。</text>
-  <text x="60" y="618" class="t panel">结果：插值后的相关带说明有效独立点数少于采样点数。</text>
-  <text x="60" y="660" class="t note muted">边界：A 只输出中点；Σ 为独立同分布噪声，方差 σ²。若原始噪声本已相关，相关带会叠加原协方差。</text>
+  <text x="60" y="618" class="t panel">相邻中点共享一个原始值。把它们当成独立测量，会低估均值的不确定度。</text>
+  <text x="60" y="660" class="t note muted">边界：A 只输出中点；原始噪声独立、同方差，Σ = σ²I。若原始噪声本已相关，相关带会叠加原协方差。</text>
 </svg>

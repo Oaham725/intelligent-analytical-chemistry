@@ -42,8 +42,10 @@ FILE_SPECS = [
 
 
 def _write_csv(path: Path, axis: np.ndarray, matrix: np.ndarray) -> None:
+    if path.exists():
+        return
     frame = pd.DataFrame(matrix, columns=[f"{value:.1f}" for value in axis])
-    frame.to_csv(path, index=False, float_format="%.6f")
+    frame.to_csv(path, mode="x", lineterminator="\n", index=False, float_format="%.6f")
 
 
 def ensure_example_files() -> None:
@@ -79,6 +81,10 @@ def read_file(spec: dict) -> tuple[np.ndarray, np.ndarray]:
         header = next(csv.reader(handle))
     axis = np.asarray([float(value) for value in header], dtype=float)
     matrix = pd.read_csv(path, skiprows=1, header=None).to_numpy(dtype=float)
+    if matrix.shape[1] != axis.size or axis.size < 2 or not np.isfinite(axis).all():
+        raise ValueError(f"{path.name} 的坐标无效或表头与强度列数不一致")
+    axis.setflags(write=False)
+    matrix.setflags(write=False)
     return axis, matrix
 
 
@@ -126,23 +132,34 @@ def difference_classes(a: np.ndarray, b: np.ndarray, sa: dict, sb: dict) -> list
         labels.append("coordinate_values")
     elif not np.array_equal(a, b):
         labels.append("order")
-    if not np.isclose(sa["step_sd"], sb["step_sd"]):
+    if any(sa[k] != sb[k] for k in ("step_min", "step_max")) or not np.isclose(sa["step_sd"], sb["step_sd"]):
         labels.append("interval")
     return labels
+
+
+def grids_compatible(a, b, unit_a, unit_b):
+    """严格同网格判据，坐标通过后仍须单独检查样品身份与标定。"""
+    return bool(unit_a and unit_a == unit_b and a.size >= 2
+                and np.isfinite(a).all() and np.array_equal(a, b)
+                and (np.all(np.diff(a) > 0) or np.all(np.diff(a) < 0)))
 
 
 def audit_rows(
     meta: pd.DataFrame, matrix: np.ndarray, axis: np.ndarray
 ) -> dict:
-    duplicate_rows = int(meta["sample_id"].duplicated(keep=False).sum())
+    if matrix.shape != (len(meta), axis.size) or meta[["sample_id", "replicate"]].isna().any().any():
+        raise ValueError("检查样品表、重复编号和光谱矩阵的对应关系")
+    scans = meta.drop_duplicates(["sample_id", "replicate"])
+    counts = scans.groupby("sample_id").size()
+    repeated = counts[counts > 1]
     conflicting = int(
         meta.duplicated(subset=["sample_id", "replicate"], keep=False).sum()
     )
     return {
         "rows": int(len(meta)),
         "independent_samples": int(meta["sample_id"].nunique()),
-        "replicate_groups": int(meta["sample_id"].nunique()),
-        "duplicate_measurement_rows": duplicate_rows,
+        "replicate_groups": int(repeated.size),
+        "duplicate_measurement_rows": int(repeated.sum()),
         "conflicting_replicate_rows": conflicting,
         "missing_points": int(np.isnan(matrix).sum()),
         "saturated_points": int((matrix >= 65535).sum()),
@@ -281,16 +298,21 @@ def main() -> None:
 
     print("\n=== 跨文件坐标审计 ===")
     observed: set[str] = set()
+    compatible = True
     for i in range(len(loaded)):
         for j in range(i + 1, len(loaded)):
             a = loaded[i]
             b = loaded[j]
             labels = difference_classes(a["axis"], b["axis"], a["summary"], b["summary"])
+            ok = grids_compatible(a["axis"], b["axis"], a["summary"]["unit"], b["summary"]["unit"])
+            compatible &= ok
             observed.update(labels)
             a_label = a["spec"]["label"]
             b_label = b["spec"]["label"]
-            print(f"{a_label} vs {b_label}: {', '.join(labels) if labels else 'none'}")
-            if "order" in labels and "coordinate_values" not in labels:
+            print(f"{a_label} vs {b_label}: {', '.join(labels) if labels else 'none'} | same_grid={ok}")
+            if "unit" in labels:
+                print("  -> 先核实物理量和单位，不能仅凭数值相同匹配列。")
+            if "order" in labels and "unit" not in labels:
                 print(
                     f"  -> {a_label} 与 {b_label} 坐标集合相同但列顺序不同；"
                     "直接按列拼接会把同一物理位置错配，必须先按坐标排序并重排列。"
@@ -298,10 +320,11 @@ def main() -> None:
             if "shape" in labels or "range" in labels or "duplicate_coordinates" in labels:
                 print(
                     f"  -> {a_label} 与 {b_label} 不在同一网格上，"
-                    "直接按列拼接不可行；需先定义共同网格并保存插值前坐标。"
+                    "直接按列拼接不可行；先查重复列的来源，再考虑共同区间内的重采样，保留原始坐标。"
                 )
     print(f"observed_difference_classes: {sorted(observed)}")
-    print("direct_column_concatenation: False")
+    print(f"direct_column_concatenation: {compatible} (grid check only)")
+    print("按列号对齐后沿样品方向追加，仍需核对身份。A、B 是同一批扫描的两种导出，不能重复计数。")
 
     base = loaded[0]
     meta = make_sample_table()

@@ -41,7 +41,14 @@ def peak_metrics(y: np.ndarray, x: np.ndarray, lo: float, hi: float) -> dict:
     ys = y[idx] - local_baseline(y, x, lo, hi)
     top = int(np.argmax(ys))
     half = ys[top] / 2.0
-    above = np.flatnonzero(ys >= half)
+    # 只沿主峰向外找最近的一对半高交点，避免远处的干扰峰拉宽结果。
+    left_idx = right_idx = top
+    while left_idx > 0 and ys[left_idx - 1] >= half:
+        left_idx -= 1
+    while right_idx + 1 < len(ys) and ys[right_idx + 1] >= half:
+        right_idx += 1
+    if half <= 0 or left_idx == 0 or right_idx == len(ys) - 1:
+        raise ValueError("主峰不完整，请核对峰窗和基线")
 
     def crossing(inside: int, outside: int) -> float:
         y0, y1 = ys[inside], ys[outside]
@@ -49,12 +56,8 @@ def peak_metrics(y: np.ndarray, x: np.ndarray, lo: float, hi: float) -> dict:
             return float(xs[inside])
         return float(xs[inside] + (half - y0) * (xs[outside] - xs[inside]) / (y1 - y0))
 
-    left = float(xs[above[0]])
-    right = float(xs[above[-1]])
-    if above[0] > 0:
-        left = crossing(above[0], above[0] - 1)
-    if above[-1] < ys.size - 1:
-        right = crossing(above[-1], above[-1] + 1)
+    left = crossing(left_idx, left_idx - 1)
+    right = crossing(right_idx, right_idx + 1)
     return {
         "position": float(xs[top]),
         "height": float(ys[top]),
@@ -66,11 +69,16 @@ def peak_metrics(y: np.ndarray, x: np.ndarray, lo: float, hi: float) -> dict:
 def msc(y: np.ndarray, reference: np.ndarray) -> np.ndarray:
     """乘性散射校正；reference 为训练集实测谱均值，不是 clean。"""
     b, a = np.polyfit(reference, y, 1)
+    if not np.isfinite(b) or b <= 1e-12:
+        raise ValueError("MSC 斜率不可靠，请复核参照与样品")
     return (y - a) / b
 
 
 def snv(y: np.ndarray) -> np.ndarray:
-    return (y - y.mean()) / y.std(ddof=1)
+    scale = y.std(ddof=1)
+    if not np.isfinite(scale) or scale == 0:
+        raise ValueError("SNV 需要有变异的有限信号")
+    return (y - y.mean()) / scale
 
 
 def preprocess(name: str, X: np.ndarray, msc_reference: np.ndarray) -> np.ndarray:
@@ -131,66 +139,76 @@ clean = CONCENTRATION[:, None] * PEAK_MAIN + 0.45 * PEAK_MATRIX
 baseline = baseline_offset[:, None] + baseline_slope[:, None] * (X_AXIS - 400.0)
 raw = scatter[:, None] * (clean + baseline) + rng.normal(0.0, 0.035, (N_SAMPLES, X_AXIS.size))
 raw.setflags(write=False)
+RAW_DIAG.setflags(write=False)
 
 permutation = rng.permutation(N_SAMPLES)
 TEST_INDEX = permutation[:10]
 TRAIN_INDEX = permutation[10:]
 msc_reference = raw[TRAIN_INDEX].mean(axis=0)
 
-print("=== 说明 ===")
-print("raw read-only:", not raw.flags.writeable)
-print("training samples:", TRAIN_INDEX.size, "test samples:", TEST_INDEX.size)
-print("MSC reference: mean of measured training spectra (not clean)")
+def main():
+    print("=== 说明 ===")
+    print("raw read-only:", not raw.flags.writeable)
+    print("training samples:", TRAIN_INDEX.size, "test samples:", TEST_INDEX.size)
+    print("MSC reference: mean of measured training spectra (not clean)")
 
-print("\n=== 峰形诊断（单条诊断谱，clean 仅作评估真值）===")
-clean_peak = peak_metrics(CLEAN_DIAG, X_AXIS, 900.0, 1100.0)
-methods_for_peak = {
-    "clean": CLEAN_DIAG,
-    "raw": RAW_DIAG,
-    "baseline": edge_baseline(RAW_DIAG, X_AXIS),
-    "snv": snv(RAW_DIAG),
-    "msc": msc(RAW_DIAG, msc_reference),
-    "sg(31,3)": savgol_filter(RAW_DIAG, 31, 3),
-}
-print(
-    f"{'method':10s} {'position':>9s} {'shift':>7s} {'area':>10s} "
-    f"{'retention':>10s} {'FWHM':>8s} {'dFWHM':>8s}"
-)
-for name, spectrum in methods_for_peak.items():
-    metrics = peak_metrics(spectrum, X_AXIS, 900.0, 1100.0)
+    print("\n=== 峰形诊断（单条诊断谱，clean 仅作评估真值）===")
+    clean_peak = peak_metrics(CLEAN_DIAG, X_AXIS, 900.0, 1100.0)
+    methods_for_peak = {
+        "clean": CLEAN_DIAG,
+        "raw": RAW_DIAG,
+        "baseline": edge_baseline(RAW_DIAG, X_AXIS),
+        "snv": snv(RAW_DIAG),
+        "msc": msc(RAW_DIAG, msc_reference),
+        "sg(31,3)": savgol_filter(RAW_DIAG, 31, 3),
+    }
     print(
-        f"{name:10s} {metrics['position']:9.1f} "
-        f"{metrics['position'] - clean_peak['position']:7.2f} "
-        f"{metrics['area']:10.3f} {metrics['area'] / clean_peak['area']:10.3f} "
-        f"{metrics['fwhm']:8.2f} {metrics['fwhm'] - clean_peak['fwhm']:8.2f}"
+        f"{'method':10s} {'position':>9s} {'shift':>7s} {'area':>10s} "
+        f"{'retention':>10s} {'FWHM':>8s} {'dFWHM':>8s}"
     )
-print("注：SNV/MSC 会改变绝对强度尺度，面积保持率应结合其归一化目的理解。")
+    for name, spectrum in methods_for_peak.items():
+        metrics = peak_metrics(spectrum, X_AXIS, 900.0, 1100.0)
+        # SNV 改为标准差单位，不能把两个不同量纲的面积相除。
+        comparable = name != "snv"
+        area = f"{metrics['area']:.3f}" if comparable else "n/a"
+        ratio = f"{metrics['area'] / clean_peak['area']:.3f}" if comparable else "n/a"
+        print(
+            f"{name:10s} {metrics['position']:9.1f} "
+            f"{metrics['position'] - clean_peak['position']:7.2f} "
+            f"{area:>10s} {ratio:>10s} "
+            f"{metrics['fwhm']:8.2f} {metrics['fwhm'] - clean_peak['fwhm']:8.2f}"
+        )
+    print("注：峰位、偏移与宽度用 cm^-1，面积用 a.u.·cm^-1。SNV 无同尺度面积，MSC 只反映参照尺度。")
 
-print("\n=== 下游岭回归校准（按独立样品划分）===")
-y_train = CONCENTRATION[TRAIN_INDEX]
-y_test = CONCENTRATION[TEST_INDEX]
-for name in ("raw", "baseline", "snv", "msc", "sg"):
-    transformed = preprocess(name, raw, msc_reference)
-    rmse = ridge_test_rmse(
-        transformed[TRAIN_INDEX], y_train, transformed[TEST_INDEX], y_test
-    )
-    print(f"{name:10s} test_RMSE={rmse:.4f}")
-print("注：岭回归只是下游模型的占位基线；数来自教学仿真，不应推断真实样品。")
+    print("\n=== 下游岭回归校准（按独立样品划分）===")
+    y_train = CONCENTRATION[TRAIN_INDEX]
+    y_test = CONCENTRATION[TEST_INDEX]
+    for name in ("raw", "baseline", "snv", "msc", "sg"):
+        transformed = preprocess(name, raw, msc_reference)
+        rmse = ridge_test_rmse(
+            transformed[TRAIN_INDEX], y_train, transformed[TEST_INDEX], y_test
+        )
+        print(f"{name:10s} test_RMSE={rmse:.4f}")
+    print("注：岭回归只是下游模型的占位基线；数据来自教学仿真，不应推断真实样品。")
 
-print("\n=== SG 窗口扫描（单条 clean 谱，仅考察平滑带来的几何偏差）===")
-reference_main = peak_metrics(CLEAN_DIAG, X_AXIS, 900.0, 1100.0)
-reference_matrix = peak_metrics(CLEAN_DIAG, X_AXIS, 1150.0, 1350.0)
-print(
-    f"true FWHM: main={reference_main['fwhm']:.1f} cm^-1, "
-    f"matrix={reference_matrix['fwhm']:.1f} cm^-1"
-)
-print(f"{'window':>6s} {'main_height_ret':>16s} {'matrix_height_ret':>18s}")
-for window in range(11, 102, 2):
-    smoothed = savgol_filter(CLEAN_DIAG, window, 3)
-    main_metrics = peak_metrics(smoothed, X_AXIS, 900.0, 1100.0)
-    matrix_metrics = peak_metrics(smoothed, X_AXIS, 1150.0, 1350.0)
+    print("\n=== SG 窗口扫描（单条 clean 谱，三次拟合，步长 1 cm^-1，仅考察几何偏差）===")
+    reference_main = peak_metrics(CLEAN_DIAG, X_AXIS, 900.0, 1100.0)
+    reference_matrix = peak_metrics(CLEAN_DIAG, X_AXIS, 1150.0, 1350.0)
     print(
-        f"{window:6d} {main_metrics['height'] / reference_main['height']:16.4f} "
-        f"{matrix_metrics['height'] / reference_matrix['height']:18.4f}"
+        f"local clean FWHM: main={reference_main['fwhm']:.1f} cm^-1, "
+        f"matrix={reference_matrix['fwhm']:.1f} cm^-1"
     )
-print("当窗口接近对应峰的 FWHM 时，峰高保持率开始明显下降。")
+    print(f"{'window':>6s} {'main_height_ret':>16s} {'matrix_height_ret':>18s}")
+    for window in range(11, 102, 2):
+        smoothed = savgol_filter(CLEAN_DIAG, window, 3)
+        main_metrics = peak_metrics(smoothed, X_AXIS, 900.0, 1100.0)
+        matrix_metrics = peak_metrics(smoothed, X_AXIS, 1150.0, 1350.0)
+        print(
+            f"{window:6d} {main_metrics['height'] / reference_main['height']:16.4f} "
+            f"{matrix_metrics['height'] / reference_matrix['height']:18.4f}"
+        )
+    print("当窗口接近对应峰的 FWHM 时，峰高保持率开始明显下降。")
+
+
+if __name__ == "__main__":
+    main()

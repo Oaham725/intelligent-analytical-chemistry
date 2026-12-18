@@ -33,6 +33,15 @@
 6. Iurgenson, N.; Monakhova, Y.; Kirsanov, D. [Multivariate calibration transfer between ATR-FTIR and NIR spectrometers: Electronic cigarette refill fluids case study](https://doi.org/10.1016/j.microc.2025.113375). *Microchemical Journal* **212**, 113375 (2025).
    - 用途：NIR 与 ATR-IR 之间用直接标准化迁移 PLS 校准的案例；迁移后 RMSEP 为原生模型的 1.0–1.5 倍，说明跨仪器差异需要独立验证。
 
+7. Savitzky, A.; Golay, M. J. E. [Smoothing and Differentiation of Data by Simplified Least Squares Procedures](https://doi.org/10.1021/ac60214a047). *Analytical Chemistry* **36**, 1627–1639 (1964).
+   - 用途：2.3.2 的局部最小二乘原理和双峰窗口实验。
+
+8. Geladi, P.; MacDougall, D.; Martens, H. [Linearization and Scatter-Correction for Near-Infrared Reflectance Spectra of Meat](https://doi.org/10.1366/0003702854248656). *Applied Spectroscopy* **39**, 491–500 (1985).
+   - 用途：2.3.3 的乘性散射校正与参照谱尺度。
+
+9. NIST. [Methyl Isobutyl Ketone](https://webbook.nist.gov/cgi/cbook.cgi?ID=C108101&Units=SI). *NIST Chemistry WebBook*, SRD 69, CAS 108-10-1（2026 年查阅）。
+   - 用途：核验传承题中两种命名是否对应同一分子，保留产品与扫描记录的区别。
+
 <a id="ch03"></a>
 ## 第3章 化学计量学：从测量信号到化学信息
 
