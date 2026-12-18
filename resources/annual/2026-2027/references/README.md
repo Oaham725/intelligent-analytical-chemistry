@@ -18,6 +18,21 @@
 1. Wilkinson, M. D. *et al.* [The FAIR Guiding Principles for scientific data management and stewardship](https://doi.org/10.1038/sdata.2016.18). *Scientific Data* **3**, 160018 (2016).
    - 用途：支撑化学数据的可发现、可访问、可互操作和可复用要求，以及实验元数据的组织方式。
 
+2. VanderPlas, J. *Python Data Science Handbook* (O'Reilly Media, 2016). [在线版](https://jakevdp.github.io/PythonDataScienceHandbook/)
+   - 用途：NumPy 数组、Pandas 索引与连接、缺失值处理和可视化；正文采用原创例子，不改写受 ND 许可限制的文字。
+
+3. NumPy Developers. [NumPy User Guide](https://numpy.org/doc/stable/user/) (在线资料，访问日期：2026-12-06).
+   - 用途：数组形状、数据类型、广播、索引和数值运算的实际接口。
+
+4. Flanagan, A. R.; Glavin, F. G. [Open-source Raman spectra of chemical compounds for active pharmaceutical ingredient development](https://www.nature.com/articles/s41597-025-04848-6). *Scientific Data* **12**, 498 (2025).
+   - 用途：真实开放拉曼数据、采集条件与分组记录；支撑文件读取、坐标轴检查和重复样本划分，但单仪器数据不能代表跨仪器或跨批次泛化。
+
+5. Yan, C. [A review on spectral data preprocessing techniques for machine learning and quantitative analysis](https://doi.org/10.1016/j.isci.2025.112759). *iScience* **28**, 112759 (2025).
+   - 用途：系统比较基线、散射、平滑、导数等预处理方法，并讨论上下文自适应处理、物理约束融合及计算成本与信息保真之间的权衡。
+
+6. Iurgenson, N.; Monakhova, Y.; Kirsanov, D. [Multivariate calibration transfer between ATR-FTIR and NIR spectrometers: Electronic cigarette refill fluids case study](https://doi.org/10.1016/j.microc.2025.113375). *Microchemical Journal* **212**, 113375 (2025).
+   - 用途：NIR 与 ATR-IR 之间用直接标准化迁移 PLS 校准的案例；迁移后 RMSEP 为原生模型的 1.0–1.5 倍，说明跨仪器差异需要独立验证。
+
 <a id="ch03"></a>
 ## 第3章 化学计量学：从测量信号到化学信息
 
