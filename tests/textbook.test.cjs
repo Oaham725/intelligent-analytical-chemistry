@@ -6,6 +6,7 @@ const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const api=require('../assets/js/textbook-labs.js');
 const math=require('../assets/js/textbook-math.js');
+const extraction=require('../assets/js/ch05-extraction-lab.js');
 const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/js/textbook-data.js'),'utf8'),sandbox);
 const data=sandbox.window.IAC_TEXTBOOK_DATA;
 const params=m=>Object.fromEntries(m.controls.map(c=>[c.key,c.value]));
@@ -82,4 +83,75 @@ test('world-model error vanishes for the correct dynamics',()=>{
 test('existing Python workbook and all legacy labs are retained',()=>{
  const c=fs.readFileSync(path.join(root,'docs/ch02.md'),'utf8');assert.ok(c.includes('assets/labs/python-basics/index.html?embedded=1'));assert.ok(c.includes('ch02-quality-console'));
  assert.ok(fs.existsSync(path.join(root,'assets/labs/python-basics/index.html')));
+});
+test('ch05 extraction factorial and center repeats reproduce the reported effects',()=>{
+ const e=extraction.fitSimplified();
+ assert.equal(e.tempAtShort,12);assert.equal(e.tempAtLong,-14);assert.equal(e.averageTemp,-1);
+ assert.equal(e.timeAtLow,30);assert.equal(e.timeAtHigh,4);assert.equal(e.averageTime,17);
+ assert.equal(e.interaction,-6.5);assert.equal(e.betaA,-0.5);assert.equal(e.betaB,8.5);
+ assert.equal(e.cornerMean,59.5);assert.equal(e.centerMean,69);assert.equal(e.centerGap,9.5);assert.equal(e.centerSd,1);
+ assert.equal(e.initialRank,5);assert.equal(e.cornersOnlyRank,4);
+ // 四角点模型在四角与数据一致，在中心预测 59.5。
+ const plane=[e.cornerMean,e.betaA,e.betaB,e.interaction];
+ extraction.OBSERVATIONS.filter(o=>o.role==='角点').forEach(o=>assert.ok(Math.abs(extraction.predict(plane,o.temperature,o.time)-o.recovery)<1e-10));
+ assert.ok(Math.abs(extraction.predict(plane,55,20)-59.5)<1e-10);
+});
+test('ch05 extraction axial augmentation identifies the full quadratic and constrained optimum',()=>{
+ const f=extraction.fitFull(),target=[69,-0.5,8.5,-6.5,-6,-3.5];
+ assert.equal(f.rank,6);assert.equal(f.beta.length,6);
+ f.beta.forEach((b,i)=>assert.ok(Math.abs(b-target[i])<1e-9,'beta '+i));
+ assert.ok(Math.abs(f.sse-2)<1e-9);
+ const s=extraction.stationary(f.beta);assert.ok(s.temperature<40&&s.time>30);assert.equal(s.inside,false);
+ const best=extraction.constrainedMaximum(f.beta);
+ assert.ok(Math.abs(best.temperature-46.25)<1e-9);assert.ok(Math.abs(best.time-30)<1e-9);assert.ok(Math.abs(best.predicted-76.0416666667)<1e-8);
+ const transfer=extraction.transfer(f.beta,65);const byId=Object.fromEntries(transfer.map(x=>[x.id,x]));
+ assert.equal(byId['balanced-short'].meets,true);assert.equal(byId['balanced-short'].time,16);assert.ok(byId['balanced-short'].predicted-65<0.1);
+ assert.equal(byId['cool-short'].meets,false);assert.equal(byId['hot-short'].meets,false);assert.equal(byId['cool-long'].meets,true);
+});
+test('ch05 original extraction lab and knowledge SVG are wired into the textbook',()=>{
+ const c=fs.readFileSync(path.join(root,'docs/ch05.md'),'utf8');
+ assert.ok(c.includes('data-lab="ch05-extraction-design"'));
+ assert.ok(c.includes('assets/graphs/ch05-extraction-ccd.svg'));
+ assert.ok(c.includes('05_extraction_design.py'));
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(html.includes('assets/js/ch05-extraction-lab.js'));
+ const mount=fs.readFileSync(path.join(root,'assets/js/interactive-chapters.js'),'utf8');assert.ok(mount.includes("root.getAttribute('data-lab') === 'ch05-extraction-design'"));assert.ok(mount.includes('window.IAC_CH05.render(root)'));
+ const css=fs.readFileSync(path.join(root,'assets/theme.css'),'utf8');assert.ok(css.includes('.extract-svg'));
+ ['assets/graphs/ch05-extraction-ccd.svg','code/ch05_exercises/05_extraction_design.py','code/ch05_exercises/extraction_factorial.csv'].forEach(rel=>assert.ok(fs.existsSync(path.join(root,rel)),rel));
+});
+
+test('ch05 CSV and interactive observations agree on the 11 runs and 9 conditions',()=>{
+ const file=path.join(root,'code/ch05_exercises/extraction_factorial.csv');
+ const csv=fs.readFileSync(file,'utf8').trim().split(/\r?\n/).slice(1).map(line=>{
+   const [temperature,time,recovery,stage,role]=line.split(',');
+   return [+temperature,+time,+recovery,stage,role];
+ });
+ const roles={'角点':'corner','中心重复':'center','温度轴点':'axial','时间轴点':'axial'};
+ assert.deepEqual(extraction.OBSERVATIONS.map(o=>[o.temperature,o.time,o.recovery,o.stage,roles[o.role]]),csv);
+ assert.equal(csv.length,11);
+ assert.equal(new Set(csv.map(([T,t])=>T+','+t)).size,9);
+ const offline=fs.readFileSync(path.join(root,'code/ch05_exercises/extraction_lab.html'),'utf8');
+ assert.ok(offline.includes('../../assets/js/ch05-extraction-lab.js'));
+ assert.ok(offline.includes('window.IAC_CH05.render'));
+ assert.doesNotMatch(offline,/(?:src|href)=["']https?:/i);
+});
+
+test('ch05 selection uses the fitted recovery and handles stricter targets',()=>{
+ const beta=extraction.fitFull().beta;
+ assert.equal(extraction.fastest(beta,65).time,16);
+ assert.equal(extraction.fastest(beta,66).time,30);
+ assert.equal(extraction.fastest(beta,80),null);
+ const shifted=beta.slice(); shifted[0]-=1;
+ assert.equal(extraction.fastest(shifted,65).time,30);
+});
+
+test('ch05 contour captures both crossings at high temperature',()=>{
+ const beta=extraction.fitFull().beta;
+ const times=extraction.timesAtTarget(beta,67.5,65);
+ assert.equal(times.length,2);
+ assert.notEqual(times[0],times[1]);
+ times.forEach(t=>{
+   assert.ok(t>=10&&t<=30);
+   assert.ok(Math.abs(extraction.predict(beta,67.5,t)-65)<1e-9);
+ });
+ assert.deepEqual(extraction.timesAtTarget(beta,70,65),[]);
 });
