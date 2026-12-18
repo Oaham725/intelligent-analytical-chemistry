@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光谱质控实验室 · 第 2 章</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f8;color:#142f47;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:0 auto;padding:clamp(12px,3vw,30px)}
+header,nav,.row,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c8d9e0;padding-bottom:16px}
+small{font-size:12px;color:#446179;letter-spacing:1px}
+h1,h2,p{margin:0}h1{font-size:23px}h2{font-size:clamp(18px,3vw,24px);margin:17px 0 4px}
+p{color:#465f70}
+button,select{font:inherit;font-weight:600;border:1px solid #c7d7df;color:inherit;background:white;border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#07786f}
+button[aria-pressed=true]{background:#13445b;color:white;border-color:#13445b}
+nav{gap:5px}nav button{font-size:14px}
+.panel{margin:14px 0;background:white;border-radius:13px;padding:16px;border:1px solid #d7e3ea}
+input{accent-color:#007c74;cursor:pointer;flex:1;min-width:90px}
+output,.accent{color:#007268;font-weight:700}
+.key{font-size:13px;color:#47596d;justify-content:flex-start;gap:20px}
+.key b:before{content:"";display:inline-block;width:26px;margin:0 6px 4px 0;border-top:2px dashed #728ca5}
+.key b+ b:before{border-top:3px solid #007b70}
+#plot{width:100%;height:clamp(200px,29vw,285px);display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats>div{padding:10px 12px;background:#eaf6f4;border-radius:7px;font-size:13px;color:#36605d}
+.stats strong{display:block;color:#005e56;font-size:clamp(18px,2.6vw,25px)}
+.note{border-left:4px solid #ce7720;background:#fff7e9;color:#724210;padding:10px 14px;margin:12px 0}
+details{font-size:14px;color:#465f70}summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:16px 0;text-align:left}td,th{padding:9px 4px;border-bottom:1px solid #dde7ed}
+td:last-child{font-weight:600;color:#007268}
+#cases{display:flex;gap:8px;flex-wrap:wrap}
+#quiz{padding-top:16px}#answer{min-height:54px;margin-top:12px}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.panel{padding:10px}.row{gap:6px}body{font-size:14px}button{padding:6px 9px}.key{gap:9px}.slider{flex-basis:100%}td,th{font-size:13px}}
+</style>
+<main>
+<header><div><small>仪器分析　/　第 02 章　·　合成数据</small><h1>光谱质控实验室</h1></div>
+<nav aria-label="实验选择"><button id="tab1" aria-pressed="true">01　平滑与保峰</button><button id="tab2" aria-pressed="false">02　坐标审计</button></nav></header>
+<section id="smooth">
+<h2>同一个窗口，窄峰和宽峰谁受影响更大？</h2>
+<p>把窗口从 11 点调到 101 点，观察 1000 与 1250 cm⁻¹ 两个峰。这里去掉了噪声，单独检验平滑造成的变化。</p>
+<div class="panel">
+<div class="row"><label for="window">SG 窗口　<output id="size"></output></label>
+<input id="window" class="slider" type="range" min="11" max="101" step="2" value="71">
+<button id="reset">还原</button><button id="download">导出对照 CSV</button></div>
+<svg id="plot" role="img" aria-label="合成真值和三次 Savitzky–Golay 平滑谱叠加图"></svg>
+<div class="key"><b>无噪声真值</b><b>SG 平滑后</b><span>橙色区域为主峰中心窗口</span></div>
+</div>
+<div class="stats" aria-live="polite">
+<div>窄峰高度保持率<strong id="narrow"></strong></div>
+<div>宽峰高度保持率<strong id="wide"></strong></div>
+<div>窄峰面积保持率<strong id="area"></strong></div>
+<div>窄峰半峰宽变化<strong id="width"></strong></div>
+</div>
+<p class="note" id="take"></p>
+<details><summary>查看计算方法与适用条件</summary>
+与 02_spectral_preprocessing.py 的无噪扫描相同。两个高斯峰的标准差为 18、35 cm⁻¹，峰高为 1、0.45。步长 1 cm⁻¹，窗口包含两个端点。对称窗口中心的三次最小二乘拟合给出平滑值。两峰分别在 900–1100、1150–1350 cm⁻¹ 内扣除由两端各 20 点中位数确定的直线基线，再用梯形积分和半高交点线性插值。保持率分母为同一峰窗下的无噪真值。图中显示扣局部基线之前的谱形。窗口扫描不能代替独立样品验证。</details>
+</section>
+<section id="audit" hidden>
+<h2>第一个数值对应同一个波数吗？</h2>
+<p>以文件 A 为参照。选择另一份导出文件，检查列号与物理坐标的关系，再决定能否按现有列序追加样品。</p>
+<div class="panel">
+<div class="row"><label for="file">对照文件</label><select id="file"><option value="B">B · 同一批扫描的另一份导出</option><option value="C">C · 另一份网格</option><option value="U">模拟 · 坐标单位改为 nm</option><option value="D">模拟 · 同网格的新样品</option></select></div>
+<table><thead><tr><th>检查项</th><th>参照 A</th><th id="other"></th></tr></thead><tbody id="comparison"></tbody></table>
+<div class="row"><label for="col">对照第 <output id="num"></output> 列</label><input type="range" id="col" min="1" max="701" value="1"><button id="mid">中间列</button></div>
+<p id="contrast" class="note"></p>
+<div id="quiz"><strong>你的判断</strong><div id="cases"><button data-choice="yes">可以追加</button><button data-choice="sort">同步反转并去重</button><button data-choice="wait">暂缓并核查</button></div>
+<p id="answer" role="status"></p></div></div>
+<details><summary>数据来源与计数口径</summary>本页按练习 01 的 CSV 表头规则重建 A、B、C 轴。A 的 24 行来自 12 个独立样品各扫描 2 次。B 反向保存同一批数据。两种模拟选项仅用于检验判据。表格按第 1 列起算，Python 下标从 0 开始。</details>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const fmt=n=>n.toFixed(2)+'%';
+const grid=seq(1401,i=>400+i);
+const clean=grid.map(x=>Math.exp(-0.5*((x-1000)/18)**2)+0.45*Math.exp(-0.5*((x-1250)/35)**2));
+// For the symmetric cubic fit, odd terms cancel at the centre.
+function filter(n){
+  const k=(n-1)/2, offsets=seq(n,i=>i-k);
+  const sum=p=>offsets.reduce((s,j)=>s+j**p,0);
+  const s2=sum(2),s4=sum(4),weights=offsets.map(j=>(s4-s2*j*j)/(n*s4-s2*s2));
+  return grid.map((_,i)=>i<k||i>=grid.length-k?null:weights.reduce((s,w,j)=>s+w*clean[i+j-k],0));
+}
+function metrics(y,center){
+  const a=y.slice(center-500,center-299);
+  const median=z=>{z.sort((x,y)=>x-y);return (z[9]+z[10])/2};
+  const L=median(a.slice(0,20)),R=median(a.slice(-20));
+  const b=a.map((v,i)=>v-L-(R-L)*(i-9.5)/181);
+  const h=Math.max(...b), top=b.indexOf(h);
+  function crossing(d){
+    let i=top;
+    while(b[i+d]>=h/2)i+=d;
+    return i+d*(h/2-b[i])/(b[i+d]-b[i]);
+  }
+  return {h,area:b.reduce((s,v,i)=>s+v*(i===0||i===200?0.5:1),0),width:crossing(1)-crossing(-1)};
+}
+const original=metrics(clean,1000), matrix=metrics(clean,1250);
+let current;
+function draw(){
+  const n=+$('window').value,k=(n-1)/2;
+  current=filter(n);
+  const a=metrics(current,1000),b=metrics(current,1250);
+  $('size').textContent=n+' 点';
+  $('narrow').textContent=fmt(100*a.h/original.h);
+  $('wide').textContent=fmt(100*b.h/matrix.h);
+  $('area').textContent=fmt(100*a.area/original.area);
+  $('width').textContent=(a.width-original.width).toFixed(2)+' cm⁻¹';
+  $('take').textContent='窗口跨度 '+(n-1)+' cm⁻¹，窄峰原始半峰宽约 42.4 cm⁻¹。'+(n<43?'试试把窗口加大到 71 点，再比较峰高和面积。':'比较两项保持率。即使峰面积接近原值，峰顶也可能已经明显降低。');
+  const svg=$('plot'),W=svg.clientWidth,H=svg.clientHeight;
+  const X=x=>44+(W-63)*(x-850)/550,Y=y=>H-47-y*(H-80);
+  let content='<rect x="'+X(1000-k)+'" y="19" width="'+(X(1000+k)-X(1000-k))+'" height="'+(H-54)+'" fill="#fff2db"/>';
+  const label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#465f70" font-size="12">'+t+'</text>';
+  for(let j=0;j<=4;j++){
+    const y=Y(j/4);
+    content+='<path stroke="#dce5ea" d="M44 '+y+' H'+(W-19)+'"/>'+label(37,y+4,(j/4).toFixed(2),'end');
+  }
+  for(const x of W>460?[900,1000,1100,1200,1300,1400]:[900,1000,1250,1400])content+=label(X(x),H-24,x);
+  content+=label(4,14,'强度 / a.u.','start')+label(W/2,H-4,'波数 / cm⁻¹');
+  for(const data of [current,clean]){
+    const points=seq(551,i=>X(i+850).toFixed(2)+','+Y(data[i+450]).toFixed(2)).join(' ');
+    content+='<polyline fill="none" points="'+points+'" '+(data===clean?'stroke="#607c98" stroke-width="1.9" stroke-dasharray="5 4"':'stroke="#007b70" stroke-width="3.2"')+'/>';
+  }
+  svg.innerHTML=content;
+}
+$('window').oninput=draw;
+$('reset').onclick=()=>{$('window').value=71;draw()};
+$('download').onclick=()=>{
+  const rows=['wavenumber_cm-1,clean,sg_'+$('window').value,...seq(551,i=>[850+i,clean[450+i],current[450+i]].join(','))];
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));
+  a.download='SG-'+$('window').value+'-850-1400.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+const A=seq(701,i=>400+2*i);
+const axes={B:A.slice().reverse(),C:seq(1501,i=>i===1000?1399:i+400),U:A,D:A};
+function describe(v,unit){
+  const steps=v.slice(1).map((x,i)=>Math.abs(x-v[i]));
+  return [v.length,unit,v[0]+' → '+v[v.length-1],Math.min(...steps)+' 至 '+Math.max(...steps),v.length-new Set(v).size];
+}
+function compare(){
+  const f=$('file').value,i=+$('col').value-1,v=axes[f],u=f==='U'?'nm':'cm⁻¹';
+  const left=describe(A,'cm⁻¹'),right=describe(v,u);
+  $('other').textContent=f==='B'||f==='C'?f:'模拟文件';
+  $('comparison').innerHTML=['列数','单位','首列 → 末列','绝对步长范围','多余重复列'].map((t,j)=>'<tr><td>'+t+'</td><td>'+left[j]+'</td><td>'+right[j]+'</td></tr>').join('');
+  $('num').textContent=i+1;
+  $('contrast').textContent='A 为 '+A[i]+' cm⁻¹，对照为 '+v[i]+' '+u+'。'+(A[i]===v[i]?'单列相同还要核对全轴与单位。':'按列号对齐会错配坐标。');
+}
+$('file').onchange=()=>{compare();$('answer').textContent='';document.querySelectorAll('[data-choice]').forEach(b=>b.removeAttribute('aria-pressed'))};
+$('col').oninput=compare;
+$('mid').onclick=()=>{$('col').value=351;compare()};
+const solutions={
+ B:['sort','把坐标和强度列一起反转。B 是 A 的另一次导出，去重后仍只有 12 个独立样品。'],
+ C:['wait','1399 cm⁻¹ 出现两次，1400 cm⁻¹ 缺失。先查原文件，再决定是否在共同区间内插值。'],
+ U:['wait','nm 和 cm⁻¹ 对应不同物理量，需核对仪器和参考信息，不能只改单位标签。'],
+ D:['yes','全轴及单位一致。假设仪器条件、校准和强度尺度一致，核实新样品身份后可追加。']
+};
+document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+  const [key,why]=solutions[$('file').value];
+  document.querySelectorAll('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('answer').textContent=(key===b.dataset.choice?'判断正确。':'再想一想。')+why;
+});
+function switchTo(first){
+  $('smooth').hidden=!first;$('audit').hidden=first;
+  $('tab1').setAttribute('aria-pressed',first);$('tab2').setAttribute('aria-pressed',!first);
+  if(first)draw();else compare();
+}
+$('tab1').onclick=()=>switchTo(true);$('tab2').onclick=()=>switchTo(false);
+window.onresize=()=>{if(!$('smooth').hidden)draw()};
+draw();
+</script>
+</html>
