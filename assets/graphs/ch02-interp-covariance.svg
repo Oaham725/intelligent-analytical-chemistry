@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" role="img" aria-labelledby="title desc">
+  <title id="title">线性中点插值后的噪声协方差</title>
+  <desc id="desc">原始独立噪声的协方差为对角阵；经中点插值矩阵 A 后，新协方差的对角线为 0.5 sigma 平方，相邻中点协方差为 0.25 sigma 平方，相关系数为 0.5。</desc>
+  <defs>
+    <style>
+      .t { font-family: 'Noto Sans CJK SC', 'PingFang SC', sans-serif; fill: #172033; }
+      .h { font-size: 32px; font-weight: 700; }
+      .sub { font-size: 19px; fill: #40566d; }
+      .panel { font-size: 21px; font-weight: 650; }
+      .cell { font-size: 14px; font-weight: 600; }
+      .note { font-size: 17px; fill: #33475b; }
+      .muted { fill: #6b7d90; }
+      .edge { stroke: #d7e0ea; stroke-width: 1.6; fill: #ffffff; }
+      .diag { fill: #e8f2fc; stroke: #2b6cb0; stroke-width: 1.6; }
+      .band { fill: #fef3c7; stroke: #b7791f; stroke-width: 1.6; }
+      .acoef { fill: #ecfdf5; stroke: #0f766e; stroke-width: 1.6; }
+      .zero { fill: #ffffff; stroke: #d7e0ea; stroke-width: 1.4; }
+      .arrow { stroke: #315b7d; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L10,3.5 z" fill="#315b7d"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="730" fill="#ffffff"/>
+  <text x="60" y="56" class="t h">中点插值如何改变噪声相关性：Σ* = AΣAᵀ</text>
+  <text x="60" y="94" class="t sub">线性中点插值：先对每个强度向量做 x* = A x，再传播协方差</text>
+
+  <!-- 原始协方差 -->
+  <text x="80" y="146" class="t panel">原始噪声协方差 Σ（独立）</text>
+  <g>
+    <rect x="80" y="166" width="48" height="48" class="diag"/><text x="104" y="196" text-anchor="middle" class="t cell">σ²</text>
+    <rect x="128" y="166" width="48" height="48" class="zero"/><text x="152" y="196" text-anchor="middle" class="t cell">0</text>
+    <rect x="176" y="166" width="48" height="48" class="zero"/><text x="200" y="196" text-anchor="middle" class="t cell">0</text>
+    <rect x="224" y="166" width="48" height="48" class="zero"/><text x="248" y="196" text-anchor="middle" class="t cell">0</text>
+    <rect x="272" y="166" width="48" height="48" class="zero"/><text x="296" y="196" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="80" y="214" width="48" height="48" class="zero"/><text x="104" y="244" text-anchor="middle" class="t cell">0</text>
+    <rect x="128" y="214" width="48" height="48" class="diag"/><text x="152" y="244" text-anchor="middle" class="t cell">σ²</text>
+    <rect x="176" y="214" width="48" height="48" class="zero"/><text x="200" y="244" text-anchor="middle" class="t cell">0</text>
+    <rect x="224" y="214" width="48" height="48" class="zero"/><text x="248" y="244" text-anchor="middle" class="t cell">0</text>
+    <rect x="272" y="214" width="48" height="48" class="zero"/><text x="296" y="244" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="80" y="262" width="48" height="48" class="zero"/><text x="104" y="292" text-anchor="middle" class="t cell">0</text>
+    <rect x="128" y="262" width="48" height="48" class="zero"/><text x="152" y="292" text-anchor="middle" class="t cell">0</text>
+    <rect x="176" y="262" width="48" height="48" class="diag"/><text x="200" y="292" text-anchor="middle" class="t cell">σ²</text>
+    <rect x="224" y="262" width="48" height="48" class="zero"/><text x="248" y="292" text-anchor="middle" class="t cell">0</text>
+    <rect x="272" y="262" width="48" height="48" class="zero"/><text x="296" y="292" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="80" y="310" width="48" height="48" class="zero"/><text x="104" y="340" text-anchor="middle" class="t cell">0</text>
+    <rect x="128" y="310" width="48" height="48" class="zero"/><text x="152" y="340" text-anchor="middle" class="t cell">0</text>
+    <rect x="176" y="310" width="48" height="48" class="zero"/><text x="200" y="340" text-anchor="middle" class="t cell">0</text>
+    <rect x="224" y="310" width="48" height="48" class="diag"/><text x="248" y="340" text-anchor="middle" class="t cell">σ²</text>
+    <rect x="272" y="310" width="48" height="48" class="zero"/><text x="296" y="340" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="80" y="358" width="48" height="48" class="zero"/><text x="104" y="388" text-anchor="middle" class="t cell">0</text>
+    <rect x="128" y="358" width="48" height="48" class="zero"/><text x="152" y="388" text-anchor="middle" class="t cell">0</text>
+    <rect x="176" y="358" width="48" height="48" class="zero"/><text x="200" y="388" text-anchor="middle" class="t cell">0</text>
+    <rect x="224" y="358" width="48" height="48" class="zero"/><text x="248" y="388" text-anchor="middle" class="t cell">0</text>
+    <rect x="272" y="358" width="48" height="48" class="diag"/><text x="296" y="388" text-anchor="middle" class="t cell">σ²</text>
+  </g>
+  <text x="80" y="436" class="t note muted">对角元 = σ²，非对角元 = 0：原始噪声在网格点之间不相关。</text>
+
+  <!-- 插值矩阵与箭头 -->
+  <path d="M338 286 H382" class="arrow"/>
+  <text x="410" y="146" class="t panel">插值矩阵 A（4×5）</text>
+  <g>
+    <rect x="410" y="166" width="40" height="38" class="acoef"/><text x="430" y="191" text-anchor="middle" class="t cell">0.5</text>
+    <rect x="450" y="166" width="40" height="38" class="acoef"/><text x="470" y="191" text-anchor="middle" class="t cell">0.5</text>
+    <rect x="490" y="166" width="40" height="38" class="zero"/><text x="510" y="191" text-anchor="middle" class="t cell">0</text>
+    <rect x="530" y="166" width="40" height="38" class="zero"/><text x="550" y="191" text-anchor="middle" class="t cell">0</text>
+    <rect x="570" y="166" width="40" height="38" class="zero"/><text x="590" y="191" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="410" y="204" width="40" height="38" class="zero"/><text x="430" y="229" text-anchor="middle" class="t cell">0</text>
+    <rect x="450" y="204" width="40" height="38" class="acoef"/><text x="470" y="229" text-anchor="middle" class="t cell">0.5</text>
+    <rect x="490" y="204" width="40" height="38" class="acoef"/><text x="510" y="229" text-anchor="middle" class="t cell">0.5</text>
+    <rect x="530" y="204" width="40" height="38" class="zero"/><text x="550" y="229" text-anchor="middle" class="t cell">0</text>
+    <rect x="570" y="204" width="40" height="38" class="zero"/><text x="590" y="229" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="410" y="242" width="40" height="38" class="zero"/><text x="430" y="267" text-anchor="middle" class="t cell">0</text>
+    <rect x="450" y="242" width="40" height="38" class="zero"/><text x="470" y="267" text-anchor="middle" class="t cell">0</text>
+    <rect x="490" y="242" width="40" height="38" class="acoef"/><text x="510" y="267" text-anchor="middle" class="t cell">0.5</text>
+    <rect x="530" y="242" width="40" height="38" class="acoef"/><text x="550" y="267" text-anchor="middle" class="t cell">0.5</text>
+    <rect x="570" y="242" width="40" height="38" class="zero"/><text x="590" y="267" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="410" y="280" width="40" height="38" class="zero"/><text x="430" y="305" text-anchor="middle" class="t cell">0</text>
+    <rect x="450" y="280" width="40" height="38" class="zero"/><text x="470" y="305" text-anchor="middle" class="t cell">0</text>
+    <rect x="490" y="280" width="40" height="38" class="zero"/><text x="510" y="305" text-anchor="middle" class="t cell">0</text>
+    <rect x="530" y="280" width="40" height="38" class="acoef"/><text x="550" y="305" text-anchor="middle" class="t cell">0.5</text>
+    <rect x="570" y="280" width="40" height="38" class="acoef"/><text x="590" y="305" text-anchor="middle" class="t cell">0.5</text>
+  </g>
+  <text x="410" y="352" class="t note muted">中点 mᵢ = (εᵢ + εᵢ₊₁) / 2</text>
+  <path d="M628 286 H672" class="arrow"/>
+
+  <!-- 插值后协方差 -->
+  <text x="700" y="146" class="t panel">插值后的协方差 Σ* = AΣAᵀ</text>
+  <g>
+    <rect x="700" y="166" width="58" height="52" class="diag"/><text x="729" y="198" text-anchor="middle" class="t cell">0.5σ²</text>
+    <rect x="758" y="166" width="58" height="52" class="band"/><text x="787" y="198" text-anchor="middle" class="t cell">0.25σ²</text>
+    <rect x="816" y="166" width="58" height="52" class="zero"/><text x="845" y="198" text-anchor="middle" class="t cell">0</text>
+    <rect x="874" y="166" width="58" height="52" class="zero"/><text x="903" y="198" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="700" y="218" width="58" height="52" class="band"/><text x="729" y="250" text-anchor="middle" class="t cell">0.25σ²</text>
+    <rect x="758" y="218" width="58" height="52" class="diag"/><text x="787" y="250" text-anchor="middle" class="t cell">0.5σ²</text>
+    <rect x="816" y="218" width="58" height="52" class="band"/><text x="845" y="250" text-anchor="middle" class="t cell">0.25σ²</text>
+    <rect x="874" y="218" width="58" height="52" class="zero"/><text x="903" y="250" text-anchor="middle" class="t cell">0</text>
+
+    <rect x="700" y="270" width="58" height="52" class="zero"/><text x="729" y="302" text-anchor="middle" class="t cell">0</text>
+    <rect x="758" y="270" width="58" height="52" class="band"/><text x="787" y="302" text-anchor="middle" class="t cell">0.25σ²</text>
+    <rect x="816" y="270" width="58" height="52" class="diag"/><text x="845" y="302" text-anchor="middle" class="t cell">0.5σ²</text>
+    <rect x="874" y="270" width="58" height="52" class="band"/><text x="903" y="302" text-anchor="middle" class="t cell">0.25σ²</text>
+
+    <rect x="700" y="322" width="58" height="52" class="zero"/><text x="729" y="354" text-anchor="middle" class="t cell">0</text>
+    <rect x="758" y="322" width="58" height="52" class="zero"/><text x="787" y="354" text-anchor="middle" class="t cell">0</text>
+    <rect x="816" y="322" width="58" height="52" class="band"/><text x="845" y="354" text-anchor="middle" class="t cell">0.25σ²</text>
+    <rect x="874" y="322" width="58" height="52" class="diag"/><text x="903" y="354" text-anchor="middle" class="t cell">0.5σ²</text>
+  </g>
+  <text x="700" y="414" class="t note">相邻中点：Cov = 0.25σ²，ρ = 0.5</text>
+  <text x="700" y="442" class="t note muted">非相邻：Cov = 0；中点方差为 0.5σ²</text>
+
+  <!-- 底部推导与边界 -->
+  <line x1="60" y1="492" x2="1140" y2="492" stroke="#d7e0ea" stroke-width="2"/>
+  <text x="60" y="536" class="t note">Var(mᵢ) = 0.5σ²，Cov(mᵢ, mᵢ₊₁) = 0.25σ²，因此 ρ = 0.25 / 0.5 = 0.5。</text>
+  <text x="60" y="574" class="t note">若保留原点，原点与相邻中点的 Cov = 0.5σ²、ρ ≈ 0.71；不要把“0.5”套到所有相邻点上。</text>
+  <text x="60" y="618" class="t panel">相邻中点共享一个原始值。把它们当成独立测量，会低估均值的不确定度。</text>
+  <text x="60" y="660" class="t note muted">边界：A 只输出中点；原始噪声独立、同方差，Σ = σ²I。若原始噪声本已相关，相关带会叠加原协方差。</text>
+</svg>
