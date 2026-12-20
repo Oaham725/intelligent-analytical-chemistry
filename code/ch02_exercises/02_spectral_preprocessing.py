@@ -35,10 +35,27 @@ def local_baseline(y: np.ndarray, x: np.ndarray, lo: float, hi: float, edge: int
 
 
 def peak_metrics(y: np.ndarray, x: np.ndarray, lo: float, hi: float) -> dict:
-    """读取一个峰窗内的峰位、峰高、半峰宽与面积（局部线性基线扣除后）。"""
+    """在升序坐标上求峰位、峰高、半峰宽与扣基线后的有符号积分。"""
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    if x.ndim != 1 or x.size < 2 or x.shape != y.shape:
+        raise ValueError("请先审计坐标和强度，两者应为等长的一维数组且至少有两点")
+    if not np.isfinite(x).all():
+        raise ValueError("请先审计坐标，存在非有限值")
+    # 先检查整条轴。只翻转严格降序的成对数据，不自动排序或取积分绝对值。
+    delta = np.diff(x)
+    if np.all(delta < 0):
+        x, y = x[::-1], y[::-1]
+    elif not np.all(delta > 0):
+        raise ValueError("请先审计坐标，存在重复或乱序，要求严格单调")
+
     idx = np.flatnonzero((x >= lo) & (x <= hi))
+    edge = 20
+    if idx.size <= 2 * edge:
+        raise ValueError("峰窗需要两端各 20 个基线点及中间的峰区，请核对上下限")
+    if not np.isfinite(y[idx]).all():
+        raise ValueError("峰窗内有非有限强度，请先审计缺失或异常值")
     xs = x[idx]
-    ys = y[idx] - local_baseline(y, x, lo, hi)
+    ys = y[idx] - local_baseline(y, x, lo, hi, edge=edge)
     top = int(np.argmax(ys))
     half = ys[top] / 2.0
     # 只沿主峰向外找最近的一对半高交点，避免远处的干扰峰拉宽结果。

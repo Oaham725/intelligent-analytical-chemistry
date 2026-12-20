@@ -88,8 +88,14 @@ def read_file(spec: dict) -> tuple[np.ndarray, np.ndarray]:
     return axis, matrix
 
 
-def summarise_axis(axis: np.ndarray, unit: str) -> dict:
+def summarise_axis(axis: np.ndarray, unit: str = "") -> dict:
+    """严格单调包含两个方向。坐标是否逐列一致另由 grids_compatible 判断。"""
+    axis = np.asarray(axis, dtype=float)
+    if axis.ndim != 1 or axis.size == 0 or not np.isfinite(axis).all():
+        raise ValueError("请先审计坐标，要求非空、有限的一维数组")
     diffs = np.diff(axis)
+    ascending = bool(diffs.size and np.all(diffs > 0))
+    descending = bool(diffs.size and np.all(diffs < 0))
     absolute = np.abs(diffs)
     duplicate = int(axis.size - np.unique(axis).size)
     return {
@@ -97,11 +103,9 @@ def summarise_axis(axis: np.ndarray, unit: str) -> dict:
         "min": float(axis.min()),
         "max": float(axis.max()),
         "unit": unit,
-        "ascending": bool(np.all(diffs > 0)) if diffs.size else False,
-        "descending": bool(np.all(diffs < 0)) if diffs.size else False,
-        "monotonic": bool(
-            (np.all(diffs > 0) or np.all(diffs < 0)) if diffs.size else False
-        ),
+        "ascending": ascending,
+        "descending": descending,
+        "monotonic": ascending or descending,
         "duplicate_coordinates": duplicate,
         "step_min": float(absolute.min()) if absolute.size else None,
         "step_max": float(absolute.max()) if absolute.size else None,
@@ -141,7 +145,7 @@ def grids_compatible(a, b, unit_a, unit_b):
     """严格同网格判据，坐标通过后仍须单独检查样品身份与标定。"""
     return bool(unit_a and unit_a == unit_b and a.size >= 2
                 and np.isfinite(a).all() and np.array_equal(a, b)
-                and (np.all(np.diff(a) > 0) or np.all(np.diff(a) < 0)))
+                and summarise_axis(a, unit_a)["monotonic"])
 
 
 def audit_rows(
@@ -149,6 +153,7 @@ def audit_rows(
 ) -> dict:
     if matrix.shape != (len(meta), axis.size) or meta[["sample_id", "replicate"]].isna().any().any():
         raise ValueError("检查样品表、重复编号和光谱矩阵的对应关系")
+    summary = summarise_axis(axis)
     scans = meta.drop_duplicates(["sample_id", "replicate"])
     counts = scans.groupby("sample_id").size()
     repeated = counts[counts > 1]
@@ -163,11 +168,13 @@ def audit_rows(
         "conflicting_replicate_rows": conflicting,
         "missing_points": int(np.isnan(matrix).sum()),
         "saturated_points": int((matrix >= 65535).sum()),
-        "axis_points": int(axis.size),
-        "axis_min": float(axis.min()),
-        "axis_max": float(axis.max()),
-        "axis_monotonic": bool(np.all(np.diff(axis) > 0)),
-        "axis_step_sd": float(np.std(np.diff(axis))),
+        "axis_points": summary["n_points"],
+        "axis_min": summary["min"],
+        "axis_max": summary["max"],
+        "axis_monotonic": summary["monotonic"],
+        "axis_ascending": summary["ascending"],
+        "axis_descending": summary["descending"],
+        "axis_step_sd": summary["step_sd"],
     }
 
 

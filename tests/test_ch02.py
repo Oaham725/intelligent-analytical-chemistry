@@ -39,6 +39,73 @@ class ChapterChecks(unittest.TestCase):
         np.testing.assert_equal(b[::-1], axis)
         np.testing.assert_equal(y[:, ::-1], x)
 
+    def test_axis_direction_is_separate_from_grid_alignment(self):
+        reports = []
+        for spec, (ascending, descending) in zip(
+            audit.FILE_SPECS, [(True, False), (False, True), (False, False)]
+        ):
+            with self.subTest(file=spec["label"]):
+                axis, data = audit.read_file(spec)
+                summary = audit.summarise_axis(axis, spec["unit"])
+                row = audit.audit_rows(audit.make_sample_table(), data, axis)
+                reports.append(axis)
+                self.assertEqual(row["axis_monotonic"], summary["monotonic"])
+                self.assertEqual(row["axis_monotonic"], ascending or descending)
+                self.assertEqual((row["axis_ascending"], row["axis_descending"]),
+                                 (ascending, descending))
+        a, b, _ = reports
+        self.assertFalse(audit.grids_compatible(a, b, "cm^-1", "cm^-1"))
+        self.assertTrue(audit.grids_compatible(a, b[::-1], "cm^-1", "cm^-1"))
+
+    def test_peak_metrics_preserve_direction_independent_results(self):
+        x = signal.X_AXIS
+        for name, y in [("clean", signal.CLEAN_DIAG), ("noisy", signal.RAW_DIAG)]:
+            with self.subTest(spectrum=name):
+                forward = signal.peak_metrics(y, x, 900, 1100)
+                reverse = signal.peak_metrics(y[::-1], x[::-1], 900, 1100)
+                self.assertGreater(forward["fwhm"], 0)
+                self.assertGreater(forward["area"], 0)
+                for key in ("position", "height", "fwhm", "area"):
+                    self.assertAlmostEqual(reverse[key], forward[key], places=10)
+                if name == "clean":
+                    self.assertAlmostEqual(forward["fwhm"], 42.3894, places=4)
+                    self.assertAlmostEqual(forward["area"], 45.1170, places=4)
+
+    def test_signed_area_survives_axis_reversal(self):
+        # 窄正峰叠加宽负谷，积分为负，不能用绝对值修补倒序问题。
+        x = signal.X_AXIS
+        y = signal.gaussian(x, 1000, 3) - signal.gaussian(x, 1000, 23, .4)
+        forward = signal.peak_metrics(y, x, 900, 1100)
+        reverse = signal.peak_metrics(y[::-1], x[::-1], 900, 1100)
+        self.assertLess(forward["area"], 0)
+        self.assertAlmostEqual(reverse["area"], forward["area"], places=10)
+
+    def test_peak_metrics_audit_entire_axis_before_windowing(self):
+        # 缺陷故意放在峰窗外，避免先截取正常区间后漏检。
+        for defect in ("duplicate", "unordered", "nonfinite"):
+            with self.subTest(defect=defect):
+                x = signal.X_AXIS.copy()
+                if defect == "duplicate":
+                    x[1] = x[0]
+                elif defect == "unordered":
+                    x[1], x[2] = x[2], x[1]
+                else:
+                    x[0] = np.nan
+                with self.assertRaisesRegex(ValueError, "审计"):
+                    signal.peak_metrics(signal.CLEAN_DIAG, x, 900, 1100)
+
+    def test_peak_metrics_reject_unusable_window(self):
+        x, y = signal.X_AXIS, signal.CLEAN_DIAG
+        with self.assertRaises(ValueError):
+            signal.peak_metrics(y[:-1], x, 900, 1100)
+        missing = y.copy()
+        missing[600] = np.nan
+        with self.assertRaisesRegex(ValueError, "审计"):
+            signal.peak_metrics(missing, x, 900, 1100)
+        for lo, hi in [(1100, 900), (990, 1010), (2000, 2200)]:
+            with self.subTest(bounds=(lo, hi)), self.assertRaises(ValueError):
+                signal.peak_metrics(y, x, lo, hi)
+
     def test_units_direction_and_duplicate_axes(self):
         a = np.arange(400., 410., 2.)
         dup = np.array([400., 402., 402., 406., 408.])
