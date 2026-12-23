@@ -49,7 +49,7 @@
   - 本组知识图谱：`assets/graphs/ch03_svd_lowrank.svg`（SVD→低秩近似→有效秩边界）。
   - 支撑阅读：Bro & Smilde, *Principal component analysis*, Anal. Methods 6, 2812–2830 (2014), DOI: 10.1039/C3AY41907J。
 
-- **贡献 PR**：关联 #57（G03，林静茹、张静、林松）
+- **贡献 PR**：关联 #60（G03，林静茹、张静、林松）
 
 ### ch04
 
