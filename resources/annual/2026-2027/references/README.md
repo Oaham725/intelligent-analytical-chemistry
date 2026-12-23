@@ -23,6 +23,8 @@
 
 1. Bro, R.; Smilde, A. K. [Principal component analysis](https://doi.org/10.1039/C3AY41907J). *Analytical Methods* **6**, 2812–2831 (2014).
    - 用途：连接数据矩阵、秩、投影、方差分解与主成分分析；适用于理解多变量测量信号为何能被低维结构表征。
+2. Xue, B.; Bi, X.; Dong, Z. *et al.* [Deep spectral component filtering as a foundation model for spectral analysis demonstrated in metabolic profiling](https://doi.org/10.1038/s42256-025-01027-5). *Nature Machine Intelligence* **7**, 743–757 (2025).
+   - 用途：更新本章 3.4–3.5 对“光谱成分分解”的认识。经典 PCA/PLS/MCR-ALS 是任务专用、逐数据集拟合；DSCF 以自监督预训练学习可迁移的光谱成分表示，把“哪些变化来自组分、哪些来自干扰”从现场求解推进到可复用先验，并支持零样本去噪与成分滤波解释。作为透明基线的对照对象引入，附限制：成分可分辨假设、ComFilE 依赖光谱数据库与 >90% 分类准确率、临床队列与外部验证有限。更新 PR：关联 #60（G03，林静茹、张静、林松）。
 
 <a id="ch04"></a>
 ## 第4章 机器学习：化学计量学的非线性扩展
