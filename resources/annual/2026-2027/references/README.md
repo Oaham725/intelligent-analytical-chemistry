@@ -23,6 +23,10 @@
 
 1. Bro, R.; Smilde, A. K. [Principal component analysis](https://doi.org/10.1039/C3AY41907J). *Analytical Methods* **6**, 2812–2831 (2014).
    - 用途：连接数据矩阵、秩、投影、方差分解与主成分分析；适用于理解多变量测量信号为何能被低维结构表征。
+2. He, Z.; Sheng, H.; Zhang, Y.; Zhang, X. [Improving Grading Accuracy by Optimizing the Logistic Loss Function in PLS Modelling](https://doi.org/10.1002/cem.70064). *Journal of Chemometrics* **39**, e70064 (2025).
+   - 用途：说明 PLS 潜变量方向依赖优化目标；把“与 y 协方差最大”换成 logistic 损失后，判级边界附近的样品被推离阈值，而 RMSEP 略升。对应 3.5.3 与 3.5.5。
+3. Andries, J. P. M.; Tinnevelt, G. H.; Vander Heyden, Y. [Improved variable reduction in Partial Least Squares modelling by global-minimum error reproducible Uninformative-Variable Elimination](https://doi.org/10.1016/j.chemolab.2025.105603). *Chemometrics and Intelligent Laboratory Systems* **269**, 105603 (2026).
+   - 用途：给出可复现的 PLS 变量剔除流程，对应 3.5.8 讨论的“删去变量也会改变问题”，并提示变量稳定性受校准集覆盖限制。
 
 <a id="ch04"></a>
 ## 第4章 机器学习：化学计量学的非线性扩展

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-labelledby="ttl desc">
+  <title id="ttl">第3章基础知识图解：秩、低秩近似与回归方向</title>
+  <desc id="desc">三块并列：A 用SVD把测量矩阵分解为秩一层并给出截断残差恒等式；B 说明共线浓度使矩阵秩小于化学组分数并导致反演不稳定；C 比较PCA最大化X方差与PLS最大化X与y协方差所得方向不同。底部给出三块共用的成立条件。</desc>
+  <defs>
+    <style>
+      .t{font-family:'Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif;fill:#172033}
+      .h{font-size:30px;font-weight:700}
+      .ph{font-size:22px;font-weight:700;fill:#123a52}
+      .n{font-size:19px;font-weight:650}
+      .s{font-size:16px;fill:#33465c}
+      .m{font-family:'Cambria Math','Latin Modern Math',serif;font-size:19px;fill:#123a52}
+      .box{fill:#f8fbfd;stroke:#275d78;stroke-width:2}
+      .panel{fill:#ffffff;stroke:#c8d8e2;stroke-width:2}
+      .band{fill:#eef5f9;stroke:#a9c6d6;stroke-width:1.5}
+      .a{stroke:#275d78;stroke-width:2.5;fill:none;marker-end:url(#m)}
+      .ad{stroke:#b4532a;stroke-width:3;fill:none;marker-end:url(#mo)}
+      .dot{fill:#2f6f8f}
+      .sig{fill:#2f6f8f}
+      .sigd{fill:#c3d3dd}
+      .warn{fill:#fff5ec;stroke:#d98a52;stroke-width:1.5}
+      .ok{fill:#eef8f2;stroke:#5d9b78;stroke-width:1.5}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0V6L9 3z" fill="#275d78"/></marker>
+    <marker id="mo" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0V6L9 3z" fill="#b4532a"/></marker>
+  </defs>
+
+  <rect width="1440" height="940" fill="#ffffff"/>
+  <text x="50" y="58" class="t h">第3章 基础知识图解　一个测量矩阵的三种读法：秩、低秩近似与回归方向</text>
+  <text x="50" y="88" class="t s">行＝样品，列＝变量（波长、波数、通道）；以下所有分解都建立在“线性叠加近似成立”和“中心化参数只来自训练集”这两个前提上。</text>
+
+  <!-- ================= Panel A ================= -->
+  <g>
+    <rect x="40" y="110" width="430" height="670" rx="12" class="panel"/>
+    <text x="62" y="146" class="t ph">A　SVD：把 X 拆成秩一层再截断</text>
+    <text x="62" y="182" class="t s">先中心化，再作奇异值分解：</text>
+    <text x="62" y="214" class="m">X = U Σ Vᵀ</text>
+    <text x="62" y="244" class="t s">得分 T = UΣ，载荷 P = V，于是</text>
+    <text x="62" y="274" class="m">X = T Pᵀ + E　（A 个成分）</text>
+
+    <!-- shapes -->
+    <g>
+      <rect x="66" y="300" width="86" height="96" rx="4" class="box"/>
+      <text x="109" y="336" text-anchor="middle" class="t n">X</text>
+      <text x="109" y="368" text-anchor="middle" class="t s">n×p</text>
+      <text x="170" y="356" text-anchor="middle" class="t n">=</text>
+      <rect x="196" y="300" width="56" height="96" rx="4" class="box"/>
+      <text x="224" y="336" text-anchor="middle" class="t n">U</text>
+      <text x="224" y="368" text-anchor="middle" class="t s">n×r</text>
+      <rect x="268" y="300" width="66" height="96" rx="4" class="box"/>
+      <text x="301" y="336" text-anchor="middle" class="t n">Σ</text>
+      <text x="301" y="368" text-anchor="middle" class="t s">r×r</text>
+      <rect x="350" y="300" width="56" height="96" rx="4" class="box"/>
+      <text x="378" y="336" text-anchor="middle" class="t n">Vᵀ</text>
+      <text x="378" y="368" text-anchor="middle" class="t s">r×p</text>
+      <text x="268" y="292" class="t s" fill="#7d3346">Σ 的对角元即奇异值</text>
+      <text x="109" y="416" text-anchor="middle" class="t s">数据</text>
+      <text x="224" y="416" text-anchor="middle" class="t s">样品方向</text>
+      <text x="378" y="416" text-anchor="middle" class="t s">变量方向</text>
+    </g>
+
+    <!-- singular value bars -->
+    <text x="62" y="458" class="t s">奇异值谱（示例 σ = 10, 2, 0.01, 之后进入噪声平台）</text>
+    <line x1="70" y1="540" x2="430" y2="540" stroke="#9fb4c2" stroke-width="1.2"/>
+    <rect x="84" y="470" width="34" height="70" class="sig"/>
+    <text x="101" y="558" text-anchor="middle" class="t s">σ₁=10</text>
+    <rect x="150" y="526" width="34" height="14" class="sig"/>
+    <text x="167" y="558" text-anchor="middle" class="t s">σ₂=2</text>
+    <rect x="216" y="538.5" width="34" height="1.5" class="sig"/>
+    <text x="233" y="558" text-anchor="middle" class="t s">σ₃=0.01</text>
+    <rect x="290" y="535" width="34" height="5" class="sigd"/>
+    <rect x="332" y="535" width="34" height="5" class="sigd"/>
+    <rect x="374" y="535" width="34" height="5" class="sigd"/>
+    <text x="349" y="558" text-anchor="middle" class="t s">噪声</text>
+    <text x="250" y="500" class="t s" fill="#7d3346">保留 A=2，舍弃右侧小奇异值</text>
+
+    <rect x="62" y="582" width="386" height="86" rx="8" class="ok"/>
+    <text x="76" y="610" class="t n">可检验恒等式（Eckart–Young）</text>
+    <text x="76" y="640" class="m">‖X − X_A‖_F² = Σ(i&gt;A) σ_i²</text>
+    <text x="76" y="662" class="t s">A=2 时残差范数 ≈ 0.01，不是 2，也不是 0。</text>
+
+    <text x="62" y="704" class="t s">成立条件：</text>
+    <text x="62" y="728" class="t s">· A ≤ r = rank(X)，r 是非零奇异值个数；</text>
+    <text x="62" y="750" class="t s">· 截断只在 Frobenius 范数下最优，换范数结论会变；</text>
+    <text x="62" y="772" class="t s">· 行列顺序变了，U 与 V 的化学含义随之互换。</text>
+  </g>
+
+  <!-- ================= Panel B ================= -->
+  <g>
+    <rect x="490" y="110" width="430" height="670" rx="12" class="panel"/>
+    <text x="512" y="146" class="t ph">B　秩 ≠ 组分数：共线浓度让一维消失</text>
+    <text x="512" y="182" class="t m">X = C Sᵀ + E</text>
+    <text x="512" y="212" class="t s">C：样品×组分；S：变量×组分；S 列满秩时，</text>
+    <text x="512" y="240" class="t m">rank(X) = rank(C) ≤ min(n, p, k)</text>
+
+    <!-- C matrix illustration -->
+    <text x="512" y="282" class="t s">化学上有 3 个组分，但浓度并不独立变化：</text>
+    <g>
+      <rect x="516" y="300" width="352" height="120" rx="6" class="band"/>
+      <text x="536" y="330" class="t n">c₁</text>
+      <text x="640" y="330" class="t n">c₂</text>
+      <text x="716" y="330" class="t n">c₃ = ½c₁ + ½c₂</text>
+      <line x1="528" y1="342" x2="856" y2="342" stroke="#a9c6d6"/>
+      <text x="536" y="372" class="t s">独立变化</text>
+      <text x="640" y="372" class="t s">独立变化</text>
+      <text x="716" y="372" class="t s">前两列的线性组合</text>
+      <text x="536" y="402" class="t s">⇒ C 的三列张成二维空间，第三列不提供新方向</text>
+    </g>
+
+    <rect x="516" y="440" width="352" height="92" rx="8" class="warn"/>
+    <text x="530" y="468" class="t n">结果：秩降为 2</text>
+    <text x="530" y="494" class="t s">SVD 只出现两个显著奇异值；第三个组分</text>
+    <text x="530" y="516" class="t s">在代数上没有独立方向，不能靠“更聪明的算法”补出来。</text>
+
+    <text x="512" y="568" class="t s">反演的代价：解 ĉ = X(Sᵀ)⁺ 时，</text>
+    <text x="512" y="596" class="t m">κ ≈ 1/δ，误差 ≈ κ·ε</text>
+    <text x="512" y="626" class="t s">δ 为第三列偏离共线的程度，ε 为观测噪声。</text>
+    <text x="512" y="652" class="t s">δ 从 0.2 降到 0.02，同样噪声下浓度误差放大约 10 倍；</text>
+    <text x="512" y="676" class="t s">δ = 0 时普通逆不存在，只能求伪逆或改用约束模型。</text>
+
+    <text x="512" y="712" class="t s">成立条件：</text>
+    <text x="512" y="736" class="t s">· 线性叠加成立；S 必须列满秩，否则秩由 S 限制；</text>
+    <text x="512" y="758" class="t s">· 有噪声时矩阵通常满秩，“有效秩”要结合噪声阈值；</text>
+    <text x="512" y="780" class="t s">· 秩给出的是可辨识维数，不是物种计数器。</text>
+  </g>
+
+  <!-- ================= Panel C ================= -->
+  <g>
+    <rect x="940" y="110" width="460" height="670" rx="12" class="panel"/>
+    <text x="962" y="146" class="t ph">C　PCA 看 X 的方差，PLS 看与 y 的协方差</text>
+
+    <text x="962" y="180" class="t s">PCA：找使投影方差最大的单位向量</text>
+    <text x="962" y="206" class="t m">max ‖Xp‖²，XᵀXp = λp</text>
+    <text x="962" y="236" class="t s">PLS（单响应、单成分）：找与 y 协变的方向</text>
+    <text x="962" y="262" class="t m">max cov(Xw, y)²，w ∝ Xᵀy</text>
+
+    <!-- scatter plot -->
+    <g>
+      <line x1="982" y1="596" x2="1360" y2="596" stroke="#9fb4c2" stroke-width="1.5" marker-end="url(#m)"/>
+      <line x1="982" y1="596" x2="982" y2="340" stroke="#9fb4c2" stroke-width="1.5" marker-end="url(#m)"/>
+      <text x="1276" y="620" class="t s">变量 1</text>
+      <text x="996" y="352" class="t s">变量 2</text>
+      <text x="1000" y="372" class="t s" fill="#7d3346">y 增大方向</text>
+      <path d="M1012 430V392" class="ad" stroke-width="2"/>
+      <ellipse cx="1150" cy="500" rx="150" ry="52" transform="rotate(-22 1150 500)" fill="#e7f0f6" stroke="#9bbccd" stroke-width="1.5"/>
+      <g class="dot">
+        <circle cx="1050" cy="548" r="4"/><circle cx="1088" cy="536" r="4"/><circle cx="1120" cy="528" r="4"/>
+        <circle cx="1152" cy="506" r="4"/><circle cx="1188" cy="492" r="4"/><circle cx="1220" cy="472" r="4"/>
+        <circle cx="1256" cy="462" r="4"/><circle cx="1072" cy="562" r="4"/><circle cx="1206" cy="520" r="4"/>
+      </g>
+      <line x1="1150" y1="500" x2="1290" y2="443" class="a"/>
+      <text x="1294" y="440" class="t n" fill="#275d78">p₁（PCA）</text>
+      <line x1="1150" y1="500" x2="1236" y2="424" class="ad"/>
+      <text x="1240" y="418" class="t n" fill="#b4532a">w₁（PLS）</text>
+      <text x="1160" y="576" class="t s">样品在变量空间中的云</text>
+    </g>
+
+    <text x="962" y="650" class="t s">两个方向一般不重合：cos(p₁, w₁) &lt; 1。</text>
+    <text x="962" y="674" class="t s">一个 PLS 成分不是一个 PC，两者的成分数不能互换，</text>
+    <text x="962" y="698" class="t s">也不能拿 PCA 的“解释 95% 方差”为 PLS 定成分数。</text>
+    <text x="962" y="722" class="t s">条件：w 必须在每个训练折内重新估计；</text>
+    <text x="962" y="744" class="t s">y 的异常值、非线性或批次混杂会把 w 带偏，</text>
+    <text x="962" y="766" class="t s">此时“与 y 协变”可能只是与批次协变。</text>
+  </g>
+
+  <!-- footer -->
+  <g>
+    <rect x="40" y="800" width="1360" height="104" rx="10" fill="#f5f9fb" stroke="#a9c6d6" stroke-width="1.5"/>
+    <text x="62" y="832" class="t ph">三块共用的成立条件</text>
+    <text x="62" y="860" class="t s">① 线性叠加在工作范围内近似成立（否则秩一分解不再对应“组分”）；　② 中心化、缩放、截断阈值只由训练部分确定；</text>
+    <text x="62" y="886" class="t s">③ 秩与有效秩必须结合噪声和数值精度判断；　④ 任何“更好”的方向或更低的 RMSE 都要在独立样品、按未来使用方式划分的验证集上复核。</text>
+  </g>
+</svg>
