@@ -50,7 +50,7 @@ footer{border-top:1px solid #ddd8e9;padding:9px 0 17px;font-size:.81rem;color:#5
 <header><div class="wrap">
 <small>G18 世界模型与化学数字孪生</small>
 <h1>结晶紫自动化 UV–Vis 虚拟实验</h1>
-<p>在 90 s 读取样品和空白，预测不同加液体积的效果，再让模拟泵执行符合时限的最小剂量。传感器、泵及其回执均由仿真生成。</p>
+<p>在 90 s 读取 590 nm 样品与空白吸光度，基于物料衡算和动力学模型前向推演候选加液量，并由计量泵执行满足时限与容积约束的最小剂量。</p>
 </div></header>
 <main class="wrap">
 <section>
@@ -90,10 +90,10 @@ footer{border-top:1px solid #ddd8e9;padding:9px 0 17px;font-size:.81rem;color:#5
 </section>
 <section>
 <h2>90 s 时的方案比较</h2>
-<p class="note">较慢预测按拟合速率的 94% 和指令体积的 98% 计算。再留 10 s 给终点确认。以满足约束的最小剂量为目标。</p>
+<p class="note">保守预测按拟合速率的 94% 与指令体积的 98% 计算，并预留 10 s 用于两次连续采样确认；在满足时限与容积上限的方案中选取最小剂量。</p>
 <p id="emptyPlans" class="note" hidden></p>
 <table aria-label="候选加液方案" id="planTable">
-<thead><tr><th>加液 / mL</th><th>混合后 OH⁻ / mM</th><th>名义到阈值 / s</th><th>较慢到阈值 / s</th><th>满足约束</th></tr></thead>
+<thead><tr><th>加液 / mL</th><th>混合后 OH⁻ / mM</th><th>名义到阈值 / s</th><th>保守到阈值 / s</th><th>满足约束</th></tr></thead>
 <tbody id="plans"></tbody>
 </table>
 </section>
@@ -102,9 +102,9 @@ footer{border-top:1px solid #ddd8e9;padding:9px 0 17px;font-size:.81rem;color:#5
 <ol id="events"></ol>
 </section>
 <details>
-<summary>物理模型与参数</summary>
-<p>反应前后按 CV⁺ 和 OH⁻ 等物质的量消耗进行衡算。加液瞬间 CV⁺ 物质的量连续，体积与 OH⁻ 的物质的量按回执更新。吸光度与 CV⁺ 浓度按 Beer–Lambert 定律关联。</p>
-<p>样品与空白用 590 nm 模拟读数。已知浓度的合成标准估计光学增益，5 条独立的合成动力学轨迹估计速率。温度固定、完全混合和两路共基线是本实验的模型假设。实物使用需另做校准与干预验证。</p>
+<summary>物理模型与假设</summary>
+<p>反应按 CV⁺ 与 OH⁻ 等化学计量消耗建立二阶物料衡算；加液瞬间 CV⁺ 物质的量连续，溶液体积与 OH⁻ 物质的量依据泵回执更新；590 nm 净吸光度与 CV⁺ 浓度按比尔–朗伯定律关联。</p>
+<p>光学增益由 6 浓度水平标准液线性拟合得到，二阶速率常数由 5 条不同初始 [OH⁻] 轨迹辨识。模型假设恒温（294 K）、瞬时完全混合及样品—空白共享基线漂移。</p>
 </details>
 <noscript><p>请启用 JavaScript 运行离线实验。</p></noscript>
 </main>
