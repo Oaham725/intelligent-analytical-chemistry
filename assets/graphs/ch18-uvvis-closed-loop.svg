@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 392" role="img" aria-labelledby="title desc">
+<title id="title">自动化结晶紫实验的物理设备与数字孪生闭环</title>
+<desc id="desc">计量加液泵向反应池输送碱液 ΔV，UV–Vis 在 590 nm 记录样品读数 y_t 与参比空白 z_t；数字端融合读数与泵回执更新状态 (n_CV, n_OH, V)，由世界模型前向推演候选剂量并下发加液指令。</desc>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0L8 4L0 8z" fill="#5e5378"/></marker>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#29253c}
+.head{font-size:22px;font-weight:700}.sub{font-size:15.5px;fill:#4d566e}.section{font-size:19px;font-weight:700;fill:#5a3b92}
+.arr{stroke:#5e5378;stroke-width:2.5;fill:none;marker-end:url(#a)}
+</style>
+</defs>
+<rect width="1120" height="392" rx="18" fill="#f8f6fc"/>
+<text x="30" y="35" class="section">物理层（反应池与测量设备）</text>
+<rect x="30" y="61" width="262" height="77" rx="8" fill="#ece4f9"/>
+<rect x="424" y="61" width="262" height="77" rx="8" fill="#ece4f9"/>
+<rect x="818" y="61" width="272" height="77" rx="8" fill="#ece4f9"/>
+<text x="50" y="93" class="head">计量加液泵</text><text x="50" y="118" class="sub">输送碱液，记录实际 ΔV</text>
+<text x="444" y="93" class="head">搅拌反应池</text><text x="444" y="118" class="sub">状态 n<tspan dy="3" font-size="11">CV</tspan><tspan dy="-3">、n</tspan><tspan dy="3" font-size="11">OH</tspan><tspan dy="-3">、V 与 T</tspan></text>
+<text x="838" y="93" class="head">UV–Vis 测量</text><text x="838" y="118" class="sub">590 nm 样品 y<tspan dy="3" font-size="11">t</tspan><tspan dy="-3"> 与空白 z</tspan><tspan dy="3" font-size="11">t</tspan></text>
+<path class="arr" d="M293 100H416"/><text x="354" y="86" text-anchor="middle" class="sub">加碱 ΔV</text>
+<path class="arr" d="M687 100H810"/><text x="749" y="86" text-anchor="middle" class="sub">观测 y<tspan dy="3" font-size="11">t</tspan><tspan dy="-3">, z</tspan><tspan dy="3" font-size="11">t</tspan></text>
+<text x="30" y="204" class="section">数字端（状态同步、世界模型与控制）</text>
+<rect x="30" y="225" width="262" height="78" rx="8" fill="#e4f2ee"/>
+<rect x="424" y="225" width="262" height="78" rx="8" fill="#e4f2ee"/>
+<rect x="818" y="225" width="272" height="78" rx="8" fill="#e4f2ee"/>
+<text x="50" y="257" class="head">控制器</text><text x="50" y="283" class="sub">按时限与容积选最小 ΔV</text>
+<text x="444" y="257" class="head">世界模型</text><text x="444" y="283" class="sub">物料衡算与动力学推演</text>
+<text x="838" y="257" class="head">状态同步</text><text x="838" y="283" class="sub">融合净吸光度与泵回执</text>
+<path class="arr" d="M817 266H694"/><path class="arr" d="M423 266H300"/>
+<path class="arr" d="M950 139V217"/><text x="963" y="182" class="sub">净吸光度 A<tspan dy="3" font-size="11">net</tspan></text>
+<path class="arr" d="M131 224V146"/><text x="143" y="182" class="sub">加液指令 ΔV</text>
+<path class="arr" d="M31 113H16V350H952V311" stroke-dasharray="6 5"/>
+<text x="480" y="374" text-anchor="middle" class="sub">泵回执：实际输送体积 ΔV 与时间戳随命令编号回写反应池体积 V</text>
+</svg>

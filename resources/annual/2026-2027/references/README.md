@@ -121,6 +121,18 @@
    - 用途：给出世界模型“预测未来状态和奖励、在模型内规划行动”的清晰技术范式；教材据此将样品、仪器、环境和操作共同抽象为化学测量系统。
 2. Burger, B. *et al.* [A mobile robotic chemist](https://doi.org/10.1038/s41586-020-2442-2). *Nature* **583**, 237–241 (2020).
    - 用途：为从数字孪生走向可执行的机器科学家提供实验室实体系统的参照。
+3. Sola Larrañaga, C. *et al.* [Active Learning of Physical Chemistry Principles through the One-Molecule Approach: Crystal Violet for Spectroscopy, Kinetics, and Protein Binding](https://doi.org/10.1021/acs.jchemed.6c00184). *Journal of Chemical Education* **103**, 5076–5084 (2026).
+   - 用途：为第 18 章结晶紫碱性褪色案例提供 590 nm 吸光度监测与过量碱拟一级动力学实验参照；更新 PR：#29。
+4. Darvish, K. *et al.* [MATTERIX: Toward a Digital Twin for Robotics-Assisted Chemistry Laboratory Automation](https://doi.org/10.1038/s43588-025-00924-4). *Nature Computational Science* **6**, 67–82 (2026).
+   - 用途：本学年核心前沿更新。在 GPU 加速仿真中联合建模机械臂操作、液体处理、设备状态与近似反应动力学，用于实体部署前验证自动化实验流程；其反应动力学为近似描述，定量控制仍需针对具体体系实测校准。详见<a href="../../../../docs/ch18.md#ch18-frontier-matterix" data-g18-site-href="#/docs/ch18?id=ch18-frontier-matterix">第 18 章前沿更新卡</a>；更新 PR：#29。
+5. Zhao, T.; Zeng, Y. [Digital Twins for Self-Driving Chemistry Laboratories](https://doi.org/10.1038/s43588-025-00908-4). *Nature Computational Science* **6**, 15–16 (2026, 研究评述).
+   - 用途：评述自主化学实验室引入数字孪生的价值与局限，补充虚拟验证向实体迁移的工程视角；更新 PR：#29。
+6. Zhang, S.; Zhang, J.; Lapkin, A. A. [A Knowledge Graph Framework for Digital Twins of Chemical Processes](https://doi.org/10.1038/s44286-026-00392-1). *Nature Chemical Engineering* **3**, 286–297 (2026).
+   - 用途：以知识图谱与本体架构整合化工机理模型、实验数据与智能体推理，拓展化学数字孪生的跨模型组织方式；更新 PR：#29。
+7. Satwekar, A. *et al.* [Operationalizing Digital Twins in Biomanufacturing through Interoperable Process Analytical Technology](https://doi.org/10.1007/s00449-026-03369-9). *Bioprocess and Biosystems Engineering* **49**, 2061–2083 (2026).
+   - 用途：以生物制造为场景，展示可互操作过程分析技术（PAT）与在线模型预测控制（MPC）的工程联通方案；更新 PR：#29。
+8. Assran, M. *et al.* [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](https://arxiv.org/abs/2506.09985). *arXiv:2506.09985* (2025, 预印本).
+   - 用途：作为高维潜空间动作条件世界模型的对比案例，用于与本章物理机理世界模型比较可解释性与数据需求（证据等级：预印本，尚待同行评审）；更新 PR：#29。
 
 ---
 
