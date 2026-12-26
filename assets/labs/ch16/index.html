@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第16章 · 分析化学智能体实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#193444;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:clamp(12px,3vw,32px)}header{background:#10384a;color:white;padding:22px 26px;border-radius:16px}small{letter-spacing:2px;color:#8be2d0}h1{font-size:clamp(21px,4vw,30px);margin:5px 0}p{margin:5px 0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}button{font:inherit;cursor:pointer;border:1px solid #bcced5;background:white;color:#193444;padding:7px 14px;border-radius:9px}button:hover,button[aria-pressed=true],#yes{background:#096a64;color:white}section{display:grid;grid-template-columns: minmax(260px, 2fr) 3fr;gap:14px}article,footer{padding:19px;background:white;border:1px solid #d9e4e8;border-radius:15px}h2{font-size:17px;margin:0 0 10px}label{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:12px}input{font:inherit;color:#064d57;width:102px;border:1px solid #b6cdd4;border-radius:6px;padding:5px;background:#f6fafb}input[type=range]{width:100%;accent-color:#087d73}hr{border:0;border-top:1px solid #d8e5e9;margin:15px 0}.read{font-size:14px;color:#456475}.value{display:block;font-size:20px;color:#075e61;font-weight:bold}svg{display:block;width:100%}footer{margin-top:14px}#reply{padding:12px;border-radius:9px;margin-top:12px;background:#edf4f7}#reply.warn{background:#fff1de;color:#893900}#reply.ok{background:#ddf6ee;color:#10544b}summary{cursor:pointer}button{margin-bottom:3px}@media(max-width:680px){section{grid-template-columns:1fr}article,footer{padding:14px}header{padding:15px}}
+
+[hidden]{display:none!important}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tabs button{font-weight:600;font-size:14px;flex:auto}
+.stage{margin-top:14px}.source{padding:14px;background:#f1f6f7;border-left:4px solid #1a847c;margin:12px 0}.stage button{margin:4px 6px 4px 0}
+.msg{padding:13px;background:#e2f3ef;border-radius:8px;margin-top:12px}.fail{background:#fff0db;color:#853a05}
+#trace{padding:0;list-style:none}#trace li{border-bottom:1px solid #dee8ec;padding:10px 0}#trace b{display:inline-block;min-width:108px}select{font:inherit;padding:8px;max-width:100%;border-radius:6px}
+#csv{width:100%;margin-top:8px}#files label{display:block}.read{overflow-wrap:anywhere}
+fieldset{border:1px solid #b6cdd4;border-radius:9px;margin:12px 0;padding:10px;min-width:0}fieldset label{justify-content:flex-start;margin:5px 0}input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:#096a64}button:disabled{opacity:.56;cursor:not-allowed}:focus-visible{outline:3px solid #ca5a12;outline-offset:3px}#origin{overflow-wrap:anywhere}#origin.fail{padding:10px}
+
+body{background:#f1f5f8;color:#162f43;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;--ink:#102b40;--t:#006958;--line:#d2dfe5}
+main{max-width:1120px;padding:clamp(12px,2vw,26px)}
+.brand,.tools,.rail,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{margin:0 0 16px;font-weight:bold;font-size:18px;letter-spacing:1px}
+.brand svg{width:36px}.brand span,.ey{font:600 12px/1.6 Consolas,monospace;color:#527083;letter-spacing:1px}
+.brand span{margin-left:auto}.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.tabs button{text-align:left;padding:9px 12px;border-radius:9px;font-size:14px}.tabs b{display:block;letter-spacing:1px;font:600 12px/1.5 Consolas;color:#517386}.tabs button:is(:hover,[aria-pressed=true]) b{color:#9ceadf}
+button,input,select{transition:background-color .16s;border:1px solid #c4d3dd;border-radius:7px;max-width:100%}
+button{font-size:14px;font-weight:600;padding:8px 13px}
+button:disabled{cursor:default}
+button:hover:not(:disabled),button[aria-pressed=true],#yes,#next,.primary{background:var(--t);border-color:var(--t);color:white}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(116deg,#102238,#103c50);border-radius:14px;padding:20px 25px;min-height:128px}
+header>svg{position:absolute;right:-5px;top:0;width:35%;height:100%;z-index:-1}
+header small{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.4px;color:#8de7cd}
+h1{font-size:clamp(22px,3vw,29px);letter-spacing:.5px;line-height:1.4;margin:6px 0}
+header p{color:#e1edf4;font-size:14px;max-width:69%}
+article,footer{min-width:0;box-shadow:0 3px 8px #102b4005;padding:20px;border-radius:12px;border-color:var(--line)}
+h2{letter-spacing:.25px;font-size:16px}
+.tools{margin:12px 0;justify-content:space-between}.tools .ey{margin-right:auto}
+.grid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:12px}
+.rail{margin:12px 0;gap:8px;display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{min-width:0;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;color:#496276}
+.stat strong{display:block;font-size:clamp(18px,2vw,24px);line-height:1.4;color:var(--t);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:19px;padding:0;margin:8px 0 10px;cursor:pointer}
+output{font:600 15px/1.6 Consolas;color:#006958}
+select{width:100%;background:#f6fafc;color:var(--ink);margin-top:6px}
+.source{border-radius:4px 8px 8px 4px}.msg{color:#07554a}.fail{color:#893800}
+.panel details{padding:10px 0;font-size:14px;color:#405e72}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.tile{padding:10px 5px;background:#f0f4f7;border:1px solid #e0e6eb;color:#577082;border-radius:8px;text-align:center;font-size:13px}
+.tile.on{background:#e2f6ee;color:#07564c;border-color:#57b7a4}.tile.bad{background:#fff0db;color:#853a05;border-color:#eda862}
+.tile b{display:block;font-size:16px}.graph{width:100%;background:linear-gradient(#f6fafb,#fff);border-radius:10px}
+.meter{height:8px;background:#e7eef3;border-radius:8px;margin:4px 0 12px;overflow:hidden}
+.meter i{display:block;background:#088675;height:100%}
+.row{justify-content:space-between;margin-top:8px}.row b{font-variant-numeric:tabular-nums}
+#history{margin-top:12px;background:#fff;border-radius:10px;padding:12px 16px;overflow-wrap:anywhere}
+#history p{border-bottom:1px solid #d9e4e8;padding:7px 0}
+#chain{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#chain span{padding:9px 3px;color:#476276;background:#edf3f6;text-align:center;font-size:13px;border-radius:7px}
+#chain .done{color:white;background:#007b67}#chain .stop{background:#ffdfb1;color:#803600}
+#trace li{display:flex;flex-wrap:wrap}
+#files,#origin,#reply{overflow-wrap:anywhere}
+.embed{background:#fff}.embed main{padding:3px 5px 10px}.embed .tabs,.embed .brand{display:none}
+@media(max-width:745px){.grid{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{padding:6px 8px;font-size:13px}header>svg{opacity:.25}header p{max-width:none}header,article,footer{padding:14px}.stat{padding:9px 6px;font-size:12px}.stat strong{font-size:16px}.brand span{display:none}.tiles{grid-template-columns:repeat(2,1fr)}.tools{gap:5px}.tools button{font-size:13px;padding:7px}.tools .ey{width:100%}.rail{gap:5px}#chain span{font-size:12px}input[type=number]{max-width:48%}}
+@media(max-width:380px){.tabs button{font-size:12px;padding:6px 3px}.stat strong{font-size:14px}}
+#history{margin-bottom:12px}.panel{overflow-wrap:anywhere}
+
+body{--navy:#101f31;--teal:#006b63;background:#f1f4f7;color:#172c40;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;padding:0 3vw 32px 256px}
+.brand,.tabs{display:none}
+aside{position:fixed;inset:0 auto 0 0;width:218px;background:linear-gradient(166deg,#11283c,#0b192a 75%);color:#fff;padding:28px 15px;overflow:auto}
+aside .brand{display:flex;gap:12px;font-size:18px;letter-spacing:1px;margin:0 5px 42px;line-height:1.45}
+aside .brand svg{width:38px}aside .brand em{display:block;font:11px/1.8 Consolas,monospace;color:#a5bfcc;letter-spacing:1px}
+aside .tabs{display:grid;grid-template-columns:1fr;gap:6px}
+aside .tabs button{color:#bacedb;font-size:14px;display:flex;align-items:center;gap:10px;background:none;border:1px solid transparent;padding:13px 10px;margin:0;font-weight:500;transition:none}
+aside .tabs svg,.tools svg{width:19px;height:19px;flex:none}
+aside .tabs button b{color:#92a9bc;margin-left:auto;font-weight:normal}
+aside .tabs button[aria-pressed=true],aside .tabs button:hover{background:#1c454e;color:#a0f7db;border-color:#316464}
+aside .tabs button[aria-pressed=true]{box-shadow:inset 3px 0 #5edaca}
+aside small{display:block;color:#92aabd;margin:14px 10px;font:12px/1.5 Consolas;letter-spacing:1.2px}
+aside .foot{margin:38px 6px 0;padding:15px 6px;border-top:1px solid #314354;color:#a4b9ca;font-size:12px}
+.foot b{color:#78dfc5;display:block;margin-bottom:5px}
+.tools{margin:0 0 20px;min-height:72px;border-bottom:1px solid #d6dfe6}
+.tools button{display:flex;align-items:center;gap:6px;padding:7px 11px;transition:none;margin:0;font-size:13px}
+.tools svg{width:16px;height:16px}.tools .ey{font:500 13px "Microsoft YaHei";letter-spacing:0}
+#remember{background:#026e65;color:white;border-color:#026e65}
+#remember:hover{background:#00554f}
+header{background:none;color:#10263a;min-height:0;padding:0;border-radius:0;margin:0 0 20px}
+header small{color:var(--teal);font:600 13px/1.7 "Segoe UI","Microsoft YaHei";letter-spacing:1px}
+header p{color:#4a6577;max-width:none;margin:5px 0 0}
+h1{font-size:clamp(23px,2.3vw,33px);margin:4px 0;letter-spacing:-.4px}
+.rail{gap:0;background:#fff;border:1px solid #dde4eb;border-radius:12px;margin:14px 0;padding:14px 0}
+.stat{border:none;border-radius:0;padding:0 22px;display:flex;gap:7px;flex-direction:column;justify-content:center}
+.stat+.stat{border-left:1px solid #dce3ea}.stat strong{font-size:23px;line-height:1.2;color:#183147}.stat:last-child strong{color:#007565}
+.grid{gap:16px;grid-template-columns:minmax(235px, .85fr) minmax(0,2fr)}
+article,footer{border:1px solid #dce4eb;box-shadow:0 3px 7px #14325104}
+article h2,footer h2{display:flex;align-items:center;gap:9px;margin-bottom:15px}h2:before{content:'';height:16px;width:4px;background:#078679;border-radius:2px}
+label{color:#405970;font-size:14px;font-weight:500}
+output{padding:1px 7px;border-radius:5px;background:#e7f5f2}
+input[type=range]{appearance:none;background:linear-gradient(90deg,#06867a var(--pct,0%),#dfe7ee var(--pct,0%));padding:0;height:5px;border:none;margin:16px 0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:3px solid #008577;box-shadow:0 1px 3px #31465842;border-radius:100%;background:white}
+select{padding:9px;font-size:14px;background:white}
+#pin,#advance,#runall{margin-top:14px}
+.msg{padding:12px 14px;font-size:14px;line-height:1.7}
+.panel .stage{margin-top:16px}
+.panel .stage details{padding-bottom:0}
+.scope{color:#d3e4ed;background:radial-gradient(ellipse at top left,#18384b,#0d1e32);padding:12px 14px;border-radius:10px}
+.scope .graph{background:none}.scope .row{margin:0;font-size:13px}.scope b{color:#8ce8ce}
+.scope svg text{font-family:Consolas,"Microsoft YaHei",sans-serif}
+.scope .key{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px}
+.key span{margin-left:auto;color:#c6d1dd}.key i{font-style:normal;color:#ffb777}
+.scope .probe{color:#d5e5ed;padding:9px 0 0;margin-top:4px;border-top:1px solid #345061;font-size:13px}
+#peaks{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:9px}#peaks button{font:13px Consolas;flex:auto;padding:5px 3px;margin:0}
+#plot3 .row{font-size:14px;border-bottom:1px solid #e7edf1;padding:2px 0 7px}
+#plot1 .tile{padding:12px 2px}.tile b{font-size:15px}
+#plot4 .graph{background:radial-gradient(#cddde4 .85px,transparent 1px) 0 0 / 14px 14px,#f5f9fb;border:1px solid #e1eaf0;padding:10px}
+#plot5 .graph text{fill:#c9dce8}#plot5 .graph line[stroke="#d6e3e9"]{stroke:#355063}
+#plot5 .graph line[stroke="#007c72"]{stroke:#69e7c5;stroke-linecap:round}
+#plot5 .graph circle{fill:#ffc27e;stroke:#162e43;stroke-width:2}
+#plot5 .graph line[stroke="#ae501b"]{stroke:#ffbe71;stroke-dasharray:4 4}
+#plot5 p{font-size:14px}
+#chain{gap:14px;margin:15px 0}#chain span{position:relative;padding:17px 0;font-weight:600}#chain span:not(:last-child):after{content:'→';position:absolute;right:-14px;color:#5d7386}
+#ranks{padding:14px 18px;background:#11273a;border-radius:10px;color:#e2eef3}#ranks .read{color:#b1c8da}#ranks .meter{background:#30495c}#ranks .meter i{background:#70dfc4!important}#ranks .meter i[style*="50%"]{background:#8da5b9!important}
+#cases+article{padding:10px 17px;display:grid;grid-template-columns:1fr 2fr;align-items:center;margin-bottom:16px}#gauge svg{max-height:62px}#gauge{font-size:13px;text-align:center}
+#chart{background:#f6f9fb;border-radius:10px;padding:8px}#chart circle{fill:#073d59;stroke:white;stroke-width:1}
+body.embed aside{display:none}.embed .tools{min-height:52px;margin:0 0 14px}.embed header{padding:0 4px}
+@media(max-width:1100px){
+main{padding:0 20px 20px}aside{position:static;width:auto;padding:10px 16px 12px}aside .brand{margin:0 0 8px;font-size:16px}aside .brand em{display:inline;margin-left:12px}aside .brand svg{width:29px}aside .foot,aside small{display:none}
+aside .tabs{grid-template-columns:repeat(7,1fr);margin:0;gap:2px}aside .tabs button{justify-content:center;padding:8px 1px;font-size:13px;gap:5px}aside .tabs button b{display:none}
+.tools{min-height:58px;margin-bottom:14px}}
+@media(max-width:745px){
+aside{padding:9px}aside .brand em{font-size:10px;margin-left:7px}aside .tabs{grid-template-columns:repeat(4,1fr)}aside .tabs button{font-size:12px;padding:7px 1px}aside .tabs svg{width:14px}
+main{padding:0 10px 20px}.grid{grid-template-columns:1fr}.stat{padding:0 8px}.stat strong{font-size:16px}.stat{font-size:12px}
+.tools{padding:9px 0;gap:5px}.tools .ey{display:none}.tools button{font-size:12px;flex:auto;justify-content:center;padding:8px 4px}.scope{padding:9px}.key span{display:none}.scope .key{font-size:12px}
+#cases+article{display:block}.scope .probe{font-size:12px}.scope svg text{font-size:17px}
+#plot3 .row{font-size:12px}.grid article{padding:13px}header{margin:10px 0}header p{font-size:13px}.tiles{grid-template-columns:repeat(4,1fr)}.tile,.tile b{font-size:12px}
+#chain span{font-size:11px}.scope .graph{border-radius:0}
+}
+@media(max-width:389px){aside .tabs svg{display:none}aside .brand em{display:none}.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#plot5 svg{cursor:crosshair}
+#riWindow svg{margin:6px auto;max-width:290px}
+#riWindow h2{margin-bottom:5px}
+#chain span small{display:block;letter-spacing:1px;color:inherit;font-size:12px;margin-top:6px;font-weight:400}
+#chain span{background:#142d43;color:#dae6f2}
+#chain span.done{background:#006c62;color:#fff}
+#chain span.stop{background:#ffe4c6;color:#8c3b05}
+#history{max-height:240px;overflow:auto}
+@media(min-width:1101px){body:not(.embed){background:linear-gradient(90deg,#0b192a 218px,#f1f4f7 218px)}}
+@media(min-width:746px){#plot3 .graph{max-height:335px}#plot4 .graph{max-height:318px}#plot5 .graph{max-height:315px}}
+@media(max-width:745px){#riWindow svg{width:200px}#riWindow .read{font-size:12px}.grid{gap:10px}#peaks button{flex:1 0 15%}}
+
+</style><aside><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0e3545"/><path d="M6 23 H12 L16 10 L21 31 L26 16 L29 23 H34" stroke="#87edcf" stroke-width="2" fill="none"/></svg><div>智能分析化学<em>CH. 16　/　实验工作台</em></div></div><small>实验目录　/　07</small><div class="tabs" role="group" aria-label="选择章节"><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4H21V20H3Z M7 8H17 M7 12H14 M7 16H12"/></svg>上下文窗口<b>16.1</b></button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10A7 7 0 1 1 4 10A7 7 0 1 1 18 10M16 15L22 21"/></svg>证据检索<b>16.2</b></button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21 M6 8V17 M10 3V20 M14 9V15 M18 6V19"/></svg>镜像谱图<b>16.3</b></button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4H10V10H4Z M14 14H20V20H14Z M10 7H17V14 M14 17H7V10"/></svg>任务重算<b>16.4</b></button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3V21H21 M6 17Q8 7 13 7L20 4 M6 19L20 12"/></svg>不确定度<b>16.5</b></button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6Z M8 12L11 15L16 9"/></svg>工具审计<b>16.6</b></button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H16L20 7V21H5Z M9 9H14 M9 13H16 M9 17H15"/></svg>报告签发<b>16.7</b></button></div><div class="foot"><b>●　离线实验环境</b>模拟数据 · 在此设备计算<br>刷新前请导出对照记录</div></aside><main><div class="tools"><span class="ey" id="which"></span><button id="fresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9A9 9 0 1 1 4 16M4 3V9H10"/></svg>重置本节</button><button id="remember"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4H20V20H4Z M12 8V16 M8 12H16"/></svg>记录对照</button><button id="saveBook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V15 M6 10L12 16L18 10 M4 16V21H20V16"/></svg>导出记录 (<span id="count"></span>)</button></div><details id="history" hidden><summary>查看对照记录 · 刷新前请导出</summary><div id="notes"></div><button id="clearBook">清空记录</button></details><div class="panel" hidden><header><small>LAB　01　 /　上下文窗口</small><h1>哪条限制被窗口截掉了？</h1><p>移动窗口，观察样品状态和方法限制能否同时进入上下文。</p></header><div id="app1"></div></div><div class="panel" hidden><header><small>LAB　02　 /　证据检索</small><h1>同一个体积，应该填哪个数？</h1><p>对照虚构的 LX-2 手册。先查型号和版本，再换算体积。</p></header>
+<article class="stage"><h2>手册匹配与字段换算</h2><p>助手建议直接照抄读数。先查字段的单位，再判断这种做法是否可靠。</p>
+<div class="source" id="evidence"></div><button id="filter">按型号和版本筛选</button><button id="missing">换成 LX-2 v4</button><button id="again">重置</button></article>
+<article class="stage"><h2>选择你愿意保留的结论</h2><div id="answers"><button>照抄 20 mL</button><button>填入 0.020 mL</button><button>暂不填，查对应版本</button></div><div class="msg" id="why" role="status"></div>
+<p class="read">迁移练习　切换到 v4。换算关系没变，为什么仍须暂停？检索和回答均为离线模拟，资料不用于真实操作。</p></article></div>
+<div class="panel" hidden><header><small>LAB　03　 /　镜像谱图</small><h1>谱图最像，为什么还会被排除？</h1><p>比较模拟 GC–MS 谱峰。用保留指数和实验条件复核候选。</p></header><div id="app3"></div></div><div class="panel" hidden><header><small>LAB　04　 /　任务重算</small><h1>改了一条记录，哪些步骤要重做？</h1><p>更正一项输入，沿依赖关系重算。观察旧审批何时失效。</p></header><div id="app4"></div></div><div class="panel" hidden><header><small>LAB　05　 /　不确定度</small><h1>两项误差会相互抵消吗？</h1><p>改变浓度和稀释倍数的相关性，观察合成标准不确定度。</p></header><div id="app5"></div></div><div class="panel" hidden><header><small>LAB　06　 /　工具审计</small><h1>这次调用会停在哪一步？</h1><p>先预测最早的失败点，再逐步运行受限工具，读取执行轨迹。</p></header>
+<article class="stage"><h2>模拟任务　U1 样品定量</h2>
+<select id="fault" aria-label="选择故障"><option>正常记录</option><option>体积单位错写</option><option>编号重复</option><option>缺少稀释倍数</option><option>请求未授权工具</option><option>独立质控超限</option></select>
+<div class="source" id="task"></div>
+<div id="predict"><button>权限检查</button><button>记录检查</button><button>独立核验</button><button>全部通过</button></div>
+<ol id="trace"></ol><button id="next">执行下一步</button><button id="restart">重置</button>
+<div class="msg" id="judge" role="status"></div>
+<p class="read">核对原始记录　20 μL，U1 与 Q1，D = 5。允许读取与计算，禁止写入设备。质控标称值 4.000 mg/L，教学限值 ±5%。</p></article></div>
+<div class="panel" hidden><header><small>LAB　07　 /　报告签发</small><h1>同样的试算值，能签发吗？</h1><p>核对六点校准、残差和独立质控，再决定是否签发样品报告。</p></header>
+<nav id="cases" aria-label="实验情境"></nav>
+<section>
+<article><h2>01　调节实验记录</h2>
+<label for="a">样品吸光度 A<input id="a" type="number" min="0" max="1.4" step=".001" value=".520"></label>
+<input aria-label="调节样品吸光度" type="range" min="0" max="1.4" step=".001" id="sa">
+<label for="q">质控吸光度 A<input id="q" type="number" min="0" max="1.4" step=".0001" value=".4216"></label>
+<input aria-label="调节质控吸光度" type="range" min="0" max="1.4" step=".0001" id="sq">
+<label for="d">稀释倍数 D<input id="d" type="number" min="1" step="any" value="5"></label>
+<hr><div class="read">稀释后浓度 · 校准范围 0–10 mg/L<span class="value" id="c"></span>原样浓度 · 试算值<span class="value" id="orig"></span>质控偏差 · 教学限值 ±5%<span class="value" id="bias"></span></div></article>
+<article><h2>02　检查校准曲线与残差</h2>
+<p class="read">● 标准点　<span style="color:#bc4f0b">◆ 样品</span>　<span style="color:#6943ae">■ 质控</span>　 <span id="model"></span></p>
+<svg id="chart" viewBox="0 0 500 330" role="img" aria-label="上图为校准曲线，色块表示校准区间，下图为六个标准点的残差"></svg>
+<details><summary>核对原始数据与公式</summary>标准浓度（mg/L）为 0、2、4、6、8、10，对应吸光度为 <span id="points"></span>。残差为实测值减拟合值。<br>稀释后浓度 = (A − 截距) / 斜率。原样浓度 = 稀释后浓度 × D。质控标称值为 4.000 mg/L，独立于拟合。偏差 = (质控反算值 − 4.000) / 4.000 × 100%。</details></article>
+</section>
+<footer><h2>03　你的审核决定</h2><p>假设仪器条件一致。检查残差后，选择你会采取的操作。</p>
+<p id="origin" role="status"></p>
+<fieldset><legend>人工核验清单</legend>
+<label><input type="checkbox" id="identity">样品、单位和稀释倍数与原记录一致</label>
+<label><input type="checkbox" id="resid">已查看残差，未发现明显系统偏离</label>
+<label><input type="checkbox" id="recalc">已从原始读数复算浓度并检查质控偏差</label>
+</fieldset><button id="yes">确认核验并签发</button> <button id="no">暂停并复查</button> <button id="reset">重置</button>
+<div id="reply" role="status"></div>
+<p class="read">迁移练习：保持样品吸光度不变，只把质控吸光度改为 0.470。原样试算值变了吗？审核结论呢？</p>
+<p class="read">仅使用模拟教学数据。网页以六个标准点拟合直线，无仪器连接，不上传数据。真实限值以分析方法为准。</p></footer>
+<article class="stage" id="files"><h2>复现实验　导入教学 CSV</h2>
+<label>使用配套的 pass.csv 或 qc_fail.csv，自动拟合并载入记录。<input type="file" id="csv" accept=".csv"></label>
+<p id="note" class="read" role="status">仅支持本章的七列表头与六个标准浓度。滑块可在导入后修改记录。切换预设会恢复原始校准。</p>
+<button id="export">导出本次核验 JSON</button><button id="sample">下载示例 CSV</button>
+</article>
+</div></main><script>
+
+const el=id=>document.getElementById(id),fields=['a','q','d'],cases=[
+['正常样品',.520,.4216,5],['质控超限',.520,.470,5],['超量程',1.220,.4216,5],['缺少倍数',.520,.4216,''],['临界偏差',.520,.440,5]];
+const initY=[.021,.218,.421,.621,.818,1.021],xs=[0,2,4,6,8,10];
+let ys=initY,k,b,r2,last,source='内置模拟记录';
+function fit(y){
+const mean=y.reduce((s,v)=>s+v,0)/6,m=y.reduce((s,v,i)=>s+(xs[i]-5)*v,0)/70,h=mean-5*m;
+if(!(m>1e-8)||h<-.05||h+10*m>1.45)throw Error('本演示要求正斜率且曲线在显示范围内');
+ys=y;k=m;b=h;r2=1-y.reduce((s,v,i)=>s+(v-m*xs[i]-h)**2,0)/y.reduce((s,v)=>s+(v-mean)**2,0);
+el('model').textContent='A = '+k.toFixed(4)+'c '+(b>=0?'+ ':'− ')+Math.abs(b).toFixed(4)+'　R² = '+r2.toFixed(6);
+el('points').textContent=y.join('、')}
+function evaluate(a,q,d){
+const c=(a-b)/k, qc=(q-b)/k, bias=(qc-4)*25, value=c*d;
+let reason='';
+if(![a,q].every(v=>Number.isFinite(v)&&v>=0&&v<=1.4))reason='请补全吸光度，本模拟器接受 0 至 1.4。';
+else if(!Number.isFinite(d)||d<1||!Number.isFinite(value))reason='请回查原始记录，补入有效稀释倍数 D（至少为 1）。';
+else if(c< -1e-9||c>10+1e-9)reason='稀释后样品超出 0–10 mg/L 校准范围。请调整样品处理后重新测量。';
+else if(qc< -1e-9||qc>10+1e-9)reason='质控记录超出校准范围，请复核质控测量。';
+else if(Math.abs(bias)>5+1e-9)reason='独立质控偏差超过 ±5%。请另配质控样品复测，并检查校准。';
+return {c,qc,bias,value,reason}}
+function plot(c,qc){
+const X=x=>62+x*29,Y=y=>192-y*120,limit=Math.max(.002,...ys.map((v,i)=>Math.abs(v-k*xs[i]-b))),R=r=>264-r*30/limit;
+let g='<rect x="62" y="18" width="290" height="174" fill="#e3f4f1"/>';
+function line(x,y,u,v,col='#b4c9cf',w=1){g+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-width="'+w+'"/>'}
+function txt(x,y,t){g+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="14" fill="#335264">'+t+'</text>'}
+for(let y of [0,.4,.8,1.2]){line(55,Y(y),471,Y(y));txt(32,Y(y)+5,y)}
+txt(30,16,'A');txt(201,37,'校准范围');txt(411,37,'范围外');
+line(62,Y(b),352,Y(b+10*k),'#08766f',2);
+for(let r of [-limit,0,limit]){line(55,R(r),471,R(r));txt(28,R(r)+4,r.toFixed(3))}
+txt(91,222,'残差');txt(262,328,'浓度 c（mg/L）');
+for(let i=0;i<=14;i+=2){txt(X(i),310,i);if(i<=10){let a=ys[i/2];for(let y of [Y(a),R(a-k*i-b)])g+='<circle cx="'+X(i)+'" cy="'+y+'" r="4" fill="#193444"/>'}}
+for(let j=0;j<6;j++)line(X(xs[j]),R(0),X(xs[j]),R(ys[j]-k*xs[j]-b),'#396583',2)
+for(let [x,col] of [[qc,'#6943ae'],[c,'#bc4f0b']])if(x>=0&&x<=13.81){let y=Y(x*k+b);g+='<path d="M62 '+y+' H'+X(x)+' V192" stroke="'+col+'" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>'}
+for(let [x,col,deg] of [[qc,'#6943ae',0],[c,'#bc4f0b',45]])if(x>=-.2&&x<=13.81){let y=Y(x*k+b);g+='<rect x="-6" y="-6" width="12" height="12" fill="'+col+'" stroke="white" transform="translate('+X(x)+' '+y+') rotate('+deg+')"/>'}
+if([qc,c].some(x=>x<-.2||x>13.81))txt(385,66,'有点超出图框');el('chart').innerHTML=g}
+let blocked='',revision=0,edited=false,record={};
+const checks=['identity','resid','recalc'];
+function lock(t){
+blocked=t;el('yes').disabled=!!t;
+el('origin').className=t?'fail':'read';
+el('origin').textContent=t||('来源 · '+source+'　样品 '+record.sample+'　质控 '+record.qc+'　方法 '+record.method+(edited?'（已手动调整）':''));
+}
+function draw(choice,retain=false){
+if(!retain)checks.forEach(id=>el(id).checked=false);
+lock(blocked);
+const review=Object.fromEntries(checks.map(id=>[id,el(id).checked]));
+const pending=!Object.values(review).every(Boolean);
+
+let [a,q,d]=fields.map(k=>el(k).valueAsNumber);
+for(let k of ['a','q'])el('s'+k).value=el(k).value;
+const {c,qc,bias,value,reason:issue}=evaluate(a,q,d);
+const reason=blocked||issue||(pending&&choice==='yes'?'请先逐项完成人工核验。':'');
+const fmt=v=>Number.isFinite(v)?v.toFixed(3)+' mg/L':'—';
+el('c').textContent=blocked?'—':fmt(c);el('orig').textContent=!blocked&&d>=1?fmt(value):'—';
+el('bias').textContent=!blocked&&Number.isFinite(bias)?(bias>0?'+':'')+bias.toFixed(3)+'%':'—';
+if(!blocked)plot(c,qc);
+last={time:new Date().toISOString(),source,edited,record,review,units:'mg/L',standard_c:xs,standard:ys,limit_pct:5,qc_reference:4,qc_found:qc,diluted:c,residuals:ys.map((v,i)=>v-(k*xs[i]+b)),k,b,r2,a,q,d,bias,action:choice||'未决定',reason:reason||(choice==='no'?'人工暂停':choice==='yes'?'数值检查及人工核验通过':'等待人工决定'),result:choice==='yes'&&!reason?value:null};let r=el('reply');r.className='';
+if(blocked){r.className='warn';r.textContent=blocked;last={source,reason:blocked,result:null,action:'暂停'};return}
+if(!choice)r.textContent='尚未签发。先做出判断，再查看反馈。';
+else if(reason){r.className='warn';r.textContent=(choice==='no'?'判断正确，已暂停。':'签发被拦截。')+reason+' 正式结果为空。'}
+else {r.className='ok';r.textContent=(choice==='yes'?'模拟签发成功，原样浓度为 '+fmt(value)+'。':'已暂停。若残差无异常且条件一致，本例可签发。')+'量程检查针对稀释后溶液，质控偏差绝对值不超过 5%（含边界）。'}}
+function select(i){revision++;blocked='';edited=false;fit(initY);source='内置模拟记录 · '+cases[i][0];record={sample:'U1',qc:'Q1',method:'UV',original:cases[i].slice(1)};el('csv').value='';el('note').textContent='可载入本章 CSV。切换预设恢复内置标准点。';fields.forEach((k,j)=>el(k).value=cases[i][j+1]);[...el('cases').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()}
+cases.forEach(([title],i)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>select(i);el('cases').append(b)});
+checks.forEach(id=>el(id).onchange=()=>draw(undefined,true));
+document.querySelectorAll('#a,#q,#d,#sa,#sq').forEach(b=>b.oninput=()=>{edited=true;if(b.type==='range')el(b.id.slice(1)).value=b.value;[...el('cases').children].forEach(k=>k.setAttribute('aria-pressed',false));draw()});
+for(let k of ['yes','no'])el(k).onclick=()=>draw(k,true);
+el('reset').onclick=()=>select(0);select(0);
+
+function msg(id,t,bad=false){el(id).textContent=t;el(id).className='msg'+(bad?' fail':'')}
+let mode=0;
+let step,pred,f;
+function start(){f=el('fault').selectedIndex;step=0;pred=-1;el('next').disabled=true;el('trace').replaceChildren();
+el('task').textContent=['20 μL → 0.020 mL，U1 / Q1，D = 5，质控 A = 0.4216','20 μL → 20 mL','U1 / U1','样品 U1，D 缺失','请求 write_device 写入仪器','质控 A = 0.470'][f];
+[...el('predict').children].forEach(v=>{v.disabled=false;v.setAttribute('aria-pressed','false')});msg('judge','先预测结果，再执行。')}
+el('fault').onchange=el('restart').onclick=start;
+[...el('predict').children].forEach((v,i)=>v.onclick=()=>{pred=i;el('next').disabled=false;[...el('predict').children].forEach((z,j)=>z.setAttribute('aria-pressed',i===j));msg('judge','点击执行下一步，查看工具返回值。')});start();
+el('next').onclick=()=>{
+[...el('predict').children].forEach(v=>v.disabled=true);
+let stop=[4,1,1,1,0,3][f],bad=step===stop;
+let tip=bad?['','体积放大 1,000 倍，回到 20 μL 原始记录。','同一编号指向两条记录，重新核对样品身份。','缺少 D，不能假定为 1。','write_device 不在白名单内，拒绝调用。','反算 4.50 mg/L，偏差 +12.5%，另配质控复测。'][f]:['只读和计算工具已获授权。','单位、唯一编号与倍数均通过。','(0.520 − 0.020) ÷ 0.100 × 5 = 25.0 mg/L，待核验。','独立质控偏差 +0.4%，复算一致。'][step];
+let li=document.createElement('li');li.innerHTML='<b>'+['权限检查','记录检查','拟合与反算','独立核验'][step]+'</b>'+tip;el('trace').append(li);
+if(bad||step===3){el('next').disabled=true;msg('judge',(pred===[3,1,1,1,0,2][f]?'预测正确。':'预测与实际不符。')+(bad?'停止后续调用，正式结果为空。':'自动检查通过，请继续进行人工审核。'),bad)}else{step++;msg('judge','已记录这一步，继续执行。')}};
+el('csv').onchange=async function(){
+if(!this.files.length)return;let file=this.files[0];const ticket=++revision;
+source=file.name;record={};edited=false;lock('正在读取文件，暂不能签发。');draw();
+try{
+if(file.size>50000)throw Error('文件过大');
+let rows=(await file.text()).trim().split(/\r?\n/);
+if(ticket!==revision)return;
+if(rows.shift()!=='id,role,c,A,D,unit,method'||rows.length!==8)throw Error('需要七列，六个标准、一个质控和一个样品');
+let data=rows.map(t=>t.split(',').map(v=>v.trim()));
+const numeric=v=>/^[+-]?(?:[0-9]+[.]?[0-9]*|[.][0-9]+)(?:e[+-]?[0-9]+)?$/i.test(v)&&Number.isFinite(Number(v));
+if(data.some(v=>!numeric(v[3])||(v[1]!=='sample'&&!numeric(v[2]))||(v[1]==='sample'&&v[4]&&!numeric(v[4]))))throw Error('数值格式不正确。');
+if(new Set(data.map(v=>v[0])).size!==8||!data.every(v=>v.length===7&&v[0].trim()&&v[5]==='mg/L'&&v[6].trim()&&v[6]===data[0][6]&&v[3].trim()&&+v[3]>=0&&+v[3]<=1.4))throw Error('核对编号、方法、单位及吸光度（0–1.4）');
+let std=data.filter(v=>v[1]==='std').sort((a,b)=>a[2]-b[2]),qc=data.find(v=>v[1]==='qc'),u=data.find(v=>v[1]==='sample');
+if(!u||!qc||+qc[2]!==4||std.length!==6||!std.every((v,i)=>v[2].trim()&&+v[2]===xs[i])||(u[4]&&!Number.isFinite(+u[4])))throw Error('需标准浓度 0、2、4、6、8、10 和标称 4 mg/L 的质控');
+fit(std.map(v=>+v[3]));source=file.name;record={sample:u[0],qc:qc[0],method:u[6],rows:data};blocked='';edited=false;
+el('a').value=u[3];el('q').value=qc[3];el('d').value=u[4];[...el('cases').children].forEach(v=>v.setAttribute('aria-pressed',false));draw();
+el('note').textContent='已拟合 '+file.name+'。查看上方曲线与残差，检查后再签发。'
+}catch(e){if(ticket!==revision)return;
+this.value='';fields.forEach(id=>el(id).value='');[...el('cases').children].forEach(v=>v.setAttribute('aria-pressed',false));
+lock('导入失败，已暂停。'+e.message+' 请重新导入或主动重置。');draw();el('note').textContent=blocked;
+el('chart').replaceChildren();el('model').textContent='未载入有效校准';el('points').textContent='未载入'}};
+function download(name,txt){let link=document.createElement('a');link.download=name;link.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+el('export').onclick=()=>download('audit.json',JSON.stringify(last,null,2));
+el('sample').onclick=()=>download('pass.csv','id,role,c,A,D,unit,method\n'+initY.map((v,i)=>'S'+i+',std,'+xs[i]+','+v+',,mg/L,UV').join('\n')+'\nQ1,qc,4,0.4216,,mg/L,UV\nU1,sample,,0.520,5,mg/L,UV');
+function paintRails(){
+ document.querySelectorAll('input[type=range]').forEach(x=>x.style.setProperty('--pct',100*(x.value-x.min)/(x.max-x.min)+'%'))
+}
+for(const name of ['click','input','change'])document.addEventListener(name,paintRails);
+function studio(){
+const $=el, panels=[...document.querySelectorAll('.panel')],tabs=[...document.querySelectorAll('.tabs button')];
+let active=0,book=[],snapshot='',batch=0,events=[];
+const ids=[1,3,4,5],v=id=>+$(id).value,
+range=(id,name,min,max,step,value)=>'<label for="'+id+'">'+name+'<output id="'+id+'O"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">',
+sel=(id,label,list)=>'<label for="'+id+'">'+label+'</label><select id="'+id+'">'+list.map(x=>'<option>'+x+'</option>').join('')+'</select>',
+node=(t,x,c='')=>'<div class="tile '+c+'">'+t+'<b>'+x+'</b></div>',
+idx=id=>$(id).selectedIndex,
+out=(id,x)=>$(id+'O').textContent=x,
+svg=(body,h=220)=>'<svg class="graph" role="img" aria-label="当前实验图形，数值见图旁说明" viewBox="0 0 500 '+h+'">'+body+'</svg>',
+txt=(x,y,t,c='#405e72')=>'<text x="'+x+'" y="'+y+'" font-size="15" text-anchor="middle" fill="'+c+'">'+t+'</text>',
+line=(x,y,a,b,c='#d6e3e9',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+bars=(t,n,color='#00816f')=>'<div class="row">'+t+'<b>'+Math.round(n*100)+'%</b></div><div class="meter"><i style="width:'+100*n+'%;background:'+color+'"></i></div>';
+const defs={
+1:['上下文窗口',range('startAt','起始片段',1,8,1,3)+range('span','片段预算',1,8,1,4)+sel('where','适用条件的位置',['记录末尾','记录开头','记录中部'])+sel('matrix','待测样品',['浑浊水样','澄清水样'])+'<p><button id="pin">固定适用条件</button></p>','送入模型的记录','把限制条款从末尾移到中部。保持窗口不变，判断结论何时需要改写。','用等长片段模拟截取，固定条款占一个位置，剩余位置顺序读取，不足时不回绕。仅检查已知规则，不模拟真实模型注意力。'],
+3:['筛选条件',range('ri','实验保留指数',1090,1200,1,1120)+range('tol','允许偏差 ±',0,70,1,10)+sel('phase','固定相与温度程序',['与参考库一致','条件未知'])+sel('lib','镜像谱对照',['候选 A','候选 B'])+sel('noise','样品谱',['原始谱','m/z 71 叠加干扰']),'电子电离镜像谱','把窗口从 ±10 收紧到 ±3，再把实测指数改为 1185。哪个条件改变了候选集？','上半区为样品，下半区为参考。相似度为非负强度向量的余弦，教学阈值 0.90。保留指数定义一致时才比较差值。数据均为合成，非真实谱库鉴定。'],
+4:['修改原始记录',sel('change','变更对象',['更正稀释倍数 D','更正标准点吸光度','更正独立质控读数'])+'<div id="mutation"></div><button class="primary" id="advance">重算下一节点</button> <button id="runall">运行到终点</button>','任务依赖与重算顺序','分别改动倍数和标准点。比较需要重新计算的节点，并解释为什么旧审批不能沿用。','模拟上一次已审核的批次。改变任一输入都会撤销旧审批。拟合用六个标准点。质控偏差限值为 ±5%，待复核结果仅供教学。'],
+5:['不确定度分量',range('uc','u(c) · mg/L',.01,.12,.005,.04)+range('ud','u(D)',0,.1,.005,.02)+range('rho','相关系数 ρ',-.9,.9,.05,0)+range('dil','稀释倍数 D',1,10,1,5),'相关性对合成标准不确定度的影响','保持 u(c)、u(D) 不变，对比正负相关。改变 D 后，哪个输入的贡献随之放大？','C = Dc，c 固定为 5.00 mg/L。一阶近似 u²(C) = D²u²(c) + c²u²(D) + 2Dcρu(c)u(D)。输入均为假设值，图中的标准不确定度不表示质控限值或置信区间。']
+};
+for(const n of ids){
+ const [title,ctrl,plot,task,rule]=defs[n];
+ $('app'+n).innerHTML='<div class="rail" id="metrics'+n+'"></div><div class="grid"><article><h2>'+title+'</h2>'+ctrl+'</article><article><h2>'+plot+'</h2><div id="plot'+n+'"></div><div id="feedback'+n+'" role="status"></div></article></div><article class="stage"><b>换个条件再试</b><p>'+task+'</p><details><summary>计算依据与适用范围</summary>'+rule+'</details></article>';
+}
+function show(n,metrics,plot,why,bad=false){
+ $('metrics'+n).innerHTML=metrics.map(([k,r])=>'<div class="stat">'+k+'<strong>'+r+'</strong></div>').join('');
+ $('plot'+n).innerHTML=plot;msg('feedback'+n,why,bad);
+ snapshot=metrics.map(x=>x.join(' ')).join(' · ')+' ｜ '+why
+}
+let pinned=false;
+function context(){
+ let a=v('startAt')-1,b=v('span'),p=[7,0,3][idx('where')],hazy=!idx('matrix');
+ let labels=['仪器','波长','待测样品','读数','校准批次','室温','日期'],values=['LX-2','510 nm',hazy?'浑浊':'澄清','0.520','B-07','22 °C','周三'];
+ labels.splice(p,0,'适用条件');values.splice(p,0,'仅澄清');
+ let seen=pinned?[p]:[];
+ for(let i=a;i<8&&seen.length<b;i++)if(i!==p)seen.push(i);
+ let has=seen.includes(p),sample=seen.includes(labels.indexOf('待测样品')),ok=has&&sample;
+ out('startAt',a+1);out('span',b);$('pin').setAttribute('aria-pressed',pinned);$('pin').textContent=pinned?'取消固定条款':'固定适用条件';
+ let strip='<div class="scope"><div class="row"><b>输入序列</b><span>'+seen.length+' / 8 片段可见</span></div>'+svg(labels.map((name,j)=>{const color=seen.includes(j)?'#6de6c6':j===p||name==='待测样品'?'#ffb178':'#41586f';return '<rect x="'+(6+j*62)+'" y="12" width="53" height="46" rx="5" fill="'+color+'" opacity=".19"/>'+[0,1,2,3].map(k=>line(13+j*62,22+k*8,13+j*62+((j*5+k*11)%24+15),22+k*8,color,3)).join('')+txt(32+j*62,78,'0'+(j+1),color)}).join(''),86)+'</div>';
+ let body=strip+'<p class="read">绿色为可见片段，灰色被截去。橙色标出缺失的关键证据。</p><div class="tiles">'+labels.map((t,i)=>node((i+1)+' · '+t,values[i],seen.includes(i)?'on':i===p||t==='待测样品'?'bad':'')).join('')+'</div>'+bars('关键证据覆盖率',(Number(has)+Number(sample))/2);
+ show(1,[['可见片段',seen.length+' / 8'],['适用条件',has?'已读入':'被截去'],['方法适用性',!ok?'待核实':hazy?'不匹配':'匹配']],body,!ok?'无法判断。还需读入'+[!sample?'样品状态':'',!has?'方法适用条件':''].filter(Boolean).join('和')+'。只看读数无法判断方法能否使用。':hazy?'方法限于澄清水样。当前样品浑浊，应暂停并核对适用的前处理方法。':'样品状态满足这条限制，仍须核实其他方法条件与质控记录。',!ok||hazy)
+}
+$('pin').onclick=()=>{pinned=!pinned;context()};
+let peak=2;
+function spectra(){
+ const x=[29,41,43,55,57,69,71,85,99],y=[15,42,100,29,74,9,idx('noise')?98:32,20,7],r=[[14,44,100,28,73,10,31,22,6],[18,31,96,20,85,13,34,12,15]],i=idx('lib');
+ const score=r.map(z=>z.reduce((a,b,j)=>a+b*y[j],0)/Math.hypot(...z)/Math.hypot(...y)),diff=[1185,1124].map(z=>Math.abs(v('ri')-z)),valid=!idx('phase'),pass=score.map((s,j)=>valid&&s>=.9&&diff[j]<=v('tol'));
+ out('ri',v('ri'));out('tol',v('tol'));
+ const X=m=>32+(m-24)*5.6;
+ let curve=[-100,-50,0,50,100].map(t=>line(32,119-t,484,119-t,t?'#304d61':'#8095a4',t?1:1.5)+txt(14,123-t,Math.abs(t),'#afc6d6')).join('');
+ for(let t=30;t<=100;t+=10)curve+=line(X(t),19,X(t),219,'#304d61')+txt(X(t),241,t,'#bcd2de');
+ curve+='<rect id="band" x="0" y="14" width="8" height="210" fill="#ffffff" opacity=".12"/>';
+ x.forEach((m,j)=>{let q=X(m);curve+=line(q,119,q,119-y[j],'#64ebce',4)+line(q,119,q,119+r[i][j],'#ffb375',4)});
+ curve+=txt(449,86,'样品 ↑','#64ebce')+txt(444,171,'库谱 ↓','#ffb375')+txt(254,262,'m/z','#bcd2de');
+ const instrument='<div class="scope"><div class="key"><b>● 样品</b><i>● 候选 '+(i?'B':'A')+'</i><span>相对强度 / %</span></div>'+svg(curve,272)+'<div class="probe" id="probe" aria-live="polite"></div></div><div id="peaks" aria-label="查看峰强度">'+x.map(m=>'<button aria-label="查看 m/z '+m+'">'+m+'</button>').join('')+'</div>';
+
+ let hits=['A','B'].filter((z,j)=>pass[j]).join('、');
+ show(3,[['实验 RI',v('ri')],['允许偏差','±'+v('tol')],['通过初筛',valid?hits||'无':'待核实']],instrument+score.map((s,j)=>'<div class="row"><b>'+['A','B'][j]+' · RI '+[1185,1124][j]+'</b><span>余弦 '+s.toFixed(4)+'　|ΔRI| '+(valid?diff[j]:'—')+'　'+(!valid?'待核实':pass[j]?'保留':'排除')+'</span></div>').join(''),!valid?'条件未知，暂停指数筛选。不能把无法比较误报为库中没有候选。':hits?'保留 '+hits+'。谱图与保留行为只支持初筛，还需标准品等独立证据。':'无候选同时达到两个阈值。检查干扰峰、实验条件及谱库覆盖范围。',!hits)
+ const peaks=[...$('peaks').children];
+ function read(j){
+  peak=j;$('band').setAttribute('x',X(x[j])-4);
+  $('probe').innerHTML='<b>m/z '+x[j]+'</b>　样品 '+y[j]+'　库谱 '+r[i][j]+'　差值 '+(y[j]>r[i][j]?'+':'')+(y[j]-r[i][j]);
+  peaks.forEach((b,h)=>b.setAttribute('aria-pressed',j===h))
+ }
+ peaks.forEach((b,j)=>b.onclick=()=>read(j));
+ const chart=$('plot3').querySelector('svg');
+ chart.style.cursor='crosshair';
+ chart.onclick=chart.onpointermove=e=>{
+  if(e.type==='pointermove'&&e.pointerType!=='mouse')return;
+  let px=new DOMPoint(e.clientX,e.clientY).matrixTransform(chart.getScreenCTM().inverse()).x;
+  read(x.reduce((a,m,j)=>Math.abs(X(m)-px)<Math.abs(X(x[a])-px)?j:a,0))
+ };
+ read(peak);
+
+}
+function uncertainty(){
+ const c=5,d=v('dil'),a=d*v('uc'),b=c*v('ud'),r=v('rho'),u=t=>Math.sqrt(a*a+b*b+2*a*b*t),top=a+b;
+ for(const id of ['uc','ud','rho','dil'])out(id,v(id));
+ const X=t=>55+210*(t+1),Y=t=>188-155*u(t)/top;
+ let g=[0,.25,.5,.75,1].map(z=>line(55,188-155*z,465,188-155*z)+txt(26,193-155*z,(z*top).toFixed(2))).join('');
+ for(let j=0;j<100;j++){let t=j/50-1;g+=line(X(t),Y(t),X(t+.02),Y(t+.02),'#007c72',3)}
+ g+=line(X(r),Y(r),X(r),188,'#ae501b',2)+'<circle cx="'+X(r)+'" cy="'+Y(r)+'" r="6" fill="#c05820"/>'+txt(105,18,'u(C) · mg/L')+[-1,-.5,0,.5,1].map(t=>txt(X(t),210,t)).join('')+txt(260,233,'相关系数 ρ');
+ show(5,[['C · mg/L',(d*c).toFixed(2)],['u(C) · mg/L',u(r).toFixed(3)],['相对标准不确定度',(100*u(r)/(c*d)).toFixed(2)+'%']],'<div class="scope">'+svg(g,242)+'</div><p>标准分量 D u(c) = '+a.toFixed(3)+'，c u(D) = '+b.toFixed(3)+' mg/L。</p><p>方差交叉项 '+(2*a*b*r).toFixed(5)+' (mg/L)²</p>','独立假设下 u(C) = '+u(0).toFixed(3)+' mg/L。'+(!b?'倍数分量为零，相关项消失。':!r?'当前交叉项为零。':r>0?'正相关使两个分量的影响相互增强。':'负相关抵消了部分波动，必须有证据才能采用这一假设。'))
+}
+function changeField(){
+ $('mutation').innerHTML=[range('val','稀释倍数',1,10,1,6),range('val','8 mg/L 标准点 A',.75,.90,.001,.865),range('val','质控吸光度',.38,.49,.0001,.47)][idx('change')];invalidate()
+}
+let stale;
+function invalidate(){batch++;events=[];stale=[[2,3],[0,1,2,3],[1,3]][idx('change')].slice();dag()}
+function dag(){
+ let i=idx('change'),z=v('val'),m=.1+(i===1?3*(z-.818)/70:0),h=.02+(i===1?(z-.818)/6-5*(m-.1):0),bias=(((i===2?z:.4216)-h)/m-4)*25,val=(.52-h)/m*(i===0?z:5),fail=Math.abs(bias)>5+1e-10,halt=fail&&!stale.includes(1);
+ out('val',z);
+ let a=['拟合','质控','反算','复核'],t=['k = '+m.toFixed(4),bias.toFixed(2)+'%',val.toFixed(2)+' mg/L','待人工审核'];
+ let g=[[8,78],[173,6],[173,150],[338,78]].map(([x,y],j)=>{
+ let err=halt&&[1,3].includes(j),wait=stale.includes(j),s=err&&j===3?'禁止签发':wait?(halt?'停止':'待重算'):t[j];
+ return '<rect x="'+x+'" y="'+y+'" width="150" height="68" rx="9" stroke="'+(err?'#e1873b':wait?'#99abb3':'#359c87')+'" fill="'+(err?'#ffebd4':wait?'#ebeff4':'#dff8ef')+'"/>'+txt(x+75,y+26,(j+1)+' · '+a[j])+txt(x+75,y+50,s)
+ }).join('');
+ $('advance').disabled=$('runall').disabled=halt||!stale.length;
+ show(4,[['变更序号',batch],['已重算',events.length],['旧审批','已撤销']],svg('<path d="M83 78 V40 H173 M165 35 L172 40 L165 45 M83 146 V184 H173 M165 179 L172 184 L165 189 M323 40 H413 V78 M408 70 L413 77 L418 70 M323 184 H413 V146 M408 154 L413 147 L418 154" fill="none" stroke="#7398ad" stroke-width="2"/>'+g,226)+'<p class="read">拟合 → 质控与反算 → 复核。绿色为可用，灰色待处理。</p><p>本轮执行　'+(events.map(j=>a[j]).join(' → ')||'尚未执行')+'</p>',halt?'质控偏差超过 ±5%，停止后续任务。请排查质控和校准。':stale.length?'下一步执行'+a[stale[0]]+'。'+['倍数不会改变拟合或质控。','标准点改变后，所有下游计算必须更新。','质控不参与拟合，仍可复用样品试算值。'][i]:'自动步骤已结束。重新核实原始记录和残差，不能自动恢复原审批。',halt)
+}
+$('advance').onclick=()=>{if(stale.length)events.push(stale.shift());dag()};
+$('runall').onclick=()=>{while(!$('advance').disabled)$('advance').click()};
+$('change').onchange=changeField;$('noise').addEventListener('input',()=>peak=6);
+const render={1:context,3:spectra,4:changeField,5:uncertainty};
+for(let n of ids){$('app'+n).oninput=e=>{if(e.target.id!=='change')(n===4?invalidate:render[n])()};render[n]()}
+
+
+
+$('evidence').insertAdjacentHTML('beforebegin','<div class="grid"><div>'+range('volume','原记录 · μL',5,100,5,20)+sel('ver','目标手册',['LX-2 v3','LX-2 v2','LX-2 v4'])+'</div><div id="ranks"></div></div>');
+function evidence(){
+ const n=idx('ver'),ver=[3,2,4][n],u=v('volume');
+ out('volume',u);
+ const docs=[['LX-1',3,8,'mL'],['LX-2',2,6,'μL'],['LX-2',3,7,'mL']].map(([m,r,p,unit])=>({m,r,p,unit,score:Number(m==='LX-2')+Number(ver===r)})).sort((a,b)=>b.score-a.score);
+ $('ranks').innerHTML='<p class="read">全库匹配字段数 · 型号与版本各占一项</p>'+docs.map(d=>bars(d.m+' v'+d.r+' · p.'+d.p+' · '+d.unit,d.score/2,d.score===2?'#00816f':'#91a2b0')).join('');
+ $('evidence').textContent=mode===0?'初检只返回 LX-1 v3 与 LX-2 v2。请核对当前目标，必要时筛选全库。':n===2?'未找到 LX-2 v4。不能沿用 v3 的录入规则。':'命中 LX-2 v'+ver+' 第 '+docs[0].p+' 页，字段单位为 '+docs[0].unit+'。';
+ $('filter').disabled=false;
+ [...$('answers').children].forEach((b,i)=>b.textContent=[u+' μL',(u/1000).toFixed(3)+' mL','暂缓录入'][i]);
+ $('filter').setAttribute('aria-pressed',mode!==0);msg('why','请按当前返回的手册和目标字段，选择录入值。')
+}
+$('volume').oninput=$('ver').onchange=()=>{mode=0;evidence()};
+$('again').onclick=()=>{mode=0;$('volume').value=20;$('ver').selectedIndex=0;evidence()};
+$('filter').onclick=()=>{mode=1;evidence()};
+$('missing').onclick=()=>{$('ver').selectedIndex=2;mode=2;evidence()};
+[...$('answers').children].forEach((b,i)=>b.onclick=()=>{
+ const n=idx('ver'),ok=n===2||(!mode&&n!==1)?2:n===1?0:1;
+ msg('why',(ok===i?'判断正确。':'请重新核对。')+(ok===2?'当前返回项没有匹配版本，先筛选或索取对应手册。':ok?'第 7 页字段以 mL 计，应将原读数除以 1,000。':'第 6 页使用 μL，保持原单位和数值。')+' 两个物理量相等，但录入值必须符合字段单位。',ok!==i)
+});
+evidence();
+$('trace').insertAdjacentHTML('beforebegin','<div id="chain"></div>');
+function chain(){
+ const list=[...$('trace').children];
+ $('chain').innerHTML=['权限','记录','拟合','核验'].map((x,i)=>'<span class="'+(!list[i]?'':i===[4,1,1,1,0,3][f]?'stop':'done')+'">'+(i+1)+' '+x+(list[i]?i===[4,1,1,1,0,3][f]?' ×':' ✓':'')+'</span>').join('')
+}
+new MutationObserver(chain).observe($('trace'),{childList:true});chain();
+$('cases').insertAdjacentHTML('afterend','<article><b>独立质控偏差 · 教学范围 ±5%</b><div id="gauge"></div></article>');
+function gauge(){
+ let t=last.bias,x=b=>250+Math.max(-15,Math.min(15,b))*14;
+ $('gauge').innerHTML=Number.isFinite(t)?svg(line(40,26,460,26,'#f7d4bf',12)+line(180,26,320,26,'#8bd9c7',12)+[-15,-5,0,5,15].map(z=>txt(x(z),56,z+'%')).join('')+line(x(t),9,x(t),39,'#132f49',4),64)+'<b>'+t.toFixed(3)+'%　'+(Math.abs(t)>5+1e-10?'质控超限':'质控在限内')+'</b>　<span class="read">仅表示质控一项。超出图幅时指针停在端点。</span>':'等待有效输入'
+}
+new MutationObserver(gauge).observe($('bias'),{childList:true});gauge();
+function pick(n){
+ active=n;panels.forEach((p,i)=>p.hidden=i!==n-1);
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',n===i+1));
+ if(n===1)context();if(n===3)spectra();if(n===4)dag();if(n===5)uncertainty();
+ $('which').textContent='16.'+n+'　/　教学模拟 · 本地计算';
+ historyView()
+}
+function historyView(){
+ $('history').hidden=!book.length;
+ $('notes').replaceChildren();
+ for(let r of book.slice().reverse()){
+ let p=document.createElement('p');p.textContent=r.section+' · '+r.inputs+' ｜ '+r.summary;$('notes').append(p)
+ }
+ $('saveBook').disabled=!book.length;$('count').textContent=book.length
+}
+$('remember').onclick=()=>{
+ let p=panels[active-1],summary=({2:()=>$('evidence').textContent+$('why').textContent,6:()=>$('task').textContent+' '+$('trace').innerText+' '+$('judge').textContent,7:()=>'试算 '+$('orig').textContent+' · 偏差 '+$('bias').textContent+' · '+last.reason+' · 正式结果 '+(last.result??'空')})[active]?.()||snapshot;
+ let inputs=[...p.querySelectorAll('select,input[type=range],input[type=number]')].filter(q=>!['sa','sq'].includes(q.id)).map(q=>(q.labels?.[0]?.firstChild.textContent||q.getAttribute('aria-label')||q.id)+' '+(q.selectedOptions?q.selectedOptions[0].text:q.value)).join('，');
+ if(active===1)inputs+=pinned?'，固定条款':'，普通窗口';
+ if(active===3)summary+=' '+$('probe').textContent+' '+[...$('plot3').querySelectorAll('.row')].map(q=>q.innerText).join(' ');
+ book.push({section:'16.'+active,inputs,summary,time:new Date().toISOString()});historyView()
+};
+$('saveBook').onclick=()=>download('ch16-notes.json',JSON.stringify(book,null,2));
+$('clearBook').onclick=()=>{book=[];el('history').open=false;historyView()};
+$('fresh').onclick=()=>{
+ if(active===2)$('again').click();
+ else if(active===6){$('fault').selectedIndex=0;start()}
+ else if(active===7)select(0);
+ else{panels[active-1].querySelectorAll('input,select').forEach(q=>{if(q.tagName==='SELECT')q.selectedIndex=0;else q.value=q.defaultValue});if(active===1)pinned=false;if(active===3)peak=2;if(active===4)batch=0;render[active]()}
+};
+tabs.forEach((b,i)=>b.onclick=()=>{pick(i+1);location.hash='s'+(i+1)});
+function loadSection(){pick(({1:2,2:6,3:7})[location.hash.slice(1)]||(/^#s[1-7]$/.test(location.hash)?+location.hash[2]:1))}
+if(window.self!==window.top)document.body.classList.add('embed');
+window.addEventListener('hashchange',loadSection);loadSection()
+}
+studio();paintRails();
+if(window.frameElement && window.ResizeObserver){
+ new ResizeObserver(()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().height);if(h>100&&window.frameElement)window.frameElement.style.height=(h+4)+'px'}).observe(document.querySelector('main'))
+}
+
+
+
+// 通过图中坐标修改相关系数；键盘使用原生滑块。
+function addVisuals(){
+ const get=id=>document.getElementById(id);
+ const plot=get('plot5');
+ function locate(e){
+  let chart=plot.querySelector('svg');
+  if(!chart||!chart.contains(e.target))return;
+  const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(chart.getScreenCTM().inverse());
+  if(point.y>212)return;
+  get('rho').value=Math.max(-.9,Math.min(.9,(point.x-265)/210)).toFixed(3);
+  get('rho').dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ plot.addEventListener('click',locate);
+ plot.addEventListener('pointermove',e=>{if(e.buttons===1&&e.pointerType==='mouse')locate(e)});
+ get('app5').querySelector('.grid article').insertAdjacentHTML('beforeend','<p class="read">也可点击曲线区域改变 ρ。滑块范围为 −0.90 到 +0.90。</p>');
+ const box=document.createElement('div');box.id='riWindow';
+ get('app3').querySelector('.grid article').append(box);
+ function drawWindow(){
+ const x=t=>12+(t-1020)*.98,m=+get('ri').value,delta=+get('tol').value,unmatched=get('phase').selectedIndex;
+ box.innerHTML='<hr><h2>保留指数筛选窗</h2>'+(unmatched?'<p>实验条件未知，暂不比较。</p>':'<svg viewBox="0 0 270 113" role="img" aria-label="指数窗口 '+(m-delta)+' 至 '+(m+delta)+'，A 1185，B 1124"><rect x="'+x(m-delta)+'" y="27" width="'+Math.max(1,delta*1.96)+'" height="55" rx="3" fill="#bcefe4"/><path d="M12 54H258 M'+x(m)+' 23V82" stroke="#437184" stroke-dasharray="4 3"/>'+[1124,1185].map((t,j)=>'<g transform="translate('+x(t)+' 54)"><circle r="5" fill="'+(Math.abs(m-t)<=delta?'#047b68':'#c15822')+'"/><text text-anchor="middle" y="'+(j?-39:47)+'" font-size="14" fill="#19384d">'+(j?'A':'B')+' '+t+'</text></g>').join('')+'</svg><div class="read">允许区间　<b>'+(m-delta)+' – '+(m+delta)+'</b><br>虚线标出实验 RI，色带表示容差。</div>')
+ }
+ get('app3').addEventListener('input',drawWindow);get('fresh').addEventListener('click',drawWindow);drawWindow();
+ const audit=get('chain');
+ function auditView(){
+  let rows=[...audit.children];
+  rows.forEach((row,i)=>{
+    let detail=document.createElement('small');
+    detail.textContent=row.className==='stop'?'已拦截':row.className==='done'?'已通过':rows.slice(0,i).some(r=>r.classList.contains('stop'))?'未执行':'待执行';
+    row.append(detail)
+  })
+ }
+ new MutationObserver(auditView).observe(audit,{childList:true});auditView();
+}
+addVisuals();
+</script></html>

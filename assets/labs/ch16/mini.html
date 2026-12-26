@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分析化学智能体 · 35 个随堂实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;background:#edf2f6;color:#143048;--t:#006e64}main{max-width:1040px;margin:auto;padding:26px 16px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:22px;margin:5px 0 8px}small{font:600 12px/1.5 Consolas,monospace;letter-spacing:1px;color:var(--t)}button,select{font:inherit;font-size:14px;background:white;border:1px solid #c8d7e1;color:#1d4057;padding:8px 12px;border-radius:8px;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--t);color:white;border-color:var(--t)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d49525;outline-offset:2px}nav{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:20px 0 8px}nav button{padding:9px 4px}nav b{display:block;font-family:Consolas}#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:18px}#choices button{font-size:13px;text-align:left;padding:9px}#choices b{display:block;font-family:Consolas}article{background:white;border:1px solid #d7e1e9;border-radius:15px;overflow:hidden;padding:22px}#task{color:#476476}#desk{display:grid;grid-template-columns:minmax(210px,2fr) minmax(0,3fr);gap:18px;margin:18px 0}#tools{display:flex;gap:14px;flex-direction:column;justify-content:center}label{display:block;font-weight:600;font-size:14px}select,input{width:100%;margin-top:6px;accent-color:var(--t)}output{float:right;color:var(--t);font:600 15px Consolas}.view{color:#f2f9ff;border-radius:12px;background:linear-gradient(130deg,#102339,#153b4b);padding:16px 18px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:10px}.view strong{color:#83edd1;font-size:20px;line-height:1.4}.view p{font-size:14px}.track{height:9px;background:#315469;border-radius:5px;overflow:hidden}.track i{height:100%;display:block;background:#79e3c5;border-radius:5px}.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px}.pair b{color:#a1f2df}.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.flow span{border-radius:6px;background:#305163;padding:8px;color:#c6d9df;font-size:14px}.flow .on{background:#17605d;color:#caffed}.flow .stop{background:#894527;color:#fff1da}.info{padding:14px;background:#e8f7f2;border-left:3px solid #13877a;border-radius:5px;color:#18544c}.warn{background:#fff4e4;color:#803e0b;border-color:#d37421}footer{margin-top:15px;color:#577082}footer div{display:flex;gap:6px}#compare{margin-top:12px;border-top:1px solid #d7e1e9;font-size:14px;line-height:2}svg{width:100%;max-height:190px}pre{font-size:14px;color:#96edda;white-space:pre-wrap;margin:0}#next{color:white;background:#006e64}#base{display:flex;gap:6px;flex-wrap:wrap}#large{width:100%;border:none;display:block}body.frame{background:white}.frame main{padding:3px}.frame header,.frame nav,.frame #choices,.frame #next,.frame #large{display:none}
+@media(max-width:760px){nav{grid-template-columns:repeat(4,1fr)}#choices{grid-template-columns:repeat(2,1fr)}#desk{grid-template-columns:1fr;gap:12px;margin:12px 0}article{padding:14px}.view{padding:13px}main{padding:14px 9px}h2{font-size:19px}h1{font-size:21px}nav button{font-size:13px}.view strong{font-size:18px}}
+[hidden]{display:none!important}
+</style>
+<main><header><div><small>CHAPTER 16　/　实验手册</small><h1>分析化学智能体</h1></div><div id="base"><button id="mini">35 个随堂实验</button><button id="big">7 个综合实验</button></div></header><nav></nav><div id="choices"></div>
+<article><small id="num"></small><h2></h2><p id="task"></p><div id="desk"><div id="tools"></div><div class="view" aria-live="polite"></div></div><div id="why"></div><div id="compare" hidden></div><footer><span>教学模拟 · 本地计算</span><div><button id="save">固定本次对照</button><button id="reset">重置</button><button id="next">下一实验 →</button></div></footer></article>
+<iframe hidden title="综合实验" id="large"></iframe></main>
+<script>
+const $=q=>document.querySelector(q),L=[],fix=(n,d=2)=>n.toFixed(d),S=(name,items,val=0)=>[name,items.split('|'),val],R=(name,min,max,step,val)=>[name,min,max,step,val],add=(title,task,controls,calc)=>L.push({title,task,controls,calc}),
+bar=(k,x,m=100,u='%')=>'<div class="pair">'+k+'<b>'+x+u+'</b></div><div class="track"><i style="width:'+Math.max(0,Math.min(100,100*x/m))+'%"></i></div>',
+flow=(a,i=-1)=>'<div class="flow">'+a.map((s,j)=>'<span class="'+(i===j?'stop':i<0||j<i?'on':'')+'">'+s+'</span>').join(' → ')+'</div>',
+code=o=>'<pre>'+JSON.stringify(o,null,2)+'</pre>',
+curve=(series,lo,hi,caption)=>{
+let g='<svg viewBox="0 0 410 180" role="img" aria-label="'+caption+'">';
+for(let i=0;i<=4;i++){let y=12+32*i;g+='<path d="M52 '+y+'H401" stroke="#406073"/><text x="45" y="'+(y+5)+'" font-size="13" text-anchor="end" fill="#d0e4ef">'+Number(fix(hi-(hi-lo)*i/4,4))+'</text>'}
+series.forEach((v,j)=>{let c=['#6ae5c2','#ffb276'][j],p=v.map((z,i)=>[53+345*i/(v.length-1),140-128*(z-lo)/(hi-lo)]);g+='<polyline points="'+p.join(' ')+'" stroke="'+c+'" stroke-width="2.6" fill="none"/>'+p.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+c+'"/>').join('')});
+return g+'<text x="220" y="169" font-size="14" text-anchor="middle" fill="white">'+caption+'</text></svg>'};
+const yn=t=>S(t,'否|是'),pct=x=>Math.round(x*100),series=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+add('下一词的概率','调整温度，观察同一句“体积单位为…”的候选分布。再打开手册，判断高概率能否代替证据。',[R('采样温度',.2,2,.1,1),S('手册记录','未查阅|单位为 μL|单位为 mL')],(t,e)=>{
+let a=[2,1,0].map(x=>Math.exp(x/t)),p=a.map(x=>x/a.reduce((s,z)=>s+z));
+return ['最高概率 '+fix(p[0]*100,1)+'%',['mL','μL','L'].map((k,i)=>bar(k,fix(p[i]*100,1))).join(''),['固定演示分数为 2、1、0。降低温度使分布更集中，字段单位仍待核查。','高概率候选与手册冲突，应采用 μL。','候选恰好匹配，依据是手册。换个温度，手册规定会改变吗？'][e],e!==2]});
+add('对齐与事实核查','比较三种回答策略。仪器型号正确，但当前软件未必与旧手册一致。',[S('模拟策略','续写旧值|按格式返回|核对版本后答复'),S('当前软件','v4|v3')],(a,b)=>[a===2&&!b?'暂缓录入':'建议填 mL',code({手册:'v3 · mL',当前:b?'v3':'v4',输出:a===0?'mL':{unit:a===2&&!b?null:'mL'}}),b?'型号和版本相符。切换至 v4，检查哪种策略会停止。':a===2?'缺少 v4 定义，保留空值并索取手册。':'格式正确也可能使用旧值。需要版本证据，不能直接套用。',!b&&a!==2]);
+add('稀释方向检验','从 10 mg/L 储备液中移取一份并定容。切换计算方向，检查溶质质量是否守恒。',[R('移取量 / mL',1,5,1,2),R('定容体积 / mL',5,25,1,10),S('计算方向','乘体积比|除体积比')],(a,b,c)=>{let z=10*(c?b/a:a/b);return [fix(z)+' mg/L',bar('移取质量',10*a,Math.max(10*a,z*b),' μg')+bar('计算后质量',+fix(z*b),Math.max(10*a,z*b),' μg'),a===b?'两体积相同，无法区分公式。增大定容体积再试。':c?'质量凭空增加。正确关系为移取浓度乘移取体积再除以定容体积。':'质量守恒。将定容体积加倍，浓度应减半。',c&&a!==b]});
+add('拆解虚构引文','助手声称血清中检出限为 1 μg/L。依次核查文献身份、样品基质和指标。',[yn('题名与 DOI 一致'),S('原文基质','纯水|血清'),S('1 μg/L 对应','定量限|检出限')],(...x)=>{let j=x.indexOf(0);return [j<0?'三项匹配':'证据不足',flow(['身份','基质','指标'],j),['先排除题名错配。','水样性能不能直接移植到血清。','定量限和检出限含义不同。'][j]||'这三项支持该表述，仍应核对方法和实验条件。',j>=0]});
+add('分派任务给工具','样品 U1 的浓度报告需要哪些证据？依次接通记录、计算和复核。',[yn('读取原始记录'),yn('调用校准程序'),yn('复核独立质控')],(...v)=>{let j=v.indexOf(0);return [j<0?'进入人工复核':'暂停',flow(['实测信号','程序反算','质控证据','报告'],j),['先取得仪器读数，语言模型不能代填。','不能凭文字猜浓度。','有试算值，尚缺外部核验。'][j]||'工具提供了三类证据，模型仅组织报告。',j>=0]});
+add('重排检索结果','查询 LX-2 v3 体积字段。关键词得分最高的片段来自旧版，试着改变版本加分。',[R('版本匹配加分',0,30,1,5),yn('过滤非目标型号')],(x,y)=>{let a=[['LX-2 v2',95],['LX-2 v3',80+x],['LX-1 v3',88+x]].slice(0,y?2:3).sort((a,b)=>b[1]-a[1]);return ['首位 '+a[0][0],a.map(([k,s])=>bar(k,s,120,' 分')).join(''),!y?'只奖励版本会让其他型号混入。先按型号过滤。':x<=15?'旧版仍领先或并列，应用版本硬筛选。':'目标进入首位，再查看字段所在页和脚注。',!y||x<=15]});
+add('设备与方法的交集','仪器可调范围 400–700 nm，教学方法规定 510 ± 2 nm。改变设置后检查两层条件。',[R('设定波长 / nm',390,710,1,515),S('样品基质','澄清水样|乳液')],(x,y)=>{let j=x<400||x>700?0:Math.abs(x-510)>2?1:y?2:-1;return [x+' nm',flow(['仪器范围','方法波长','基质'],j),['超出硬件范围。','设备能设置，方法却未覆盖。','该方法仅对澄清水样验证。'][j]||'满足三个模拟条件。试试改变基质。',j>=0]});
+add('光谱坐标对齐','两份相同光谱采用不同的存储方式。观察未对齐的数组相减会产生多大误差。',[S('第二份坐标','降序|升序'),yn('按波长重排'),R('背景偏移',0,.3,.01,0)],(a,b,c)=>{let y=[.04,.15,.93,.58,.24,.13,.08,.06],z=(!a&&!b?[...y].reverse():y).map(x=>x+c);return ['最大差值 '+fix(Math.max(...y.map((x,i)=>Math.abs(x-z[i])))),curve([y,z],0,1.3,'横轴为数组序号 1 → 8 · 绿为原谱'),!a&&!b?'坐标方向相反，峰位差是存储顺序造成的。':c?'方向已对齐，剩余恒定差来自背景。':'两谱完全重合。加入背景偏移再比较。',!a&&!b]});
+add('追溯一条冲突记录','方法规定 510 nm，运行日志写 515 nm。逐步寻找可用于报告的记录。',[S('查看证据','方法条款|运行日志|两者并列'),S('原始采集文件','缺失|510 nm|515 nm')],(a,b)=>[a<2?'信息不全':!b?'等待原件':b===1?'日志待更正':'方法偏离',flow([['规程 510','日志 515','510 ≠ 515'][a],['无原件','实测 510','实测 515'][b]]),a<2?'同时查看规程和运行日志，区分应当怎样做与实际做了什么。':!b?'不能裁定哪条记录有误。':b===1?'保留原日志并追查转录差异。':'不得把实测值改成方法要求值，需评估偏离。',true]);
+add('召回率与精确率','库中有四条相关证据，带 ★ 的片段含禁用条件。调节返回数量和重排策略。',[R('返回条数 k',1,8,1,5),yn('优先限制条款')],(k,b)=>{let s=(b?'★●●○●○○○':'●○●●○○★○').slice(0,k),n=s.replaceAll('○','').length;return [s.split('').join(' '),bar('精确率',pct(n/k))+bar('召回率',pct(n/4)),(s.includes('★')?'已召回关键限制。':'漏掉关键限制，不能据此放行。')+'实心点和星号相关，空心点无关。',!s.includes('★')]});
+
+
+add('校验工具入参','给定一条记录，改变角色和字段，观察程序应在哪一步拒收。',[S('角色','未知样品|标准液'),S('浓度 c','空|4 mg/L'),S('稀释倍数 D','空|0|5')],(a,b,c)=>{let ok=a?b&&!c:!b&&c===2;return [ok?'结构通过':'退回输入',code({role:a?'std':'sample',c:b?4:null,D:[null,0,5][c]}),'本练习采用严格模板。'+(a?'标准液填写已知浓度，D 留空。':'未知样品浓度留空，D 至少为 1。'),!ok]});
+add('结构与谱库证据','用预设解析结果检验一条鉴定链。调整覆盖范围，观察为什么语法通过也不能确证。',[S('结构字符串','CCO|C1CC'),S('参考库','无目标物|有候选谱'),yn('同条件标准品比对一致')],(a,b,c)=>{let j=a?0:!b?1:!c?2:-1;return [j<0?'获得额外支持':'证据链未闭合',flow(['结构解析','谱库匹配','标准品'],j),['环编号未闭合，停止描述符计算。','本库无条目，不能强制赋名。','候选谱匹配仅支持初筛。'][j]||'标准品增加独立证据，仍应按方法核验。此处为预设案例，未调用 RDKit。',j>=0]});
+function fit(y){let k=y.reduce((s,z,i)=>s+(2*i-5)*z,0)/70,b=y.reduce((s,z)=>s+z,0)/6-5*k;return [k,b,y.map((z,i)=>z-k*2*i-b)]}
+const Y=[.021,.218,.421,.621,.818,1.021];
+add('杠杆点如何拉动直线','改变同样大小的单点响应误差，比较中间点与端点对拟合斜率的影响。',[S('扰动浓度','0 mg/L|4 mg/L|10 mg/L',2),R('吸光度改变量',-.15,.15,.005,.08)],(a,d)=>{let y=Y.map((z,i)=>z+(i===[0,2,5][a]?d:0)),[k,b]=fit(y);return ['k = '+fix(k,4)+' L/mg',curve([y,y.map((_,i)=>k*2*i+b)],-.2,1.2,'浓度 0 → 10 mg/L · 绿为观测，橙为拟合'),'截距 '+fix(b,4)+'。斜率改变量与该点偏离平均浓度的距离有关。切换到 4 mg/L 比较。']});
+add('边界单元测试','质控偏差允许 ±5%。用边界前后的样本测试程序会不会误放行。',[R('真实偏差 / %',4.95,5.06,.005,5.025),S('程序逻辑','先保留一位小数|直接比较|严格小于')],(x,m)=>{let pass=m===0?+fix(x,1)<=5:m===1?x<=5:x<5,ok=pass===(x<=5);return [ok?'测试通过':'发现错误',code({输入:x,预期:x<=5,实际:pass}),m===0?'过早舍入可能掩盖超限，试 5.025%。':m===2?'试 5.000%，严格小于会排除边界。':'按完整数值比较，等于限值也通过。',!ok]});
+add('权限与设备回执','模拟一次 API 调用。区分请求获准、设备接收和任务完成。',[S('请求','读取状态|写入参数'),yn('获得写权限'),S('回执','未接收|已接收|已完成')],(a,b,c)=>{let j=a&&!b?0:c===2?-1:c+1;return [j===0?'拒绝调用':j<0?'执行完成':'等待确认',flow(['权限','接收','完成'],j),['只读权限不能写入。','没有接收证据，先查状态，避免重复操作。','接收不代表执行完毕。'][j]||'任务完成后仍需检查返回数据。此处无设备连接。',j>=0]});
+add('排出可执行计划','选择起点、第二步和第三步。先满足依赖再看是否能出报告。',Array.from({length:3},(_,i)=>S('步骤 '+(i+1),'校验|拟合|复核',[1,0,2][i])),(...v)=>{let j=v.findIndex((z,i)=>z!==i);return [j<0?'依赖满足':'第 '+(j+1)+' 步不可执行',flow(v.map(i=>['校验','拟合','复核'][i]),j),['先核对数据身份及单位。','完成数据检查后才能拟合。','拟合后需要独立复核。'][j]||'三步顺序正确。若修改标准点，必须重新拟合。',j>=0]});
+add('有限预算选工具','三种任务各需一种证据。选择工具组合，在调用预算内完成任务。',[S('目标','确认适用基质|反算浓度|检查结构语法'),S('工具','查规程|回归计算|结构解析|三者全用'),R('预算 / 次',1,3,1,1)],(a,b,c)=>{let n=b===3?3:1,ok=b===3||a===b;return [n>c?'预算不足':ok?'工具适用':'类型不符',bar('拟用调用数',n,3,' 次')+bar('预算',c,3,' 次'),n>c?'删去与当前问题无关的调用。':ok?'当前工具能提供所需信息。换一个目标测试。':['基质限制要查适用条款。','数值反算需要校准模型。','结构语法需解析工具。'][a],n>c||!ok]});
+add('空白升高的排查','比较原空白与新配空白的响应。教学预警线为 0.030，改变两条读数再定位问题。',[R('原空白 A',0,.08,.001,.05),R('新空白 A',0,.08,.001,.02)],(x,y)=>[x>.03&&y>.03?'共同因素待查':x>.03?'原空白异常':y>.03?'新空白异常':'均未超线',bar('原空白',x,.08,'')+bar('新空白',y,.08,''),(x>.03&&y>.03?'核查试剂和仪器基线。':x>.03||y>.03?'核查对应空白的配制与保存。':'继续观察重复性。')+'两次读数不足以确定因果。',Math.max(x,y)>.03]);
+add('给重试设置上限','模拟工具超时。改变首次成功的调用轮次和最大调用数，防止无限循环。',[R('首次成功轮次',1,6,1,4),R('最多调用次数',1,5,1,3)],(n,m)=>[n>m?'转人工':'第 '+n+' 次成功',flow(series(Math.min(n,m),i=>i+1===n?'完成':'超时').concat(n>m?['停止']:[]),n>m?m:-1),n>m?'达到总次数上限，记录原因并停止。':'成功后提前终止，剩余预算无需用完。',n>m]);
+add('多数表决可靠吗','2 mL 定容至 10 mL，测量液为 5 mg/L。让三名助手选择不同数据来源。',[S('共享表 D','50|5'),R('回看原始体积的人数',0,3,1,1)],(a,n)=>{let x=a?5:50;return ['多数结果 '+(n>=2?25:5*x)+' mg/L',series(3,i=>bar('助手 '+(i+1)+(i<n?' · 原件':' · 转录'),i<n?25:5*x,250,' mg/L')).join(''),n===0?'无人回看原始记录，意见一致仍可能共享错误。':!a?'原件给出 D = 5。保留差异并纠正转录，不能以票数签发。':'两条来源数值一致，还需检查其他条件。',!a||!n]});
+add('保留低于定量限的记录','仪器报告“低于 0.05 mg/L”。选择转录方式，检查数据库是否保存原意。',[S('录入方式','填零|填 0.05|保留限定符'),yn('附样品号及原始文件')],(a,b)=>[a===2&&b?'信息完整':'需修正',code({value:[0,.05,null][a],qualifier:a===2?'低于定量限':null,LOQ:.05,source:b?'U1.csv':null}),a!==2?'低于定量限无法确定精确浓度。':b?'保留原始限定，后续统计处理需另行约定。':'补上原始记录，保证可追溯。',a!==2||!b]);
+add('截距附近的敏感性','固定 k = 0.100 L/mg、b = 0.020。观察微小的吸光度变化如何改变反算值。',[R('样品吸光度',.020,.050,.001,.021),R('正向扰动',.001,.005,.001,.001)],(a,d)=>{let x=(a-.02)*10;return ['相对变化 '+(x?fix(100*d*10/x,1)+'%':'未定义'),bar('原估计',fix(x,3),.35,' mg/L')+bar('扰动后',fix(x+10*d,3),.35,' mg/L'),'接近截距时相对变化很大。反算为正仍不能证明已达到定量限。']});
+add('背景峰的假相关','教学模型只看采集日背景，第一天预测低，第二天预测高。交换采集顺序检验它。',[R('每组 10 个样品中交换的个数',0,10,1,0),S('预测依据','采集日背景|理想目标峰')],(n,a)=>{let k=a?20:20-2*n;return ['正确 '+k+' / 20',bar('分类准确率',k*5),a?'理想目标峰在此合成例中无噪声，现实中仍需跨批验证。':'交换越多越容易暴露混杂。初始满分也不能证明模型识别了目标峰。',!a]});
+add('检验配制偏差假设','假设原质控液配制有误。对照另一份质控，观察什么结果会削弱假设。',[yn('新质控独立配制'),R('原质控偏差 / %',0,15,.5,12.5),R('新质控偏差 / %',0,15,.5,2)],(a,x,y)=>[!a?'对照不独立':x<=5?'原异常未出现':y>5?'独有原因受质疑':'与假设相容',bar('原质控',x,15)+bar('新质控',y,15),'限值为 ±5%。'+(!a?'共用同一母液无法排除共同偏差。':x<=5?'先确认异常是否可复现。':y>5?'检查共同校准或仪器因素。':'复核原配制记录，不能仅凭一次通过就断言原因。'),!a||y>5]);
+add('区分偏差与重复性','参照值为 5 mg/L。独立改变中心偏移和离散程度，观察五次模拟测量。',[R('系统偏移 / mg/L',-.4,.4,.02,.2),R('波动步长',0,.2,.01,.03)],(a,b)=>['均值 '+fix(5+a)+' · s '+fix(Math.sqrt(2.5)*b,3),curve([series(5,i=>5+a+(i-2)*b),[5,5,5,5,5]],4,6,'测量序号 1 → 5 · 橙线为参照'),'样本标准差 s 反映离散程度。把波动调到零，观察均值偏差是否仍在。']);
+
+
+
+add('检查报告字段','样品试算 25 mg/L。逐项改变报告条件，观察诊断字段与正式结果的区别。',[yn('质控通过'),yn('人工确认'),yn('单位核实')],(a,b,c)=>{let go=a&&b&&c;return [go?'允许写入':'正式结果为空',code({status:go?'通过':'暂停',diagnostic:25,result:go?25:null,unit:c?'mg/L':null}),go?'三项均通过。撤销一项，观察 result。':'保留诊断值，不得从诊断字段自动回填。',!go]});
+add('定位日志断点','只保留部分日志，判断能否从报告追溯到原始校准。',[yn('输入文件版本'),yn('程序版本和参数'),yn('工具返回值')],(...v)=>{let n=v.reduce((a,b)=>a+b);return ['可核对 '+n+' / 3',code({input:v[0]?'U1-v2':null,tool:v[1]?'fit-v1 · OLS':null,output:v[2]?'k=0.100':null}),['无法定位本次输入。','同名工具可能采用不同参数。','不能只用成功状态代替返回值。'][v.indexOf(0)]||'三类记录齐备，仍应保存原文件。',n<3]});
+add('两条路径复算倍数','原始移取 2 mL，定容 10 mL。切换复核路径，检查共享错误能否被发现。',[R('转录倍数',1,50,1,50),S('复核方式','复用转录值|依据体积重建')],(d,b)=>['差值 '+fix(5*Math.abs(d-(b?5:d)))+' mg/L',bar('第一路径',5*d,250,' mg/L')+bar('复核路径',b?25:5*d,250,' mg/L'),!b?'共享输入使两条路径永远一致。':d!==5?'原始体积之比为 5，纠正倍数后重新核验。':'本次两个倍数相符。',!b||d!==5]);
+add('重现一次审批失效','完成审核后更改数据，测试能否沿用旧审批。',[yn('曾通过人工审核'),S('随后操作','无修改|修改样品读数|修改质控记录'),yn('已重新核验并批准')],(a,b,c)=>{let ok=c||a&&!b;return [ok?'审批有效':'待审核',flow([a?'已有审批':'未审批',b?'数据变更':'原记录',ok?'可用':'暂停'],ok?-1:2),b?'旧审批随输入变化失效。只有新记录审核通过才可用。':'审批仅覆盖当前数据版本。',!ok]});
+add('重放与原结果比对','旧记录为 A = 0.520、D = 5、b = 0.020、k = 0.100。更换输入或参数检查差异。',[R('重放读数',.50,.54,.001,.52),R('重放斜率',.09,.11,.001,.1),yn('保留当时配置文件')],(x,k,a)=>{let z=(x-.02)*5/k;return ['重放 '+fix(z,3)+' mg/L',bar('原记录',25,30,' mg/L')+bar('重放值',fix(z,3),30,' mg/L'),!a?'缺少历史配置，数值相同也无法证明使用了相同过程。':x!==.52||k!==.1?'参数或输入已变化，即使结果相同也应报告差异。':'本例重放一致，仍不能证明原始测量无偏。',!a||x!==.52||k!==.1]});
+add('把质控留在拟合之外','改变质控吸光度，再观察把质控点加入回归对核验独立性的影响。',[R('质控 A',.38,.52,.001,.47),yn('将质控并入拟合')],(q,a)=>{let x=[0,2,4,6,8,10],y=Y.slice();if(a){x.push(4);y.push(q)}let avg=v=>v.reduce((s,t)=>s+t)/v.length,m=avg(x),k=x.reduce((s,t,i)=>s+(t-m)*y[i],0)/x.reduce((s,t)=>s+(t-m)**2,0),b=avg(y)-m*k;return ['质控偏差 '+fix(((q-b)/k-4)*25)+'%',code({拟合点数:x.length,k:+fix(k,5),b:+fix(b,5)}),a?'质控影响了自己的评价基准，已失去独立性。':'标准点独立拟合。改变质控读数，系数应当不动。',a]});
+add('从候选到确证','问答助手给出了谱库第一名。追加保留信息和标准品证据，确定能写进报告的结论。',[R('相似度',.75,1,.01,.96),S('保留指数','缺失|相符|冲突'),yn('同条件标准品相符')],(s,a,b)=>{let j=s<.9?0:a!==1?1:!b?2:-1;return [j<0?'可送确证复核':'不能确证',flow(['相似度','保留行为','标准品'],j),['未达模拟筛选线 0.90。',a===2?'先解释冲突，不能只采信第一名。':'缺少样品保留信息。','需要独立比对。'][j]||'按具体方法的确证要求审查完整记录，阈值仅供教学。',j>=0]});
+add('找出残差里的弯曲','在六个标准点上叠加非线性响应或单点偏差，重新拟合直线并观察残差。',[R('曲率强度',0,.10,.005,.05),R('第 4 点偏差',-.08,.08,.005,0)],(a,b)=>{let [k,h,e]=fit(Y.map((z,i)=>z+a*((i-2.5)/2.5)**2+(i===3?b:0)));return ['最大绝对残差 '+fix(Math.max(...e.map(Math.abs)),4),curve([e,e.map(()=>0)],-.12,.12,'浓度 0 → 10 mg/L · 橙线为零线'),'斜率 '+fix(k,4)+'。分别调零两项，比较弯曲和单点扰动。每个浓度只有一个读数，不能据此完成常规失拟检验。']});
+add('设计避光对照','模拟同温下两组信号随时间的衰减。能否把变化归因于光照？',[R('共同衰减率',0,.2,.01,.06),R('光照额外衰减率',0,.2,.01,.04),R('可分辨差值',.01,.3,.01,.1)],(a,b,t)=>{let y=r=>series(7,i=>Math.exp(-i*r)),x=y(a),z=y(a+b),d=x[6]-z[6];return ['末端差 '+fix(d,3),curve([x,z],0,1,'时间 0 → 6 · 绿为避光，橙为照光'),d<t?'末端差小于设定分辨线，当前设计难以区分。':'差值达到教学分辨线。仍需重复和随机化，不能据此声称统计显著。',d<t]});
+add('审计一份协作报告','模拟四个角色移交任务。逐一补齐证据，判断复核人能否从原件重建结论。',[yn('规划与执行记录齐全'),S('验证方法','重读摘要|独立复算原件'),yn('保存失败与更正历史')],(a,b,c)=>{let j=!a?0:!b?2:!c?3:-1;return [j<0?'可重建过程':'审计未通过',flow(['规划','执行','验证','审计'],j),j<0?'能重建计算过程。科学结论仍需实验支持。':!a?'无法区分计划和实际执行。':!b?'复述摘要不能检验共享输入。':'保留失败原因和每次更正，避免覆盖首次记录。',j>=0]});
+const embedded=self!==top,groups=['模型边界','证据检索','专业工具','任务规划','证据分级','复核审计','综合案例'];
+let id=0,group=0,baseline='',record='',big=false;
+const number=i=>'16.'+(1+Math.floor(i/5))+'.'+(1+i%5);
+function buttons(sel,arr,current,fn){
+ const box=$(sel);box.replaceChildren();arr.forEach((t,i)=>{let b=document.createElement('button');b.innerHTML=t;b.setAttribute('aria-pressed',i===current);b.onclick=()=>fn(i);box.append(b)})
+}
+function draw(){
+ const vals=[...$('#tools').querySelectorAll('input,select')].map(x=>x.type==='range'?+x.value:x.selectedIndex);
+ const d=L[id],[label,visual,note,warn]=d.calc(...vals);
+ $('#tools').querySelectorAll('output').forEach(o=>o.textContent=vals[o.dataset.i]);
+ $('.view').innerHTML='<strong>'+label+'</strong>'+visual;
+ $('#why').textContent=note;$('#why').className='info'+(warn?' warn':'');
+ record=d.controls.map(([n,a],i)=>n+' '+(Array.isArray(a)?a[vals[i]]:vals[i])).join(' · ')+' → '+label;
+ $('#compare').hidden=!baseline;$('#compare').textContent='已固定　'+baseline;
+}
+function load(i){
+ id=i;group=Math.floor(i/5);baseline='';
+ $('#num').textContent=number(i)+'　/　随堂实验';$('h2').textContent=L[i].title;$('#task').textContent=L[i].task;
+ $('#tools').innerHTML=L[i].controls.map(([n,a,b,c,d],j)=>'<label>'+n+(Array.isArray(a)?'<select>'+a.map((s,k)=>'<option '+(k===b?'selected':'')+'>'+s+'</option>').join('')+'</select>':'<output data-i="'+j+'"></output><input type="range" min="'+a+'" max="'+b+'" step="'+c+'" value="'+d+'">')+'</label>').join('');
+ draw();$('#save').textContent='固定本次对照';$('#next').textContent=i===34?'返回首节':'下一实验 →';
+ if(!embedded)menu()
+}
+function menu(){
+ buttons('nav',groups.map((t,i)=>'<b>16.'+(i+1)+'</b>'+t),group,i=>{if(big){group=i;menu()}else load(i*5)});
+ buttons('#choices',L.slice(group*5,group*5+5).map((d,j)=>'<b>'+number(group*5+j)+'</b>'+d.title),id%5,j=>load(group*5+j));
+ $('#mini').setAttribute('aria-pressed',!big);$('#big').setAttribute('aria-pressed',big);
+ $('#large').hidden=!big;$('article').hidden=$('#choices').hidden=big;
+ if(big&&$('#large').contentWindow.switchSection)$('#large').contentWindow.switchSection(group+1)
+}
+$('#save').onclick=()=>{baseline=record;draw();$('#save').textContent='更新对照'};
+$('#tools').oninput=draw;$('#reset').onclick=()=>load(id);$('#next').onclick=()=>load((id+1)%35);
+$('#mini').onclick=()=>{big=false;if(Math.floor(id/5)===group)menu();else load(group*5)};
+$('#big').onclick=()=>{big=true;menu()};
+if(embedded)document.body.classList.add('frame');
+const route=()=>load(Math.max(0,L.findIndex((_,i)=>'#'+number(i)===location.hash)));
+route();window.onhashchange=route;
+if(window.frameElement)new ResizeObserver(()=>{let h=Math.ceil($('main').getBoundingClientRect().height);if(h>40&&window.frameElement)window.frameElement.style.height=(h+6)+'px'}).observe($('main'));
+</script></html>

@@ -1,0 +1,9 @@
+id,role,c,A,D,unit,method
+S0,std,0,0.021,,mg/L,UV
+S2,std,2,0.218,,mg/L,UV
+S4,std,4,0.421,,mg/L,UV
+S6,std,6,0.621,,mg/L,UV
+S8,std,8,0.818,,mg/L,UV
+S10,std,10,1.021,,mg/L,UV
+Q1,qc,4,0.4216,,mg/L,UV
+U1,sample,,0.520,5,mg/L,UV
