@@ -222,6 +222,25 @@
       title: '一步误差如何累积为滚动误差', x: '向前滚动步数', y: '归一化状态',
       controls: [ctl('a', '模型估计的动态系数 a', 0.7, 1.15, 0.01, 1), ctl('horizon', '规划时域 / 步', 1, 40, 1, 20)],
       run: function (p) { var truth = grid(p.horizon + 1, 0, p.horizon, function (t) { return Math.pow(0.96, t); }), pred = grid(p.horizon + 1, 0, p.horizon, function (t) { return Math.pow(p.a, t); }); return { series: [line('真实动力学 a=0.96', truth), line('模型滚动', pred)], metrics: [['末端状态偏差', pred[pred.length - 1][1] - truth[truth.length - 1][1]], ['全时域RMSE', rmse(pred.map(function (v) { return v[1]; }), truth.map(function (v) { return v[1]; }))]], note: '这是无控制输入的一维状态模型，用于观察动力学失配；不是完整的世界模型或MPC。闭环控制还需要动作、约束、测量更新和重新规划。' }; }
+    },
+    fsm17: {
+      title: '回执丢失后的状态机：查询、核验、再决定',
+      controls: [ctl('ack', '加液回执：1=收到，0=丢失', 0, 1, 1, 0), ctl('idem', '加液请求带幂等编号：1=有，0=无', 0, 1, 1, 1)],
+      run: function (p) {
+        var ack = p.ack === 1, idem = p.idem === 1;
+        var path = ack ? 'DISPENSE → DONE' : (idem ? 'DISPENSE → ACK_LOST → QUERY → DONE' : 'DISPENSE → ACK_LOST → HOLD（人工接管）');
+        var recovery = ack ? '回执已收到，进入下一步' : (idem ? '按请求编号查询：已完成→不重发；未执行→重发一次' : '没有请求编号：暂停并转人工接管');
+        var dup = (!ack && !idem) ? 1 : 0;
+        return { metrics: [['状态路径', path], ['恢复动作', recovery], ['盲目重发会多出的加液次数', dup], ['回执丢失=没加液？', ack ? '已收到回执' : '不一定；它可能是已加液但回执丢失']], table: [['当前状态', '事件', '下一状态'], ['READY', '下发加液（带请求编号）', 'DISPENSE_SENT'], ['DISPENSE_SENT', ack ? '收到回执' : '回执超时', ack ? 'DONE' : 'ACK_LOST'], ['ACK_LOST', idem ? '查询请求编号' : '无编号可查', idem ? 'QUERY' : 'HOLD（人工接管）'], ['QUERY', '已执行→不重发；未执行→重发一次', 'DONE']], note: '合成教学状态机。回执丢失不等于没有加液：状态只是未知，须先查询请求编号或核验体积，确认未执行才重发；无幂等编号时宁可暂停并转人工。' }; }
+    },
+    loop17: {
+      title: '慢环延迟等不等得起：快控制环与独立联锁',
+      controls: [ctl('delay', '慢环判断所需时间 / s', 0, 120, 1, 30), ctl('interlock', '独立联锁：1=有，0=无', 0, 1, 1, 1)],
+      run: function (p) {
+        var hasInterlock = p.interlock === 1;
+        var over = hasInterlock ? 0 : Math.max(0, p.delay - 1);
+        var safe = hasInterlock || p.delay <= 1;
+        return { metrics: [['慢环响应时间 / s', p.delay], ['压力超限持续时间 / s', over], ['1 s 内是否得到保护', safe ? '是' : '否'], ['应由谁执行保护', hasInterlock ? '独立联锁，不等慢环' : (p.delay <= 1 ? '本例中慢环恰好及时' : '慢环来不及，应补快环或联锁')]], table: [['环节', '时间尺度', '本例职责'], ['快控制环', '毫秒—秒', '频繁测量并执行控制，使状态跟踪设定值'], ['独立联锁', '固定硬件逻辑', '超限即切断，不等待上层判断'], ['慢科学环', '分钟—小时', '选下一组条件、更新模型与重规划']], note: '合成教学场景。这里把 1 s 作为压力保护的教学时限；有独立联锁时慢环延迟不影响切断，若把保护交给慢环，延迟多久就超限多久。真实装置须按对象时间常数与安全要求设定时限。' }; }
     }
   };
 

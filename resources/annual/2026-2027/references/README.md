@@ -125,6 +125,12 @@
    - 用途：数字孪生训练策略并迁移到手性反应机器人；正式排版的卷页尚未提供，后续按 Version of Record 更新。
 8. Pilon, S. *et al.* [A flexible and affordable self-driving laboratory for automated reaction optimization](https://doi.org/10.1038/s44160-026-01053-0). *Nature Synthesis* **5**, 1552–1564 (2026).
    - 用途：低成本模块化控制与多目标 BO 的对照；离线取样模式保留人工参与。
+9. Xu, J. *et al.* [Autonomous multi-robot synthesis and optimization of metal halide perovskite nanocrystals](https://doi.org/10.1038/s41467-025-63209-4). *Nature Communications* **16**, 7841 (2025).
+   - 用途：多机器人自驱动实验室，自动合成与表征并配合机器学习选点。
+10. Zhang, Z. *et al.* [A multimodal robotic platform for multi-element electrocatalyst discovery](https://doi.org/10.1038/s41586-025-09640-5). *Nature* **647**, 390–396 (2025).
+   - 用途：多模态模型与知识辅助贝叶斯优化、机器人自动化的结合。
+11. Wu, J. *et al.* [From Literature to Lab: Hardware-Independent Autonomous Chemical Synthesis with Reinforcement Learning](https://doi.org/10.1145/3701716.3715178). *WWW Companion '25* (2025).
+   - 用途：强化学习驱动的文献到实验工作流。
 
 ### ch17 前沿更新卡（检索日期：2026-12-24）
 
