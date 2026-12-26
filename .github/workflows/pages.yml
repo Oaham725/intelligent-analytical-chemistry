@@ -20,6 +20,12 @@ jobs:
     steps:
       - name: 取回教材仓库
         uses: actions/checkout@v4
+      - name: 准备交互测试环境
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 检查小节覆盖和教学计算
+        run: node --test tests/textbook.test.cjs
       - name: 配置 Pages
         uses: actions/configure-pages@v5
       - name: 上传静态教材

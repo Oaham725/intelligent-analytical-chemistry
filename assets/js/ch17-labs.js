@@ -7,8 +7,8 @@
  *   ch17-state-designer   17.2 为显色孔检查候选状态变量
  *   ch17-reward-tuner     17.3 调节奖励权重，观察被选中的策略与奖励投机
  *   ch17-shield-lab       17.4 为策略配置屏蔽规则：漏拦与误拦
- *   ch17-fault-injection  17.5 选择控制器能力并注入故障，观察静默错误
- *   ch17-loop-assigner    17.6 把决策分配到正确的时间尺度
+ *   ch17-fault-injection  17.6 选择控制器能力并注入故障，观察静默错误
+ *   ch17-loop-assigner    17.7 把决策分配到正确的时间尺度
  *
  * 状态只保存在浏览器本地（localStorage，失败时静默降级），不上传任何答案或个人信息。
  * 样式复用 theme.css 中的 .section-lab 系列类，第 17 章特有样式以 .ch17- 前缀补充。
@@ -84,7 +84,7 @@
         ]
       },
       {
-        id: 'fault', kicker: '决定 3 · 对应 17.5', title: '凌晨 2:13，分液命令超时没有收到确认。系统应当……',
+        id: 'fault', kicker: '决定 3 · 对应 17.6', title: '凌晨 2:13，分液命令超时没有收到确认。系统应当……',
         context: '泵可能执行了，也可能没执行。控制器看不到真实状态，只能看到“没有回应”。',
         options: [
           { id: 'a', text: '立即重发同一分液命令', ok: false, why: '若泵其实已执行、只是确认帧丢失，重发会导致重复分液（100 µL 而非 50 µL），而且没有任何报警——这是静默错误。' },
@@ -178,7 +178,7 @@
         }
         return '<div class="ch17-row"><p><span class="section-lab-card__index">' + (i + 1) + '</span>' + c.text + '</p><div class="ch17-chips" role="group" aria-label="问题类型">' + btns + '</div>' + note + '</div>';
       }).join('');
-      var fb = state.checked ? feedback(score === cases.length ? 'success' : 'warning', '判对 ' + score + ' / ' + cases.length, score === cases.length ? '你在用判据而不是关键词分类。注意第 2 题：同样是“一步一步做”，样品状态每轮重置，所以不需要强化学习。' : '回到 17.1.2 的四条判据：状态是否在步骤之间延续？动作能否撤销？后果是否延迟？动作是否改变能观测到的信息？') : '';
+      var fb = state.checked ? feedback(score === cases.length ? 'success' : 'warning', '判对 ' + score + ' / ' + cases.length, score === cases.length ? '你在用判据而不是关键词分类。注意第 2 题：同样是“一步一步做”，样品状态每轮重置，所以不需要强化学习。' : '回到 17.1.3 的四条判据：状态是否在步骤之间延续？动作能否撤销？后果是否延迟？动作是否改变能观测到的信息？') : '';
       var body = '<p class="section-lab-lead">为每个实验问题选择最合适的问题形式。判据比方法名更重要。</p>' + rows + actions('check', '检查分类', 'reset') + fb;
       root.innerHTML = shell('17.1 问题类型', '一次性优化还是连续决策？', '目标：用四条判据区分批量设计、序贯选点与序贯控制。', body);
     }
@@ -369,7 +369,7 @@
     draw();
   }
 
-  /* ------------------------------------------------------------ 17.5 故障注入 */
+  /* ------------------------------------------------------------ 17.6 故障注入 */
   function faultInjection(root) {
     var key = 'fault';
     var initial = { caps: {}, log: [] };
@@ -440,7 +440,7 @@
         summary = feedback(silent ? 'warning' : 'success', silent ? '仍有故障被“吞掉”或使系统失控' : '注入的故障都被转成了可见事件', '记住：没有停机不等于没有错误。静默错误与卡死要和吞吐、自治时长一起报告。“显色剂分装失效”无论如何配置都会是静默错误——它提醒你，能检测什么取决于放置了哪些传感器和质控样。');
       }
       var body = '<p class="section-lab-lead">先为控制器选择能力，再逐个注入故障。观察每个故障最终变成了什么：恢复、安全停机、弃样，还是没有报警的错误数据。</p><h5 class="ch17-h5">控制器能力</h5><div class="ch17-chips ch17-chips--wrap">' + capChips + '</div><h5 class="ch17-h5">注入故障</h5><div class="ch17-chips ch17-chips--wrap">' + faultBtns + '</div><div class="ch17-tally">' + (tallyHtml || '<span class="section-lab-caption">尚未注入故障。</span>') + '</div><ul class="ch17-log">' + log + '</ul>' + summary + actions(null, '', 'reset');
-      root.innerHTML = shell('17.5 具身执行层', '故障注入演练', '目标：理解后置条件、幂等重试、超时和联锁各自拦住哪类故障，以及什么仍然看不见。', body);
+      root.innerHTML = shell('17.6 具身执行层', '故障注入演练', '目标：理解后置条件、幂等重试、超时和联锁各自拦住哪类故障，以及什么仍然看不见。', body);
     }
 
     bind(root, function (action, target) {
@@ -453,7 +453,7 @@
     draw();
   }
 
-  /* ------------------------------------------------------------ 17.6 环路分配 */
+  /* ------------------------------------------------------------ 17.7 环路分配 */
   function loopAssigner(root) {
     var key = 'loops';
     var initial = { picks: {}, checked: false };
@@ -489,7 +489,7 @@
       }).join('');
       var fb = state.checked ? feedback(score === items.length ? 'success' : 'warning', '分配正确 ' + score + ' / ' + items.length, '原则：越快、越危险的决定越靠近硬件，越与目标和责任相关的决定越靠近人；学习模型只放在中间的科学策略层。') : '';
       var body = '<p class="section-lab-lead">把每个决定分配到它应当所在的环。放错层的决定，要么太慢，要么不可审查。</p>' + rows + actions('check', '检查分配', 'reset') + fb;
-      root.innerHTML = shell('17.6 双时间尺度', '把决策分配到正确的环', '目标：理解快控制环、慢科学环与人的职责边界。', body);
+      root.innerHTML = shell('17.7 双时间尺度', '把决策分配到正确的环', '目标：理解快控制环、慢科学环与人的职责边界。', body);
     }
 
     root.onchange = function (event) {

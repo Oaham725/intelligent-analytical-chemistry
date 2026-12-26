@@ -22,6 +22,12 @@ py -3.12 -m venv .venv
 
 这些数值来自本次默认运行，其他种子、仿真参数和环境需重新检验。信号奖励、误差奖励和屏蔽规则的差异在正文解释；安全屏蔽不消除所有不可观测故障。
 
+## 仿真接口契约（第二轮复核说明）
+
+- 练习 2：试剂份数上限为 3，稀释次数上限为 2。`volume_after(a)` 按候选操作计算预计体积用于溢出筛查；若计数已达上限且预计体积不越界，重复操作仍消耗一步与步代价，但不会增加持久化计数或体积。这是离散教学模型的简化，并非物理加液行为。实际系统应拒绝无效动作或明确记录新增液量，不能使用该模型直接控制设备。
+- 练习 2 的默认打印输出保持原归档格式。其百分比格式判定含有 `v <= 1` 条件，故极端参数下大于 100% 的相对误差可能以小数显示；应按指标定义解释，不从显示方式推断单位。若将来改格式或动作语义，应重新运行、核验并同步正文与归档。
+- 练习 3：`dispense()` 返回 `(是否收到确认, 本次新增体积)`。重复编号命中幂等缓存时返回 `(True, 0.0)`，表示确认已执行过且不新增出液，不表示首次操作液量为零；调用方不可将其误作原回执或独立的新分液。模拟控制器以新编号补差额并直接追踪模拟体积，不等于真实设备同编号查询、重试或硬件安全已经验证。
+
 ## 不训练也能检查已交记录
 
 ```powershell
@@ -61,8 +67,8 @@ python -m http.server 8000
 
 ## 交付和评审边界
 
-- PR：[第17章 #27](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/27)，关联Issue #26，已收到G07外组评审，修订已推送，待外组复核，教师/助教验收待完成。
-- G17对G07的实质性交叉评审：[已提交记录](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/15#pullrequestreview-5888302365)。本组已收到[G07评审](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/27#issuecomment-6888572322)，相应修订已推送，待复核。
+- PR：[第17章 #27](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/27)，关联Issue #26，已收到G07外组评审，修订已推送，G07 已复核，教师/助教验收待完成。
+- G17对G07的实质性交叉评审：[已提交记录](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/15#pullrequestreview-5888302365)。本组已收到[G07评审](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/27#issuecomment-6888572322)，相应修订已推送，G07 已复核。
 - 基础图、三张前沿卡、两道传承题和引文入口见[第17章](../../docs/ch17.md)。Word版同步修正四处表述并保留原有版式。
 - Pt/C研究方向汇报与本章仿真实验分别归档，见[学生汇报材料](../../resources/annual/2026-2027/student-reports/ch17-ptc/README.md)；没有放进教师正式课件目录。
 

@@ -6,6 +6,7 @@
   - [提交与评审流程](docs/course/workflow.md)
   - [评分与署名规则](docs/course/rubric.md)
   - [互动教材范例与模板](docs/course/interactive-lab-template.md)
+  - [全书互动使用与维护](docs/course/interactive-textbook.md)
   - [本学年认领表](docs/course/team-register.md)
   - [年度资料、传承题与引文](resources/annual/README.md)
 
@@ -17,7 +18,7 @@
 - **第2篇　化学数据的模型、表示与生成**
   - [第4章 机器学习基础：任务、模型、泛化与解释](docs/ch04.md)
   - [第5章 实验设计、贝叶斯推理与主动学习](docs/ch05.md)
-  - [第6章 分子表征与结构—性质关系](docs/ch06.md)
+  - [第6章 分子表示与结构—性质关系](docs/ch06.md)
   - [第7章 神经网络、Transformer、GNN与基础模型](docs/ch07.md)
   - [第8章 生成式模型与扩散模型：从信号恢复到化学反演](docs/ch08.md)
 
