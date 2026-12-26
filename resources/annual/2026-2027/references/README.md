@@ -101,10 +101,42 @@
 <a id="ch16"></a>
 ## 第16章 科学大模型与分析化学智能体
 
-1. Bran, A. M. *et al.* [Augmenting large language models with chemistry tools](https://doi.org/10.1038/s42256-024-00832-8). *Nature Machine Intelligence* **6**, 525–535 (2024).
-   - 用途：说明化学智能体通过检索、化学软件和执行工具扩展能力的架构，也提示工具调用并不等于结果自动可信。
-2. Boiko, D. A.; MacKnight, R.; Kline, B.; Gomes, G. [Autonomous chemical research with large language models](https://doi.org/10.1038/s41586-023-06792-0). *Nature* **624**, 570–578 (2023).
-   - 用途：作为大模型规划、查阅仪器文档、编写控制代码和实验优化的综合案例。
+1. M. Bran, A. *et al.* [Augmenting large language models with chemistry tools](https://doi.org/10.1038/s42256-024-00832-8). *Nature Machine Intelligence* **6**, 525–535 (2024).
+   - 用途：核对 16.3 中化学工具的输入与返回值，区分调用成功与结果可信。
+2. Boiko, D. A., MacKnight, R., Kline, B. & Gomes, G. [Autonomous chemical research with large language models](https://doi.org/10.1038/s41586-023-06792-0). *Nature* **624**, 570–578 (2023).
+   - 用途：对照 16.4 的任务规划、仪器文档查阅和代码执行步骤。
+3. Lewis, P. *et al.* [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html). *NeurIPS* **33**, 9459–9474 (2020).
+   - 用途：在 16.2 逐项核查检索片段能否支持回答中的主张。
+4. Mirza, A. *et al.* [A framework for evaluating the chemical knowledge and reasoning abilities of large language models against the expertise of chemists](https://doi.org/10.1038/s41557-025-01815-x). *Nature Chemistry* **17**, 1027–1034 (2025).
+   - 用途：比较 16.1 的问答表现与 16.6 的独立复核结果。
+5. Yu, B. *et al.* [Tooling or Not Tooling? The Impact of Tools on Language Agents for Chemistry Problem Solving](https://aclanthology.org/2025.findings-naacl.424/). *Findings of the Association for Computational Linguistics: NAACL 2025*, 7635–7655 (2025).
+   - 用途：在 16.3 和 16.7 区分工具执行错误与模型解释错误。
+6. Vaswani, A. *et al.* [Attention Is All You Need](https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html). *NeurIPS* **30**, 5998–6008 (2017).
+   - 用途：解释 16.1 中自注意力如何联系分散在上下文中的信息。
+7. Ouyang, L. *et al.* [Training language models to follow instructions with human feedback](https://proceedings.neurips.cc/paper_files/paper/2022/file/b1efde53be364a73914f58805a001731-Paper-Conference.pdf). *NeurIPS* **35**, 27730–27744 (2022).
+   - 用途：说明 16.1 的指令对齐为何仍需配合事实核查。
+8. Liu, N. F. *et al.* [Lost in the Middle: How Language Models Use Long Contexts](https://aclanthology.org/2024.tacl-1.9/). *Transactions of the Association for Computational Linguistics* **12**, 157–173 (2024).
+   - 用途：在 16.1 改变关键信息的位置，比较长上下文中的检索表现。
+9. Yao, S. *et al.* [ReAct: Synergizing Reasoning and Acting in Language Models](https://openreview.net/forum?id=WE_vluYUL-X). *International Conference on Learning Representations* (2023).
+   - 用途：对照 16.4 中计划、行动、观察和修正的先后关系。 [会议论文 PDF](https://openreview.net/pdf?id=WE_vluYUL-X)
+10. Pham, T. D., Tanikanti, A. & Keçeli, M. [ChemGraph as an agentic framework for computational chemistry workflows](https://doi.org/10.1038/s42004-025-01776-9). *Communications Chemistry* **9**, Article 33 (2026).
+   - 用途：在 16.4 追踪参数与返回值，区分输入错误和汇总遗漏。
+11. Cantwell, H. (ed.). [The Fitness for Purpose of Analytical Methods: A Laboratory Guide to Method Validation and Related Topics](https://www.eurachem.org/index.php/3-publications/guides/144-gdmv2014). Eurachem Guide, 3rd ed. (2025).
+   - 用途：核查 16.7 中校准函数的适用范围与方法验证条件。
+12. NIST. [GC Methods / RI Search Program and Database](https://chemdata.nist.gov/mass-spc/ri/). NIST 11 GC Method / Retention Index Database (accessed 2026-12-26).
+   - 用途：核对 16.3 中保留指数的适用条件，避免跨固定相直接比较。
+13. Belmonte-Sánchez, J. R., Romero-González, R. & Garrido Frenich, A. [LLMs in the Laboratory: Benchmarking Conversational AI for Multivariate Analysis of NMR Spectroscopic Data](https://doi.org/10.1021/acs.analchem.6c02701). *Analytical Chemistry* **98**, 32167–32179 (2026).
+   - 用途：前沿更新卡（2026）。研究将评价从单道问答扩展至食用植物油低场核磁共振数据的多变量分析。16.7 分别考查五种模型的流程完成情况、人工干预与分类结果。不能据此推定跨基质表现或自动签发能力。
+14. RDKit contributors. [Getting Started with the RDKit in Python](https://www.rdkit.org/docs/GettingStartedInPython.html). RDKit Documentation, version 2026.09.3 (2026).
+   - 用途：检查 16.3 中分子结构的解析结果和失败返回值。
+15. Jurafsky, D. & Martin, J. H. [Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition with Language Models](https://web.stanford.edu/~jurafsky/slp3/). 3rd ed., online manuscript, Stanford University (2026-08-19).
+   - 用途：说明 16.1 的词元与预训练机制，以及 16.2 的检索基础。
+16. Koga, M. [MassBank EI spectra, JP000003–JP000008](https://github.com/MassBank/MassBank-data/tree/72980b3af504cfd1e89ac54d7698d3da45d85a58/Fac_Eng_Univ_Tokyo). MassBank, University of Occupational and Environmental Health (2016-01-19). CC BY-NC-SA.
+   - 用途：复现 16.7.2 的谱库对照。逐条出处见 code/ch16_exercises/massbank/README.md。
+17. Taylor, B. N. & Kuyatt, C. E. [Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results](https://physics.nist.gov/cuu/pdf/tn1297.pdf). NIST Technical Note 1297 (1994).
+   - 用途：核查 16.7 一阶不确定度传播中的协方差项。
+18. NIST/SEMATECH. [Weighted Least Squares Regression](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd143.htm). *e-Handbook of Statistical Methods*, § 4.1.4.3 (accessed 2026-12-26).
+   - 用途：说明 16.3.3 中响应方差与拟合权重的关系。
 
 <a id="ch17"></a>
 ## 第17章 实验决策、强化学习与具身自主实验室

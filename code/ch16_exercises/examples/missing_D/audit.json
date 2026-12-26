@@ -1,0 +1,103 @@
+{
+  "source": "missing_D.csv",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "rules": "16.1"
+  },
+  "status": "暂停",
+  "result": null,
+  "diagnostic": {},
+  "log": [
+    {
+      "utc": "2026-12-25T13:02:20.244964+00:00",
+      "tool": "check_units",
+      "params": [
+        "rows"
+      ],
+      "error": "U1 缺失或无效的 D"
+    }
+  ],
+  "qc_limit_pct": 5.0,
+  "max_mg_L": 10.0,
+  "unit": "mg/L",
+  "model_inference": null,
+  "hypothesis": null,
+  "tool_error": "U1 缺失或无效的 D",
+  "facts": [
+    {
+      "id": "S0",
+      "role": "std",
+      "c": "0",
+      "A": "0.021",
+      "D": "",
+      "unit": "mg/L",
+      "method": "UV"
+    },
+    {
+      "id": "S2",
+      "role": "std",
+      "c": "2",
+      "A": "0.218",
+      "D": "",
+      "unit": "mg/L",
+      "method": "UV"
+    },
+    {
+      "id": "S4",
+      "role": "std",
+      "c": "4",
+      "A": "0.421",
+      "D": "",
+      "unit": "mg/L",
+      "method": "UV"
+    },
+    {
+      "id": "S6",
+      "role": "std",
+      "c": "6",
+      "A": "0.621",
+      "D": "",
+      "unit": "mg/L",
+      "method": "UV"
+    },
+    {
+      "id": "S8",
+      "role": "std",
+      "c": "8",
+      "A": "0.818",
+      "D": "",
+      "unit": "mg/L",
+      "method": "UV"
+    },
+    {
+      "id": "S10",
+      "role": "std",
+      "c": "10",
+      "A": "1.021",
+      "D": "",
+      "unit": "mg/L",
+      "method": "UV"
+    },
+    {
+      "id": "Q1",
+      "role": "qc",
+      "c": "4",
+      "A": "0.4216",
+      "D": "",
+      "unit": "mg/L",
+      "method": "UV"
+    },
+    {
+      "id": "U1",
+      "role": "sample",
+      "c": "",
+      "A": "0.520",
+      "D": "",
+      "unit": "mg/L",
+      "method": "UV"
+    }
+  ],
+  "reason": "U1 缺失或无效的 D"
+}
