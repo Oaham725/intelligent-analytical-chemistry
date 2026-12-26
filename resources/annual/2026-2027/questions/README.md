@@ -73,7 +73,7 @@
 
 ### ch16
 
-以下三题由 G16 维护，关联任务 [#54](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/54#issuecomment-8087320979)。贡献 PR 编号待创建后补入。
+以下三题由 G16 维护，关联任务 [#54](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/54#issuecomment-8087320979)。[贡献 PR #64](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/64)。
 
 **报告工具已获授权，能否放行结果？**
 
