@@ -113,6 +113,21 @@
       controls: [ctl('gamma', '折扣因子 γ', 0, 1, 0.05, 0.9), ctl('cost', '追加测量的即时成本', 0, 5, 0.2, 2)],
       run: function (p) { var fast = 2, measure = -p.cost + p.gamma * 6; return { metrics: [['直接决策的回报', fast], ['追加测量的回报', measure], ['此模型下较优动作', measure > fast ? '追加测量' : measure < fast ? '直接决策' : '两者相同']], table: [['动作', '即时奖励', '下一步奖励'], ['直接决策', 2, 0], ['追加测量', -p.cost, 6]], note: '这是确定性两步教学任务，按G=r₀+γr₁计算，不训练强化学习策略。奖励数值已归一到同一效用尺度，实际仪器任务须另行定义质量、时间与代价，硬约束不能靠任意负奖励替代。' }; }
     },
+    reward17: {
+      title: '奖励权重怎样改变清洗决策',
+      controls: [ctl('quality', '质量收益权重', 0, 5, 0.1, 2), ctl('time', '每分钟时间代价权重', 0, 3, 0.1, 0.3)],
+      run: function (p) { var clean = 2 * p.quality - 3 * p.time - 0.4, direct = 0.5 * p.quality - p.time - 0.5; return { metrics: [['清洗后测量效用', clean], ['直接测量效用', direct], ['推荐动作', clean >= direct ? '先清洗' : '直接测量']], table: [['方案', '有效质量增量', '耗时/min', '试剂及样品成本'], ['先清洗', 2, 3, 0.4], ['直接测量', 0.5, 1, 0.5]], note: '合成教学数据。两种方案的质量增量来自假设的残留影响，不代表某种试剂的实测结果；所有项先转成无量纲效用。更改权重可出现偏好翻转。危险浓度或体积边界仍必须作为硬约束。' }; }
+    },
+    safety17: {
+      title: '动作屏蔽与回执丢失后的恢复',
+      controls: [ctl('sample', '剩余样品份数', 0, 4, 1, 2), ctl('ack', '加液回执：0=丢失，1=收到', 0, 1, 1, 1)],
+      run: function (p) { var allowed = p.sample >= 1, next = !allowed ? '屏蔽加液并转人工补样' : p.ack ? '验证实际体积后测量' : '查询任务ID和液位；状态未知则暂停'; return { metrics: [['加液动作可用', allowed ? '是' : '否'], ['恢复路径', next], ['盲目重发的额外体积风险 / 份', allowed && !p.ack ? 1 : 0]], note: '合成状态机演示。回执丢失不代表物理加液失败；若未核验就重发，可能多加一份。屏蔽器只验证本例的样品余量，真实设备还需独立联锁、容器身份与体积检查。' }; }
+    },
+    workflow17: {
+      title: '残留、等待与有效结果吞吐',
+      controls: [ctl('carry', '残留级别', 0, 2, 1, 1), ctl('wash', '清洗：0=跳过，1=执行', 0, 1, 1, 1)],
+      run: function (p) { var quality = Math.max(0, 2 - (p.wash ? 0 : p.carry)), time = 1 + (p.wash ? 2 : 0), valid = quality >= 1 ? 1 : 0; return { metrics: [['测量质量分', quality], ['流程耗时 / min', time], ['有效结果 / min', valid / time], ['建议', p.carry >= 2 && !p.wash ? '残留过高，应清洗或停机' : '按QC标准检查后归档']], note: '合成教学数据。清洗降低残留但消耗时间，因此名义动作数和有效结果吞吐可能方向相反。这里的质量分与阈值仅是可交互假设，不对应任何真实显色化学的验证指标。' }; }
+    },
     attention: {
       title: '注意力是权重分配，不是机制证明',
       controls: [ctl('score', '第1个键的相似分数', -3, 6, 0.2, 2), ctl('temp', 'softmax温度', 0.2, 3, 0.1, 1)],
@@ -207,6 +222,25 @@
       title: '一步误差如何累积为滚动误差', x: '向前滚动步数', y: '归一化状态',
       controls: [ctl('a', '模型估计的动态系数 a', 0.7, 1.15, 0.01, 1), ctl('horizon', '规划时域 / 步', 1, 40, 1, 20)],
       run: function (p) { var truth = grid(p.horizon + 1, 0, p.horizon, function (t) { return Math.pow(0.96, t); }), pred = grid(p.horizon + 1, 0, p.horizon, function (t) { return Math.pow(p.a, t); }); return { series: [line('真实动力学 a=0.96', truth), line('模型滚动', pred)], metrics: [['末端状态偏差', pred[pred.length - 1][1] - truth[truth.length - 1][1]], ['全时域RMSE', rmse(pred.map(function (v) { return v[1]; }), truth.map(function (v) { return v[1]; }))]], note: '这是无控制输入的一维状态模型，用于观察动力学失配；不是完整的世界模型或MPC。闭环控制还需要动作、约束、测量更新和重新规划。' }; }
+    },
+    fsm17: {
+      title: '回执丢失后的状态机：查询、核验、再决定',
+      controls: [ctl('ack', '加液回执：1=收到，0=丢失', 0, 1, 1, 0), ctl('idem', '加液请求带幂等编号：1=有，0=无', 0, 1, 1, 1)],
+      run: function (p) {
+        var ack = p.ack === 1, idem = p.idem === 1;
+        var path = ack ? 'DISPENSE → DONE' : (idem ? 'DISPENSE → ACK_LOST → QUERY → DONE' : 'DISPENSE → ACK_LOST → HOLD（人工接管）');
+        var recovery = ack ? '回执已收到，进入下一步' : (idem ? '按请求编号查询：已完成→不重发；未执行→重发一次' : '没有请求编号：暂停并转人工接管');
+        var dup = (!ack && !idem) ? 1 : 0;
+        return { metrics: [['状态路径', path], ['恢复动作', recovery], ['盲目重发会多出的加液次数', dup], ['回执丢失=没加液？', ack ? '已收到回执' : '不一定；它可能是已加液但回执丢失']], table: [['当前状态', '事件', '下一状态'], ['READY', '下发加液（带请求编号）', 'DISPENSE_SENT'], ['DISPENSE_SENT', ack ? '收到回执' : '回执超时', ack ? 'DONE' : 'ACK_LOST'], ['ACK_LOST', idem ? '查询请求编号' : '无编号可查', idem ? 'QUERY' : 'HOLD（人工接管）'], ['QUERY', '已执行→不重发；未执行→重发一次', 'DONE']], note: '合成教学状态机。回执丢失不等于没有加液：状态只是未知，须先查询请求编号或核验体积，确认未执行才重发；无幂等编号时宁可暂停并转人工。' }; }
+    },
+    loop17: {
+      title: '慢环延迟等不等得起：快控制环与独立联锁',
+      controls: [ctl('delay', '慢环判断所需时间 / s', 0, 120, 1, 30), ctl('interlock', '独立联锁：1=有，0=无', 0, 1, 1, 1)],
+      run: function (p) {
+        var hasInterlock = p.interlock === 1;
+        var over = hasInterlock ? 0 : Math.max(0, p.delay - 1);
+        var safe = hasInterlock || p.delay <= 1;
+        return { metrics: [['慢环响应时间 / s', p.delay], ['压力超限持续时间 / s', over], ['1 s 内是否得到保护', safe ? '是' : '否'], ['应由谁执行保护', hasInterlock ? '独立联锁，不等慢环' : (p.delay <= 1 ? '本例中慢环恰好及时' : '慢环来不及，应补快环或联锁')]], table: [['环节', '时间尺度', '本例职责'], ['快控制环', '毫秒—秒', '频繁测量并执行控制，使状态跟踪设定值'], ['独立联锁', '固定硬件逻辑', '超限即切断，不等待上层判断'], ['慢科学环', '分钟—小时', '选下一组条件、更新模型与重规划']], note: '合成教学场景。这里把 1 s 作为压力保护的教学时限；有独立联锁时慢环延迟不影响切断，若把保护交给慢环，延迟多久就超限多久。真实装置须按对象时间常数与安全要求设定时限。' }; }
     }
   };
 

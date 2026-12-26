@@ -113,6 +113,32 @@
    - 用途：用于区分“选择下一个最有价值实验”的贝叶斯优化与固定网格筛选，并为主动学习和强化学习的实验决策作铺垫。
 2. Burger, B. *et al.* [A mobile robotic chemist](https://doi.org/10.1038/s41586-020-2442-2). *Nature* **583**, 237–241 (2020).
    - 用途：说明移动机器人、表征设备与实验规划的实体耦合，是理解具身自主实验室的现实起点。
+3. Volk, A. A. *et al.* [AlphaFlow: autonomous discovery and optimization of multi-step chemistry using a self-driven fluidic lab guided by reinforcement learning](https://doi.org/10.1038/s41467-023-37139-y). *Nature Communications* **14**, 1403 (2023).
+   - 用途：以顺序加料、洗涤、相分离和原位光谱说明真正的多步骤 RL 决策。
+4. Slattery, A. *et al.* [Automated self-optimization, intensification, and scale-up of photocatalysis in flow](https://doi.org/10.1126/science.adj1817). *Science* **383**, eadj1817 (2024).
+   - 用途：RoboChem 是在线 NMR 加贝叶斯优化的闭环；“intensification”是工艺强化而非强化学习。
+5. Dai, T. *et al.* [Autonomous mobile robots for exploratory synthetic chemistry](https://doi.org/10.1038/s41586-024-08173-7). *Nature* **635**, 890–897 (2024).
+   - 用途：UPLC-MS 与台式 NMR 的正交判定、移动机器人操作和专家启发式决策。
+6. Tom, G. *et al.* [Self-Driving Laboratories for Chemistry and Materials Science](https://doi.org/10.1021/acs.chemrev.4c00055). *Chemical Reviews* **124**, 9633–9732 (2024).
+   - 用途：硬件、软件与实验规划器的系统架构综述。
+7. Klochowicz, P. *et al.* [Reinforcement learning guided robotic platform that investigates and discovers asymmetric reactions](https://doi.org/10.1038/s41467-026-78271-9). *Nature Communications*, 2026-10-13 在线发表早期版本。
+   - 用途：数字孪生训练策略并迁移到手性反应机器人；正式排版的卷页尚未提供，后续按 Version of Record 更新。
+8. Pilon, S. *et al.* [A flexible and affordable self-driving laboratory for automated reaction optimization](https://doi.org/10.1038/s44160-026-01053-0). *Nature Synthesis* **5**, 1552–1564 (2026).
+   - 用途：低成本模块化控制与多目标 BO 的对照；离线取样模式保留人工参与。
+9. Xu, J. *et al.* [Autonomous multi-robot synthesis and optimization of metal halide perovskite nanocrystals](https://doi.org/10.1038/s41467-025-63209-4). *Nature Communications* **16**, 7841 (2025).
+   - 用途：多机器人自驱动实验室，自动合成与表征并配合机器学习选点。
+10. Zhang, Z. *et al.* [A multimodal robotic platform for multi-element electrocatalyst discovery](https://doi.org/10.1038/s41586-025-09640-5). *Nature* **647**, 390–396 (2025).
+   - 用途：多模态模型与知识辅助贝叶斯优化、机器人自动化的结合。
+11. Wu, J. *et al.* [From Literature to Lab: Hardware-Independent Autonomous Chemical Synthesis with Reinforcement Learning](https://doi.org/10.1145/3701716.3715178). *WWW Companion '25* (2025).
+   - 用途：强化学习驱动的文献到实验工作流。
+
+### ch17 前沿更新卡（检索日期：2026-12-24）
+
+- **研究**：Klochowicz 等，2026 年，强化学习引导的不对称反应机器人；[原始论文](https://doi.org/10.1038/s41467-026-78271-9)。
+- **背景**：多数闭环反应优化只在已知反应类别和静态条件空间选下一实验点，手性产物发现涉及逐阶段的侦察、催化剂筛查与底物扩展。
+- **实质性改进**：作者在数字孪生中训练深度 RL 控制策略，再迁移到实体机器人；实验动作随先前结果改变。原文明确称其为 RL，区别于同年 [RoboChem-Flex 的 BO](https://doi.org/10.1038/s44160-026-01053-0)。
+- **适用对象与证据**：论文在手性磷酸催化体系验证，摘要报告 30 天超过 3000 次决策和四种高对映选择性转化；这是作者报告的该体系结果，不代表任意反应空间的成功率。
+- **未解决问题**：预定义空间以外的迁移、数字孪生与真实化学间的偏差、长期故障恢复和跨实验室复现仍需独立验证。论文页面标示该版本为已接受的早期开放版本，正式版本信息应在年度维护时复核。
 
 <a id="ch18"></a>
 ## 第18章 世界模型、化学数字孪生与机器科学家

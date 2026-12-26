@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="460" viewBox="0 0 1440 460" role="img" aria-labelledby="t d">
+<title id="t">移液—显色—光谱技能状态机</title><desc id="d">从待机到身份检查、加液、显色等待、读数、质控、归档，任一步异常进入暂停核验；安全状态不依赖高层规划。</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#426889"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei',sans-serif;fill:#18324b}.node{fill:#edf5fc;stroke:#426889;stroke-width:2.5}.err{fill:#fff1e8;stroke:#b7652c;stroke-width:2.5}.safe{fill:#e8f5ee;stroke:#397258;stroke-width:2.5}.edge{fill:none;stroke:#426889;stroke-width:2.5;marker-end:url(#a)}.txt{font-size:21px;text-anchor:middle}.small{font-size:17px;text-anchor:middle}</style>
+<rect width="1440" height="460" fill="white"/>
+<text x="720" y="42" class="txt">图 17-3　以任务 ID 和确认事件驱动的实验技能状态机（原创）</text>
+<g class="node"><rect x="28" y="105" width="155" height="88" rx="12"/><rect x="227" y="105" width="155" height="88" rx="12"/><rect x="426" y="105" width="155" height="88" rx="12"/><rect x="625" y="105" width="155" height="88" rx="12"/><rect x="824" y="105" width="155" height="88" rx="12"/><rect x="1023" y="105" width="155" height="88" rx="12"/><rect x="1222" y="105" width="185" height="88" rx="12"/></g>
+<text x="105" y="156" class="txt">待机</text><text x="304" y="156" class="txt">身份检查</text><text x="503" y="156" class="txt">加液确认</text><text x="702" y="156" class="txt">显色等待</text><text x="901" y="156" class="txt">光谱采集</text><text x="1100" y="156" class="txt">空白/QC</text><text x="1315" y="156" class="txt">归档/更新</text>
+<path class="edge" d="M183 149H219M382 149H418M581 149H617M780 149H816M979 149H1015M1178 149H1214"/>
+<rect class="err" x="446" y="283" width="310" height="104" rx="13"/><text x="601" y="322" class="txt">暂停与状态核验</text><text x="601" y="355" class="small">超时 ≠ 动作未执行</text>
+<rect class="safe" x="904" y="283" width="310" height="104" rx="13"/><text x="1059" y="322" class="txt">设备安全状态</text><text x="1059" y="355" class="small">联锁 / 人工接管</text>
+<path class="edge" d="M503 193V275M901 193V242H601V275M756 335H896"/><path class="edge" d="M601 283V234H304V201"/>
+<text x="228" y="258" class="small">核验后按记录恢复</text><text x="855" y="319" class="small">状态未知或越界</text>
+<text x="720" y="438" class="small">所有加液均为非幂等操作；仅在确认实际体积与请求 ID 后允许进入下一状态。</text>
+</svg>

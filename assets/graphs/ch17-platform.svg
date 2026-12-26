@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="530" viewBox="0 0 1400 530" role="img" aria-labelledby="title desc">
+<title id="title">拟设计移液、显色与光谱教学平台</title><desc id="desc">样品及标准品被标识后移液、显色、光谱测量，空白和标准样进入质量控制，合格数据反馈给策略；异常数据被隔离。</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#456987"/></marker></defs><style>text{font-family:'Microsoft YaHei',sans-serif;fill:#17334b}.n{fill:#eef5fb;stroke:#456987;stroke-width:2.5}.q{fill:#fff3e8;stroke:#b66d2a;stroke-width:2.5}.s{fill:#e8f5ee;stroke:#397258;stroke-width:2.5}.e{fill:none;stroke:#456987;stroke-width:3;marker-end:url(#a)}.h{font-size:24px;font-weight:700;text-anchor:middle}.t{font-size:18px;text-anchor:middle}.small{font-size:16px;text-anchor:middle}</style>
+<rect width="1400" height="530" fill="white"/><text class="h" x="700" y="43">拟设计平台的样品流与可信数据流（非已完成真实实验）</text>
+<g class="n"><rect x="30" y="112" width="210" height="115" rx="13"/><rect x="310" y="112" width="210" height="115" rx="13"/><rect x="590" y="112" width="210" height="115" rx="13"/><rect x="870" y="112" width="210" height="115" rx="13"/><rect x="1150" y="112" width="220" height="115" rx="13"/></g>
+<text class="h" x="135" y="154">样品与标准品</text><text class="t" x="135" y="191">样品 / 容器 ID</text><text class="h" x="415" y="154">移液模块</text><text class="t" x="415" y="191">体积核验</text><text class="h" x="695" y="154">显色等待</text><text class="t" x="695" y="191">时间与温度</text><text class="h" x="975" y="154">UV–Vis</text><text class="t" x="975" y="191">原始谱图</text><text class="h" x="1260" y="154">质控与定量</text><text class="t" x="1260" y="191">空白 / 标准 / 误差</text>
+<path class="e" d="M240 170H302M520 170H582M800 170H862M1080 170H1142"/>
+<rect class="s" x="900" y="320" width="250" height="115" rx="13"/><text class="h" x="1025" y="361">数据库</text><text class="t" x="1025" y="399">事件、时间戳、QC</text>
+<rect class="s" x="475" y="320" width="280" height="115" rx="13"/><text class="h" x="615" y="361">受约束策略</text><text class="t" x="615" y="399">下一动作 / 终止</text>
+<rect class="q" x="65" y="320" width="270" height="115" rx="13"/><text class="h" x="200" y="361">异常隔离</text><text class="t" x="200" y="399">任务查询 / 人工核验</text>
+<path class="e" d="M1260 227V274H1025V312M900 377H763M475 377H405V276H415V235M1150 377H1167V276H200V312"/>
+<text class="small" x="700" y="490">只有 QC 合格且样品 ID 正确的数据进入策略更新；回执丢失不触发盲目重复加液。原创教学示意。</text>
+</svg>

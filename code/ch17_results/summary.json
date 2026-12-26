@@ -1,0 +1,51 @@
+{
+  "synthetic_teaching_data": true,
+  "training_seed": 20261224,
+  "evaluation_seeds": [
+    1000,
+    1299
+  ],
+  "episodes": 6000,
+  "summary": {
+    "q_learning": {
+      "return": 12.703,
+      "success": 0.993,
+      "sample_used": 2.167,
+      "time_used": 5.477,
+      "reagent_used": 1.143,
+      "quality": 2.993,
+      "violations": 0.0,
+      "readout_faults": 0.17
+    },
+    "fixed": {
+      "return": 11.445,
+      "success": 0.977,
+      "sample_used": 2.143,
+      "time_used": 7.43,
+      "reagent_used": 2.143,
+      "quality": 2.977,
+      "violations": 0.0,
+      "readout_faults": 0.167
+    },
+    "greedy": {
+      "return": -8.2,
+      "success": 0.0,
+      "sample_used": 4.0,
+      "time_used": 4.0,
+      "reagent_used": 0.0,
+      "quality": 0.0,
+      "violations": 0.0,
+      "readout_faults": 0.33
+    },
+    "random": {
+      "return": 3.044,
+      "success": 0.54,
+      "sample_used": 2.78,
+      "time_used": 8.39,
+      "reagent_used": 1.44,
+      "quality": 2.213,
+      "violations": 0.0,
+      "readout_faults": 0.22
+    }
+  }
+}
