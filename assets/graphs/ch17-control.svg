@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520" role="img" aria-labelledby="title desc">
+<title id="title">自主实验室快控制环与慢科学环</title><desc id="desc">慢环从质量控制后的结果到规划器和实验设定，快环由传感器、控制器、执行器及实验对象构成，独立联锁可进入安全状态。</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#416987"/></marker></defs><style>text{font-family:'Microsoft YaHei',sans-serif;fill:#17334b}.n{fill:#eef5fb;stroke:#416987;stroke-width:2.5}.s{fill:#e8f5ee;stroke:#397258;stroke-width:2.5}.e{fill:none;stroke:#416987;stroke-width:3;marker-end:url(#a)}.h{font-size:24px;font-weight:700;text-anchor:middle}.t{font-size:18px;text-anchor:middle}</style>
+<rect width="1400" height="520" fill="white"/><text class="h" x="700" y="42">两个时间尺度：科学决策允许等待完整结果，设备保护必须本地响应</text>
+<text class="h" x="90" y="132">慢环</text><text class="t" x="90" y="162">分钟—小时</text>
+<rect class="n" x="245" y="95" width="235" height="100" rx="13"/><text class="h" x="362" y="134">分析与质控</text><text class="t" x="362" y="167">样品 ID / 完整测量</text>
+<rect class="n" x="580" y="95" width="235" height="100" rx="13"/><text class="h" x="697" y="134">实验规划器</text><text class="t" x="697" y="167">BO / RL / 规则</text>
+<rect class="n" x="915" y="95" width="235" height="100" rx="13"/><text class="h" x="1032" y="134">设定值接口</text><text class="t" x="1032" y="167">单位 / 边界 / 任务 ID</text>
+<path class="e" d="M480 145H572M815 145H907"/>
+<text class="h" x="90" y="348">快环</text><text class="t" x="90" y="380">毫秒—秒</text>
+<rect class="n" x="245" y="302" width="210" height="105" rx="13"/><text class="h" x="350" y="345">传感器</text><text class="t" x="350" y="378">压力 / 液位 / 温度</text>
+<rect class="n" x="535" y="302" width="210" height="105" rx="13"/><text class="h" x="640" y="345">本地控制器</text><text class="t" x="640" y="378">跟踪设定值</text>
+<rect class="n" x="825" y="302" width="210" height="105" rx="13"/><text class="h" x="930" y="345">泵、阀、加热器</text><text class="t" x="930" y="378">实际动作</text>
+<rect class="n" x="1115" y="302" width="240" height="105" rx="13"/><text class="h" x="1235" y="345">样品 / 反应器</text><text class="t" x="1235" y="378">物理状态变化</text>
+<path class="e" d="M455 354H527M745 354H817M1035 354H1107M1235 407V446H350V415M1032 195V255H640V294M350 302V234H362V203"/>
+<rect class="s" x="525" y="448" width="580" height="52" rx="10"/><text class="t" x="815" y="482">独立联锁：越界或失联 → 安全状态 / 人工接管</text>
+</svg>

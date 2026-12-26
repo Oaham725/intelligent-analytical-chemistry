@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="480" viewBox="0 0 1400 480" role="img" aria-labelledby="title desc">
+<title id="title">显色测量任务的状态、动作、转移、观测与奖励</title><desc id="desc">状态由样品余量、质量、残留、稳定性和时间构成。策略选择清洗或测量，环境转移到下一状态，并反馈观测与奖励。残留若不可见，需用历史信念推断。</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#456987"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei',sans-serif;fill:#17334b}.n{fill:#eef5fb;stroke:#456987;stroke-width:2.5}.p{fill:#fff4e9;stroke:#b87634;stroke-width:2.5}.o{fill:#eaf6ee;stroke:#47805d;stroke-width:2.5}.e{fill:none;stroke:#456987;stroke-width:3;marker-end:url(#a)}.h{font-size:23px;font-weight:700;text-anchor:middle}.t{font-size:18px;text-anchor:middle}.sm{font-size:16px;text-anchor:middle}</style>
+<rect width="1400" height="480" fill="white"/><text class="h" x="700" y="43">一个实验时间步：真实状态 → 策略动作 → 物理转移 → 下一状态</text>
+<rect class="n" x="35" y="112" width="280" height="146" rx="14"/><text class="h" x="175" y="156">状态 sₜ</text><text class="t" x="175" y="190">余量 n、质量 q、残留 c</text><text class="t" x="175" y="223">稳定性 u、时间 t</text>
+<rect class="p" x="385" y="112" width="250" height="146" rx="14"/><text class="h" x="510" y="156">动作 aₜ</text><text class="t" x="510" y="190">等待 / 清洗 / 测量</text><text class="t" x="510" y="223">先经安全屏蔽</text>
+<rect class="n" x="705" y="112" width="290" height="146" rx="14"/><text class="h" x="850" y="156">转移 P(s′|s,a)</text><text class="t" x="850" y="190">显色变化、残留累积</text><text class="t" x="850" y="223">移液与读数扰动</text>
+<rect class="n" x="1065" y="112" width="300" height="146" rx="14"/><text class="h" x="1215" y="156">下一状态 sₜ₊₁</text><text class="t" x="1215" y="190">样品减少、质量变化</text><text class="t" x="1215" y="223">检查终止 / 失败</text>
+<path class="e" d="M315 185H377M635 185H697M995 185H1057"/>
+<rect class="o" x="125" y="320" width="475" height="99" rx="12"/><text class="h" x="362" y="356">观测 oₜ₊₁</text><text class="t" x="362" y="390">光谱、液位、完成回执；可能看不到残留 c</text>
+<rect class="p" x="765" y="320" width="510" height="99" rx="12"/><text class="h" x="1020" y="356">奖励 rₜ₊₁</text><text class="t" x="1020" y="390">质量增量 − 时间/样品成本 + 终止收益</text>
+<path class="e" d="M1215 258V299H1060V312M1090 258V288H560V312"/>
+<text class="sm" x="700" y="457">观测不等于真实状态；残留隐藏时需用历史观测更新信念 bₜ(s)。原创教学示意。</text>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "synthetic_teaching_scenarios": true,
+  "cases": [
+    {
+      "request_id": "D-001",
+      "physically_dispensed": true,
+      "ack_received": false,
+      "query": "completed",
+      "decision": "verify_volume_without_resend",
+      "additional_dispense": 0,
+      "duplicate_dispense": 0
+    },
+    {
+      "request_id": "D-002",
+      "physically_dispensed": false,
+      "ack_received": false,
+      "query": "not_started",
+      "decision": "resend_once_after_query",
+      "additional_dispense": 1,
+      "duplicate_dispense": 0
+    },
+    {
+      "request_id": "D-003",
+      "physically_dispensed": true,
+      "ack_received": false,
+      "query": "unknown",
+      "decision": "pause_and_human_check",
+      "additional_dispense": 0,
+      "duplicate_dispense": 0
+    }
+  ]
+}

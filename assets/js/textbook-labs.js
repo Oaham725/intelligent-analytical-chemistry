@@ -113,6 +113,21 @@
       controls: [ctl('gamma', '折扣因子 γ', 0, 1, 0.05, 0.9), ctl('cost', '追加测量的即时成本', 0, 5, 0.2, 2)],
       run: function (p) { var fast = 2, measure = -p.cost + p.gamma * 6; return { metrics: [['直接决策的回报', fast], ['追加测量的回报', measure], ['此模型下较优动作', measure > fast ? '追加测量' : measure < fast ? '直接决策' : '两者相同']], table: [['动作', '即时奖励', '下一步奖励'], ['直接决策', 2, 0], ['追加测量', -p.cost, 6]], note: '这是确定性两步教学任务，按G=r₀+γr₁计算，不训练强化学习策略。奖励数值已归一到同一效用尺度，实际仪器任务须另行定义质量、时间与代价，硬约束不能靠任意负奖励替代。' }; }
     },
+    reward17: {
+      title: '奖励权重怎样改变清洗决策',
+      controls: [ctl('quality', '质量收益权重', 0, 5, 0.1, 2), ctl('time', '每分钟时间代价权重', 0, 3, 0.1, 0.3)],
+      run: function (p) { var clean = 2 * p.quality - 3 * p.time - 0.4, direct = 0.5 * p.quality - p.time - 0.5; return { metrics: [['清洗后测量效用', clean], ['直接测量效用', direct], ['推荐动作', clean >= direct ? '先清洗' : '直接测量']], table: [['方案', '有效质量增量', '耗时/min', '试剂及样品成本'], ['先清洗', 2, 3, 0.4], ['直接测量', 0.5, 1, 0.5]], note: '合成教学数据。两种方案的质量增量来自假设的残留影响，不代表某种试剂的实测结果；所有项先转成无量纲效用。更改权重可出现偏好翻转。危险浓度或体积边界仍必须作为硬约束。' }; }
+    },
+    safety17: {
+      title: '动作屏蔽与回执丢失后的恢复',
+      controls: [ctl('sample', '剩余样品份数', 0, 4, 1, 2), ctl('ack', '加液回执：0=丢失，1=收到', 0, 1, 1, 1)],
+      run: function (p) { var allowed = p.sample >= 1, next = !allowed ? '屏蔽加液并转人工补样' : p.ack ? '验证实际体积后测量' : '查询任务ID和液位；状态未知则暂停'; return { metrics: [['加液动作可用', allowed ? '是' : '否'], ['恢复路径', next], ['盲目重发的额外体积风险 / 份', allowed && !p.ack ? 1 : 0]], note: '合成状态机演示。回执丢失不代表物理加液失败；若未核验就重发，可能多加一份。屏蔽器只验证本例的样品余量，真实设备还需独立联锁、容器身份与体积检查。' }; }
+    },
+    workflow17: {
+      title: '残留、等待与有效结果吞吐',
+      controls: [ctl('carry', '残留级别', 0, 2, 1, 1), ctl('wash', '清洗：0=跳过，1=执行', 0, 1, 1, 1)],
+      run: function (p) { var quality = Math.max(0, 2 - (p.wash ? 0 : p.carry)), time = 1 + (p.wash ? 2 : 0), valid = quality >= 1 ? 1 : 0; return { metrics: [['测量质量分', quality], ['流程耗时 / min', time], ['有效结果 / min', valid / time], ['建议', p.carry >= 2 && !p.wash ? '残留过高，应清洗或停机' : '按QC标准检查后归档']], note: '合成教学数据。清洗降低残留但消耗时间，因此名义动作数和有效结果吞吐可能方向相反。这里的质量分与阈值仅是可交互假设，不对应任何真实显色化学的验证指标。' }; }
+    },
     attention: {
       title: '注意力是权重分配，不是机制证明',
       controls: [ctl('score', '第1个键的相似分数', -3, 6, 0.2, 2), ctl('temp', 'softmax温度', 0.2, 3, 0.1, 1)],
