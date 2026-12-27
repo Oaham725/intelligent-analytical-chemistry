@@ -28,7 +28,34 @@
 ## 第4章 机器学习：化学计量学的非线性扩展
 
 1. Wu, Z. *et al.* [MoleculeNet: a benchmark for molecular machine learning](https://doi.org/10.1039/C7SC02664A). *Chemical Science* **9**, 513–530 (2018).
-   - 用途：用于讨论数据集划分、基准比较、分子表征与模型泛化；提醒读者不能只报告单次随机划分的最好分数。
+   - 用途：分子机器学习的基准数据集、任务和评价起点；章节原有年度引文，保留。
+
+2. Király, P.; Tóth, G. [Being Aware of Data Leakage and Cross-Validation Scaling in Chemometric Model Validation](https://doi.org/10.1002/cem.70026). *Journal of Chemometrics* **39**(4), e70026 (2025).
+   - 用途：化学计量学中的重复测量与数据驱动步骤泄漏；帮助区分数据泄漏、参数泄漏和模型选择偏差。作者明确不把示例外推成所有CV方案的普遍偏差估计。
+
+3. Fearn, T.; Beleites, C.; Fernández Pierna, J. A.; Baeten, V.; Lagerholm, M.; Roger, J.-M.; Koidis, A. [Multivariate calibration of non-destructive spectral sensors with a particular focus on food applications: Validation issues and guidelines](https://doi.org/10.1016/j.trac.2025.118410). *Trends in Analytical Chemistry* **192**, 118410 (2025).
+   - 用途：光谱传感器多变量校准的验证问题综述，涉及独立测试、样品代表性及持续应用；作为实践指南型综述阅读，不当作新算法基准。
+
+4. Camacho, J. [A Set of Rules for Model Validation](https://doi.org/10.1002/cem.70110). *Journal of Chemometrics* **40**(2), e70110 (2026).
+   - 用途：把模型验证与目标总体、独立性、外部证据、基线、性能指标和不确定性联系起来。该文是方法学 perspective，不是单一模型在所有化学数据上优胜的实证证明。
+
+5. Joeres, R.; Blumenthal, D. B.; Kalinina, O. V. [Data splitting to avoid information leakage with DataSAIL](https://doi.org/10.1038/s41467-025-58606-8). *Nature Communications* **16**, 3337 (2025).
+   - 用途：按样品/结构相似性约束分割以降低化学/生物数据集的信息泄漏，启发分子新骨架任务的外推验证。其分子/生物对象和相似性规则不等同于所有谱学分割设计。
+
+6. Wiens, J. K.; Solomatova, N.; Shokatian, S. [Calibrated Uncertainty Estimation for Soil Organic Carbon from Raman Spectra](https://doi.org/10.1021/acs.analchem.5c04616). *Analytical Chemistry* **98**(1), 309–316 (2026).
+   - 用途：分析化学实际光谱回归中评估校准不确定性的案例。原始数据/代码受企业知识产权限制，复现条件受限；不要把单一土壤场景结论推广成普适结果。
+
+7. Hollmann, N. *et al.* [Accurate predictions on small data with a tabular foundation model](https://doi.org/10.1038/s41586-024-08328-6). *Nature* **637**, 319–326 (2025).
+   - 用途：TabPFN表格基础模型的原始研究；作为小样本任务中与Ridge、PLS和树模型比较的新基线。
+
+8. Chen, W.; Tian, Y.; Liao, N.; Deng, Y.; Jiang, D.; Cao, D. [TabPFN Opens New Avenues for Small-Data Tabular Learning in Drug Discovery](https://doi.org/10.1021/acs.jcim.5c02823). *Journal of Chemical Information and Modeling* **66**(7), 3525–3539 (2026).
+   - 用途：TabPFN在小样本药物发现/分子表格任务中的应用研究；需要特别区分分子描述符表格与原始光谱数据，并结合论文的任务规模和划分解读。
+
+9. Guo, C.; Pleiss, G.; Sun, Y.; Weinberger, K. Q. [On Calibration of Modern Neural Networks](https://proceedings.mlr.press/v70/guo17a.html). *Proceedings of the 34th International Conference on Machine Learning*, PMLR **70**, 1321–1330 (2017).
+   - 用途：现代分类神经网络概率校准的基础方法论文；温度缩放等校准器仍须在测试集之外拟合，且其原始评估不是化学数据。
+
+10. Cawley, G. C.; Talbot, N. L. C. [On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation](https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf). *Journal of Machine Learning Research* **11**, 2079–2107 (2010).
+    - 用途：说明多次模型/超参数比较会过拟合交叉验证选择准则，支撑嵌套评估和外部测试集的必要性。
 
 <a id="ch05"></a>
 ## 第5章 实验设计、贝叶斯推理与主动学习

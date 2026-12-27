@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" role="img" aria-labelledby="title desc">
+  <title id="title">验证设计应匹配未来样品</title>
+  <desc id="desc">先定义部署时要预测的新对象，再选择分组或外部留出单位；所有预处理和模型选择只在训练数据内拟合，最终在外层留出数据报告性能。</desc>
+  <defs>
+    <style>
+      .t{font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#1b2434}
+      .title{font-size:32px;font-weight:700}.head{font-size:22px;font-weight:700}.body{font-size:18px}
+      .box{fill:#f7f9fc;stroke:#395477;stroke-width:2}.blue{fill:#edf4fb;stroke:#4776a5;stroke-width:2}
+      .warn{fill:#fff1ed;stroke:#ba4b39;stroke-width:2}.safe{fill:#edf8f3;stroke:#37815e;stroke-width:2}
+      .arrow{fill:none;stroke:#435a76;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L0,8 L9,4 z" fill="#435a76"/></marker>
+  </defs>
+  <rect width="1280" height="860" fill="#fff"/>
+  <text x="56" y="60" class="t title">验证设计：先说清楚“未来样品”是谁</text>
+
+  <rect x="390" y="92" width="500" height="78" rx="14" class="blue"/>
+  <text x="640" y="124" text-anchor="middle" class="t head">部署时要预测什么新对象？</text>
+  <text x="640" y="151" text-anchor="middle" class="t body">预测目标决定独立单位与验证方向</text>
+
+  <path d="M640 170 V198 M640 198 H165 V222 M640 198 H480 V222 M640 198 H800 V222 M640 198 H1115 V222" class="arrow"/>
+  <rect x="42" y="222" width="250" height="128" rx="12" class="box"/>
+  <text x="167" y="256" text-anchor="middle" class="t head">同一已知样品</text>
+  <text x="167" y="286" text-anchor="middle" class="t body">未来重复扫描</text>
+  <text x="167" y="316" text-anchor="middle" class="t body">按真实时间/流程留出</text>
+
+  <rect x="355" y="222" width="250" height="128" rx="12" class="box"/>
+  <text x="480" y="256" text-anchor="middle" class="t head">新物理样品</text>
+  <text x="480" y="286" text-anchor="middle" class="t body">颗粒、患者、批次样</text>
+  <text x="480" y="316" text-anchor="middle" class="t body">同一ID的测量整体分组</text>
+
+  <rect x="675" y="222" width="250" height="128" rx="12" class="box"/>
+  <text x="800" y="256" text-anchor="middle" class="t head">未来批次/时间</text>
+  <text x="800" y="286" text-anchor="middle" class="t body">过程监测与新生产批</text>
+  <text x="800" y="316" text-anchor="middle" class="t body">按时间前向/整批留出</text>
+
+  <rect x="990" y="222" width="250" height="128" rx="12" class="box"/>
+  <text x="1115" y="256" text-anchor="middle" class="t head">新仪器/实验室/骨架</text>
+  <text x="1115" y="286" text-anchor="middle" class="t body">域外迁移或新分子系列</text>
+  <text x="1115" y="316" text-anchor="middle" class="t body">按域/结构相似性留出</text>
+
+  <path d="M167 350 V382 H640 M480 350 V382 M800 350 V382 M1115 350 V382 H640 V405" class="arrow"/>
+  <rect x="310" y="405" width="660" height="82" rx="14" class="blue"/>
+  <text x="640" y="439" text-anchor="middle" class="t head">外层留出：估计完整建模流程在目标场景的表现</text>
+  <text x="640" y="468" text-anchor="middle" class="t body">如有足够数据，同时报告域内随机划分与外部/分组验证</text>
+
+  <path d="M640 487 V520 M640 520 H330 V545 M640 520 H950 V545" class="arrow"/>
+  <rect x="90" y="545" width="480" height="150" rx="14" class="safe"/>
+  <text x="330" y="580" text-anchor="middle" class="t head">训练折内部：拟合与选择</text>
+  <text x="330" y="612" text-anchor="middle" class="t body">插补/缩放/基线校正/选波段</text>
+  <text x="330" y="641" text-anchor="middle" class="t body">模型与超参数：内层交叉验证</text>
+  <text x="330" y="670" text-anchor="middle" class="t body">锁定流程后再预测外层留出</text>
+
+  <rect x="710" y="545" width="480" height="150" rx="14" class="warn"/>
+  <text x="950" y="580" text-anchor="middle" class="t head">泄漏路径：验证信息参与建模</text>
+  <text x="950" y="612" text-anchor="middle" class="t body">重复扫描跨越训练集与测试集</text>
+  <text x="950" y="641" text-anchor="middle" class="t body">全数据先选特征/调参数/定阈值</text>
+  <text x="950" y="670" text-anchor="middle" class="t body">反复查看测试集后仍称“测试”</text>
+
+  <rect x="90" y="735" width="1100" height="76" rx="12" class="box"/>
+  <text x="640" y="767" text-anchor="middle" class="t head">最后同时报告：基线、误差/概率校准、分层表现、折间波动与适用域限制</text>
+  <text x="640" y="793" text-anchor="middle" class="t body">分组验证不是自动答案；分组单位要跟部署问题一致，域漂移仍需外部证据</text>
+</svg>
