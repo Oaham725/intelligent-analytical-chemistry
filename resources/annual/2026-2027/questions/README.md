@@ -13,7 +13,17 @@
 
 ### ch01
 
-待本届维护组补充。
+#### 传承题：背景通道响应变化下的双波长校正
+
+- 章节：第1章 AI时代的分析化学：从化学测量到智能测量
+- 题型：计算与结果解释
+- 考查目标：理解双波长校正对背景通道响应系数的依赖，识别校正假设失效导致的定量偏差。
+- 题干：真实浓度为 4.00 mg N/L，第一通道满足 A₁ = 0.10c + B。原校正公式按 A₂ = 0.50B 建立，即 c_corr = (A₁ − 2A₂)/0.10。若实际响应变为 A₂ = 0.30B，且 B = 0.15，继续使用原公式会得到多少？相对误差是多少？若 B 增至 0.25，是否达到 5.00 mg N/L 的教学预警值？
+- 答案要点：B = 0.15 时，A₁ = 0.55，A₂ = 0.045，校正值为 4.60 mg N/L，相对误差为 +15%。B = 0.25 时，A₁ = 0.65，A₂ = 0.075，校正值为 5.00 mg N/L，达到教学预警值。真实浓度始终为 4.00 mg N/L，结果变化来自背景通道响应系数变化和原校正假设失效。校正结果不能直接当作真实浓度。
+- 所需数据或代码链接：
+  - [第1章正文](https://github.com/Chengxidong111/intelligent-analytical-chemistry/blob/g01/ch01-issue-40/docs/ch01.md)
+  - [Python复核代码](https://github.com/Chengxidong111/intelligent-analytical-chemistry/blob/g01/ch01-issue-40/code/ch01.py)
+- 贡献 PR：[PR #65](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/65)
 
 ### ch02
 
