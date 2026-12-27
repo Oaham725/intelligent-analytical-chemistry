@@ -6,7 +6,9 @@ is not a promise of coverage after distribution shift. The spectra are fully
 synthetic and are not measurements of soil or a real Raman instrument.
 
 Run: python 06_conformal_raman_interval_demo.py
-Dependencies: numpy, scikit-learn
+Dependencies: Python >=3.10, numpy >=1.21, scikit-learn >=1.0.
+Reference run: Python 3.10.1, numpy 2.2.6, scikit-learn 1.7.2.
+Install: python -m pip install "numpy>=1.21" "scikit-learn>=1.0"
 """
 
 import numpy as np
@@ -36,6 +38,23 @@ def metrics(model, X, y, half_width):
     return float(np.mean(covered)), float(np.mean(np.abs(y - pred)))
 
 
+def concentration_metrics(model, X, y, half_width, edges):
+    """Diagnostic bins fixed before inspection; include the last upper edge."""
+    edges = np.asarray(edges, dtype=float)
+    if len(edges) < 2 or not np.all(np.diff(edges) > 0):
+        raise ValueError("Concentration edges must be strictly increasing.")
+    if np.any(y < edges[0]) or np.any(y > edges[-1]):
+        raise ValueError("Concentration bins must cover all test targets.")
+    rows = []
+    for i, (low, high) in enumerate(zip(edges[:-1], edges[1:])):
+        mask = (y >= low) & ((y <= high) if i == len(edges) - 2 else (y < high))
+        n = int(mask.sum())
+        if n:
+            coverage, mae = metrics(model, X[mask], y[mask], half_width)
+            rows.append((low, high, n, coverage, mae))
+    return rows
+
+
 def main():
     X_train, y_train = simulate_spectra(320, 0.05, 0.95, seed=11)
     X_cal, y_cal = simulate_spectra(500, 0.05, 0.95, seed=12)
@@ -56,8 +75,24 @@ def main():
     shift_coverage, shift_mae = metrics(model, X_shift, y_shift, half_width)
     print("Synthetic Raman-like regression; nominal marginal coverage: 90%")
     print(f"Conformal half-width learned from calibration set: {half_width:.3f}")
+    print(f"Full interval width (2 * half_width): {2 * half_width:.3f}")
     print(f"IID test: coverage={iid_coverage:.3f}, MAE={iid_mae:.3f}")
     print(f"Shifted concentration domain: coverage={shift_coverage:.3f}, MAE={shift_mae:.3f}")
+    print("\nPredefined concentration bins (synthetic units):")
+    print("domain     concentration       n   coverage     MAE   full-width")
+    for domain, X, y, edges in (
+        ("IID", X_test, y_test, [0.05, 0.35, 0.65, 0.95]),
+        ("shifted", X_shift, y_shift, [1.00, 1.20, 1.40]),
+    ):
+        rows = concentration_metrics(model, X, y, half_width, edges)
+        if sum(row[2] for row in rows) != len(y):
+            raise RuntimeError("Concentration bins lost or duplicated samples.")
+        for low, high, n, coverage, mae in rows:
+            print(f"{domain:<9} {low:.2f} to {high:.2f}  {n:5d}"
+                  f"   {coverage:.3f}    {mae:.3f}      {2 * half_width:.3f}")
+    print("Bins are left-closed/right-open except the last bin is closed.")
+    print("The constant-width method uses the same width in every bin.")
+    print("Bin-wise coverage is diagnostic, not a conditional-coverage guarantee.")
     print("Interpretation: calibration supports the exchangeable test setting;")
     print("the shifted-domain result is diagnostic and has no 90% guarantee.")
     print("These values are synthetic teaching results, not soil-analysis data.")
