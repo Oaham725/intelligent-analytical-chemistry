@@ -45,7 +45,7 @@
   5. 用训练集拟合模型、校准集计算绝对残差的有限样本分位数，再对测试预测值加减该分位数。同分布测试集与校准集近似可交换，覆盖率可接近90%；浓度超出训练/校准域会破坏这一前提，覆盖可能下降。需报告实际覆盖、区间宽度、MAE和分层/域外表现，不把名义覆盖当作漂移保证。
   6. random split估计类似已见骨架附近的插值，scaffold/similarity split更接近未见骨架外推；后者通常更难但不必然对应每种虚拟筛选/合成部署场景。应按目标用途预先选拆分，并说明结构表示、相似性规则和样本量。DataSAIL是可参考的方法，不是跨域化学分析的万能分割器。
 - **代码链接**：[练习05](../../../../code/ch04_exercises/05_grouped_baseline_comparison.py ":ignore")；[练习06](../../../../code/ch04_exercises/06_conformal_raman_interval_demo.py ":ignore")。
-- **贡献 PR**：待本次 PR 创建后回填实际链接。
+- **贡献 PR**：[PR #66：第4章分组验证、基线比较与预测不确定度练习](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/66)。
 - **代码/数据说明**：脚本现场生成固定随机种子的合成矩阵，不下载外部数据；依赖 NumPy 与 scikit-learn。练习05模拟300个独立样品、每样品3次扫描；练习06模拟Raman-like回归和浓度域变化。运行方法见脚本 docstring。题干数字是独立的情境题设，不要求与模拟规模一致。
 - **来源**：Király & Tóth (2025), *Journal of Chemometrics*, 39(4), e70026, DOI: [10.1002/cem.70026](https://doi.org/10.1002/cem.70026)；Camacho (2026), *Journal of Chemometrics*, 40(2), e70110, DOI: [10.1002/cem.70110](https://doi.org/10.1002/cem.70110)；Wiens et al. (2026), *Analytical Chemistry*, 98(1), 309–316, DOI: [10.1021/acs.analchem.5c04616](https://doi.org/10.1021/acs.analchem.5c04616)；Joeres et al. (2025), *Nature Communications*, 16, 3337, DOI: [10.1038/s41467-025-58606-8](https://doi.org/10.1038/s41467-025-58606-8)。
 
