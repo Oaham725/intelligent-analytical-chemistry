@@ -1,38 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<style>.edge{stroke:#89a7c5;stroke-width:4}.node{fill:#eef4fa;stroke:#345a8a;stroke-width:3}.core{fill:#345a8a}.t{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;text-anchor:middle;fill:#18324b;font-size:23px}.ct{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;text-anchor:middle;fill:white;font-weight:700;font-size:27px}</style>
-<line class="edge" x1="800" y1="520" x2="800.0" y2="170.0"/>
-<line class="edge" x1="800" y1="520" x2="1196.0" y2="272.5"/>
-<line class="edge" x1="800" y1="520" x2="1360.0" y2="520.0"/>
-<line class="edge" x1="800" y1="520" x2="1196.0" y2="767.5"/>
-<line class="edge" x1="800" y1="520" x2="800.0" y2="870.0"/>
-<line class="edge" x1="800" y1="520" x2="404.0" y2="767.5"/>
-<line class="edge" x1="800" y1="520" x2="240.0" y2="520.0"/>
-<line class="edge" x1="800" y1="520" x2="404.0" y2="272.5"/>
-<rect class="core" x="520" y="425" width="560" height="190" rx="28"/>
-<text class="ct" x="800" y="520">生物分析、单细胞与多组学测量</text>
-<rect class="node" x="595.0" y="102.0" width="410" height="136" rx="20"/>
-<text class="t" x="800.0" y="153.0">12.1 生物分子的结构、功能与分</text>
-<text class="t" x="800.0" y="187.0">析条件</text>
-<rect class="node" x="991.0" y="204.5" width="410" height="136" rx="20"/>
-<text class="t" x="1196.0" y="255.5">12.2 浓度、标准曲线、内标和复</text>
-<text class="t" x="1196.0" y="289.5">杂基质</text>
-<rect class="node" x="1155.0" y="452.0" width="410" height="136" rx="20"/>
-<text class="t" x="1360.0" y="503.0">12.3 基因组、二代/三代测序与</text>
-<text class="t" x="1360.0" y="537.0">序列信号</text>
-<rect class="node" x="991.0" y="699.5" width="410" height="136" rx="20"/>
-<text class="t" x="1196.0" y="750.5">12.4 纳米孔单分子电流及机器识</text>
-<text class="t" x="1196.0" y="784.5">别</text>
-<rect class="node" x="595.0" y="802.0" width="410" height="136" rx="20"/>
-<text class="t" x="800.0" y="853.0">12.5 蛋白质组、结构生物学与相</text>
-<text class="t" x="800.0" y="887.0">互作用</text>
-<rect class="node" x="199.0" y="699.5" width="410" height="136" rx="20"/>
-<text class="t" x="404.0" y="750.5">12.6 单细胞测量、伪重复与留个</text>
-<text class="t" x="404.0" y="784.5">体外验证</text>
-<rect class="node" x="35.0" y="452.0" width="410" height="136" rx="20"/>
-<text class="t" x="240.0" y="503.0">12.7 多组学潜变量、CCA/P</text>
-<text class="t" x="240.0" y="537.0">LS与证据融合</text>
-<rect class="node" x="199.0" y="204.5" width="410" height="136" rx="20"/>
-<text class="t" x="404.0" y="255.5">12.8 批次效应、参照误差与生物</text>
-<text class="t" x="404.0" y="289.5">解释</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050" role="img" aria-labelledby="map-title map-desc" xml:lang="zh-CN">
+<title id="map-title">第12章　从生物样品到生物学解释</title>
+<desc id="map-desc">先确定样品层级、测量条件和定量方法。三条并列路径分别说明核酸、蛋白质、细胞与组织的测量。多组学整合以 CITE-seq 为例，按细胞配对 RNA 和表面蛋白。验证时检查供体独立性和批次混杂。若分组与批次完全重合，需重新安排测量。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif} .b{font-weight:700}</style>
+<rect x="0" y="0" width="1200" height="1050" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<g id="sample-and-calibration">
+<rect x="14" y="12" width="1070" height="135" rx="17" fill="#173B53" stroke="none" stroke-width="2"/>
+<text x="44" y="67" text-anchor="start" font-size="28" fill="#94E5DA" class="b">12.1　分子状态</text>
+<text x="44" y="111" text-anchor="start" font-size="25" fill="#fff">控制 pH、温度等条件</text>
+<path d="M361 39V120M757 39V120" fill="none" stroke="#57768B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="393" y="66" text-anchor="start" font-size="28" fill="#94E5DA" class="b">12.2　定量分析</text>
+<text x="393" y="111" text-anchor="start" font-size="25" fill="#fff">建立标准曲线，评估基质效应</text>
+<text x="785" y="66" text-anchor="start" font-size="28" fill="#94E5DA" class="b">分组与批次</text>
+<text x="785" y="111" text-anchor="start" font-size="25" fill="#fff">各组样品均衡分批测量</text>
+</g>
+<g id="branches">
+<path d="M549 147V194M185 194V181Q185 171 195 171H903Q913 171 913 181V194" fill="none" stroke="#46677D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(185 204) rotate(90)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+<path transform="translate(549 204) rotate(90)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+<path transform="translate(913 204) rotate(90)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+</g>
+<g id="sequencing">
+<rect x="14" y="207" width="342" height="339" rx="16" fill="#EDF5FE" stroke="#B2D2EB" stroke-width="2"/>
+<text x="185" y="247" text-anchor="middle" font-size="23" fill="#165E9B" class="b">12.3–12.4</text>
+<text x="185" y="290" text-anchor="middle" font-size="32" fill="#165E9B" class="b">测序与单分子检测</text>
+<g transform="translate(135 311)">
+<path d="M10 5.864745084375787V30.135254915624213" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 13.364745084375787V22.635254915624213" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 22.63525491562421V13.364745084375791" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 30.13525491562421V5.864745084375789" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 33V3" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 30.135254915624213V5.864745084375787" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 22.635254915624213V13.364745084375787" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 13.364745084375791V22.63525491562421" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 5.864745084375789V30.13525491562421" fill="none" stroke="#6BA6CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 3 C22 3 28 33 50 33 S78 3 100 3" fill="none" stroke="#165E9B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 33 C22 33 28 3 50 3 S78 33 100 33" fill="none" stroke="#388DC0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="185" y="392" text-anchor="middle" font-size="26" fill="#16354B" class="b">二代、三代测序</text>
+<text x="185" y="428" text-anchor="middle" font-size="24" fill="#385569">读取碱基序列</text>
+<path d="M52 448h266" fill="none" stroke="#B2D2EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185" y="485" text-anchor="middle" font-size="26" fill="#16354B" class="b">纳米孔电流检测</text>
+<text x="185" y="523" text-anchor="middle" font-size="24" fill="#385569">从电流变化识别分子</text>
+</g>
+<g id="proteins">
+<rect x="378" y="207" width="342" height="339" rx="16" fill="#E9F7F3" stroke="#A1D6C9" stroke-width="2"/>
+<text x="549" y="247" text-anchor="middle" font-size="23" fill="#006E64" class="b">12.5</text>
+<text x="549" y="290" text-anchor="middle" font-size="32" fill="#006E64" class="b">蛋白质</text>
+<g transform="translate(499 311)">
+<path d="M3 23C13 0 46 -3 34 20S9 33 20 17S58 2 50 21S32 32 41 20L58 6" fill="none" stroke="#006E64" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 30C69 43 95 21 82 10S52 24 70 28S93 14 97 4" fill="none" stroke="#C36B23" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="549" y="392" text-anchor="middle" font-size="26" fill="#16354B" class="b">质谱分析（DDA / DIA）</text>
+<text x="549" y="428" text-anchor="middle" font-size="24" fill="#385569">鉴定蛋白质并定量</text>
+<path d="M416 448h266" fill="none" stroke="#A1D6C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="549" y="485" text-anchor="middle" font-size="26" fill="#16354B" class="b">AlphaFold 3</text>
+<text x="549" y="523" text-anchor="middle" font-size="24" fill="#385569">预测复合物三维结构</text>
+</g>
+<g id="cells">
+<rect x="742" y="207" width="342" height="339" rx="16" fill="#F4F0FA" stroke="#CEBCE5" stroke-width="2"/>
+<text x="913" y="247" text-anchor="middle" font-size="23" fill="#684198" class="b">12.6</text>
+<text x="913" y="290" text-anchor="middle" font-size="32" fill="#684198" class="b">细胞与组织</text>
+<g transform="translate(863 311)">
+<circle cx="15" cy="20" r="14" fill="#E2D5FA" stroke="#684198" stroke-width="2.5"/>
+<circle cx="13" cy="21" r="5.88" fill="#684198"/>
+<circle cx="50" cy="16" r="17" fill="#E2D5FA" stroke="#684198" stroke-width="2.5"/>
+<circle cx="48" cy="17" r="7.14" fill="#684198"/>
+<circle cx="86" cy="22" r="13" fill="#E2D5FA" stroke="#684198" stroke-width="2.5"/>
+<circle cx="84" cy="23" r="5.46" fill="#684198"/>
+</g>
+<text x="913" y="392" text-anchor="middle" font-size="26" fill="#16354B" class="b">单细胞 RNA 测序</text>
+<text x="913" y="428" text-anchor="middle" font-size="24" fill="#385569">比较细胞间的表达差异</text>
+<path d="M780 448h266" fill="none" stroke="#CEBCE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="913" y="485" text-anchor="middle" font-size="26" fill="#16354B" class="b">空间转录组学</text>
+<text x="913" y="523" text-anchor="middle" font-size="24" fill="#385569">定位基因表达区域</text>
+</g>
+<g id="pairing">
+<path d="M185 548V568Q185 578 195 578H903Q913 578 913 568V548M549 548V605" fill="none" stroke="#46677D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(549 615) rotate(90)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+<rect x="14" y="618" width="1070" height="190" rx="16" fill="#EFF5F9" stroke="#C4D7E4" stroke-width="2"/>
+<text x="40" y="661" text-anchor="start" font-size="28" fill="#16354B" class="b">12.7　多组学整合</text>
+<text x="1056" y="661" text-anchor="end" font-size="24" fill="#385569">将同一对象的不同组学数据配对</text>
+<rect x="38" y="691" width="198" height="92" rx="12" fill="#fff" stroke="#AEC5D6" stroke-width="2"/>
+<text x="137" y="730" text-anchor="middle" font-size="28" fill="#16354B" class="b">CITE-seq</text>
+<text x="137" y="763" text-anchor="middle" font-size="23" fill="#385569">同一细胞</text>
+<path d="M236 737H260V710H285M260 737V764H285" fill="none" stroke="#46677D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(297 710) rotate(0)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+<path transform="translate(297 764) rotate(0)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+<rect x="300" y="688" width="232" height="44" rx="9" fill="#D9EAFE" stroke="none" stroke-width="2"/>
+<rect x="300" y="742" width="232" height="44" rx="9" fill="#D3EEE8" stroke="none" stroke-width="2"/>
+<text x="416" y="718" text-anchor="middle" font-size="24" fill="#165E9B" class="b">RNA 表达量</text>
+<text x="416" y="772" text-anchor="middle" font-size="24" fill="#006E64" class="b">表面蛋白丰度</text>
+<path d="M532 710H565V764H532M565 737H594" fill="none" stroke="#46677D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(605 737) rotate(0)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+<rect x="608" y="691" width="225" height="92" rx="12" fill="#fff" stroke="#AEC5D6" stroke-width="2"/>
+<text x="720" y="730" text-anchor="middle" font-size="27" fill="#16354B" class="b">CCA / PLS</text>
+<text x="720" y="763" text-anchor="middle" font-size="23" fill="#385569">联合分析</text>
+<path d="M833 737H857" fill="none" stroke="#46677D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(869 737) rotate(0)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+<text x="963" y="729" text-anchor="middle" font-size="26" fill="#16354B" class="b">跨组学</text>
+<text x="963" y="765" text-anchor="middle" font-size="26" fill="#16354B" class="b">关联模式</text>
+</g>
+<g id="validation">
+<path d="M549 809V836" fill="none" stroke="#46677D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(549 846) rotate(90)" fill="#46677D" d="M0 0L-15 -8V8Z"/>
+<rect x="14" y="849" width="1070" height="186" rx="16" fill="#EDF7F3" stroke="#A6D4C9" stroke-width="2"/>
+<text x="41" y="895" text-anchor="start" font-size="28" fill="#006E64" class="b">12.8　结果验证</text>
+<text x="1056" y="895" text-anchor="end" font-size="24" fill="#006E64">观察到的差异来自生物变化还是测量条件？</text>
+<path d="M41 918H1056M548 938V1017" fill="none" stroke="#B8DCD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="43" y="960" text-anchor="start" font-size="26" fill="#16354B" class="b">训练集与测试集有共同供体吗？</text>
+<text x="43" y="1004" text-anchor="start" font-size="23" fill="#385569">预测新个体时，留出测试供体的全部细胞</text>
+<text x="581" y="960" text-anchor="start" font-size="26" fill="#16354B" class="b">分组与批次能否区分？</text>
+<text x="581" y="1004" text-anchor="start" font-size="23" fill="#385569">检查同一批次中是否既有病例又有对照</text>
+</g>
+<g id="batch-feedback">
+<path d="M1086 947H1135Q1153 947 1153 929V99Q1153 81 1135 81H1098" fill="none" stroke="#AE4B16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<path transform="translate(1085 81) rotate(180)" fill="#AE4B16" d="M0 0L-15 -8V8Z"/>
+<rect x="1100" y="308" width="98" height="438" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<g transform="translate(1145 519)">
+<text x="0" y="-168" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">完</text>
+<text x="0" y="-137" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">全</text>
+<text x="0" y="-106" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">混</text>
+<text x="0" y="-75" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">杂</text>
+<text x="0" y="-44" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">时</text>
+<text x="0" y="-2" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">调</text>
+<text x="0" y="29" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">整</text>
+<text x="0" y="60" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">排</text>
+<text x="0" y="91" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">样</text>
+<text x="0" y="122" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">并</text>
+<text x="0" y="153" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">补</text>
+<text x="0" y="184" text-anchor="middle" font-size="24" fill="#AE4B16" class="b">测</text>
+</g>
+</g>
 </svg>

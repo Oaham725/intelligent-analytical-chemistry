@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 254" role="img" aria-labelledby="title desc">
+<title id="title">同一份模拟数据，两种五折验证方式</title>
+<desc id="desc">按细胞随机划分时平均相关系数为 0.57，按供体整组留出时为 0.14。</desc>
+<rect width="880" height="254" fill="#f7fafc" rx="14"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#18354b" font-size="18">
+<text x="24" y="36" font-weight="bold">测试集相关系数 r</text>
+<text x="245" y="36" fill="#486173">每个点代表一折，短竖线表示五折均值</text>
+<text x="804" y="36" text-anchor="middle" font-weight="bold">平均 r</text>
+<path d="M244 61V202" stroke="#cedce5"/><text x="244" y="232" text-anchor="middle">0.0</text>
+<path d="M340 61V202" stroke="#cedce5"/><text x="340" y="232" text-anchor="middle">0.2</text>
+<path d="M436 61V202" stroke="#cedce5"/><text x="436" y="232" text-anchor="middle">0.4</text>
+<path d="M532 61V202" stroke="#cedce5"/><text x="532" y="232" text-anchor="middle">0.6</text>
+<path d="M628 61V202" stroke="#cedce5"/><text x="628" y="232" text-anchor="middle">0.8</text>
+<path d="M724 61V202" stroke="#cedce5"/><text x="724" y="232" text-anchor="middle">1.0</text>
+<text x="24" y="92" font-weight="bold">按细胞随机划分</text><text x="24" y="116" fill="#486173" font-size="16">每人留出 8 个细胞</text><path d="M244 95h480" stroke="#ccdae4"/><path d="M516.64 65v60" stroke="#1862a7" stroke-width="3"/><text x="804" y="104" fill="#1862a7" font-weight="bold" font-size="27" text-anchor="middle">0.57</text>
+<circle cx="521.42" cy="71" r="5.8" fill="#1862a7" stroke="white"><title>第 1 折：0.58</title></circle>
+<circle cx="522.27" cy="83" r="5.8" fill="#1862a7" stroke="white"><title>第 2 折：0.58</title></circle>
+<circle cx="497.93" cy="95" r="5.8" fill="#1862a7" stroke="white"><title>第 3 折：0.53</title></circle>
+<circle cx="519.56" cy="107" r="5.8" fill="#1862a7" stroke="white"><title>第 4 折：0.57</title></circle>
+<circle cx="522.01" cy="119" r="5.8" fill="#1862a7" stroke="white"><title>第 5 折：0.58</title></circle>
+<text x="24" y="165" font-weight="bold">按供体整组留出</text><text x="24" y="189" fill="#486173" font-size="16">留出 20 名供体</text><path d="M244 168h480" stroke="#ccdae4"/><path d="M313.41 138v60" stroke="#00796d" stroke-width="3"/><text x="804" y="177" fill="#00796d" font-weight="bold" font-size="27" text-anchor="middle">0.14</text>
+<circle cx="319.75" cy="144" r="5.8" fill="#00796d" stroke="white"><title>第 1 折：0.16</title></circle>
+<circle cx="336.07" cy="156" r="5.8" fill="#00796d" stroke="white"><title>第 2 折：0.19</title></circle>
+<circle cx="303.79" cy="168" r="5.8" fill="#00796d" stroke="white"><title>第 3 折：0.12</title></circle>
+<circle cx="317.34" cy="180" r="5.8" fill="#00796d" stroke="white"><title>第 4 折：0.15</title></circle>
+<circle cx="290.09" cy="192" r="5.8" fill="#00796d" stroke="white"><title>第 5 折：0.10</title></circle>
+</g></svg>
