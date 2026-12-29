@@ -1,0 +1,9 @@
+﻿split,model,seeds_with_both_groups,seeds_low_similarity_worse,mean_MAE_low,mean_MAE_other
+random,descriptor_rf,30,29,0.728833,0.478527
+random,descriptor_ridge,30,23,0.892675,0.739861
+random,morgan_rf,30,28,1.13552,0.864041
+random,morgan_ridge,30,30,1.26586,0.866397
+scaffold,descriptor_rf,30,22,0.762071,0.605082
+scaffold,descriptor_ridge,30,14,0.868247,0.833845
+scaffold,morgan_rf,30,18,1.31592,1.31977
+scaffold,morgan_ridge,30,20,1.26217,1.22567

@@ -1,0 +1,73 @@
+Loaded 1128 rows, 1117 identities, 269 scaffold groups
+Finished seed=42, split=random, train=901, test=227, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=42, split=scaffold, train=1009, test=119, large groups in test=none
+Finished seed=43, split=random, train=903, test=225, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=43, split=scaffold, train=685, test=443, large groups in test=['ACYCLIC']
+Finished seed=44, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=44, split=scaffold, train=1048, test=80, large groups in test=none
+Finished seed=45, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=45, split=scaffold, train=1032, test=96, large groups in test=none
+Finished seed=46, split=random, train=898, test=230, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=46, split=scaffold, train=793, test=335, large groups in test=['c1ccccc1']
+Finished seed=47, split=random, train=904, test=224, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=47, split=scaffold, train=732, test=396, large groups in test=['ACYCLIC']
+Finished seed=48, split=random, train=901, test=227, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=48, split=scaffold, train=1019, test=109, large groups in test=none
+Finished seed=49, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=49, split=scaffold, train=803, test=325, large groups in test=['c1ccccc1']
+Finished seed=50, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=50, split=scaffold, train=1037, test=91, large groups in test=none
+Finished seed=51, split=random, train=898, test=230, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=51, split=scaffold, train=681, test=447, large groups in test=['ACYCLIC']
+Finished seed=52, split=random, train=903, test=225, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=52, split=scaffold, train=698, test=430, large groups in test=['ACYCLIC']
+Finished seed=53, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=53, split=scaffold, train=705, test=423, large groups in test=['ACYCLIC']
+Finished seed=54, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=54, split=scaffold, train=1032, test=96, large groups in test=none
+Finished seed=55, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=55, split=scaffold, train=1032, test=96, large groups in test=none
+Finished seed=56, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=56, split=scaffold, train=964, test=164, large groups in test=none
+Finished seed=57, split=random, train=903, test=225, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=57, split=scaffold, train=956, test=172, large groups in test=none
+Finished seed=58, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=58, split=scaffold, train=705, test=423, large groups in test=['ACYCLIC']
+Finished seed=59, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=59, split=scaffold, train=693, test=435, large groups in test=['ACYCLIC']
+Finished seed=60, split=random, train=903, test=225, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=60, split=scaffold, train=673, test=455, large groups in test=['ACYCLIC']
+Finished seed=61, split=random, train=904, test=224, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=61, split=scaffold, train=992, test=136, large groups in test=none
+Finished seed=62, split=random, train=900, test=228, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=62, split=scaffold, train=1048, test=80, large groups in test=none
+Finished seed=63, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=63, split=scaffold, train=1016, test=112, large groups in test=none
+Finished seed=64, split=random, train=903, test=225, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=64, split=scaffold, train=1034, test=94, large groups in test=none
+Finished seed=65, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=65, split=scaffold, train=1004, test=124, large groups in test=none
+Finished seed=66, split=random, train=902, test=226, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=66, split=scaffold, train=1030, test=98, large groups in test=none
+Finished seed=67, split=random, train=903, test=225, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=67, split=scaffold, train=1027, test=101, large groups in test=none
+Finished seed=68, split=random, train=900, test=228, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=68, split=scaffold, train=1042, test=86, large groups in test=none
+Finished seed=69, split=random, train=903, test=225, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=69, split=scaffold, train=1001, test=127, large groups in test=none
+Finished seed=70, split=random, train=900, test=228, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=70, split=scaffold, train=1030, test=98, large groups in test=none
+Finished seed=71, split=random, train=901, test=227, large groups in test=['ACYCLIC', 'c1ccccc1']
+Finished seed=71, split=scaffold, train=1018, test=110, large groups in test=none
+   split            model  n_repeats  RMSE_mean  RMSE_std  MAE_mean  MAE_std  R2_mean  R2_std  n_test_min  n_test_max
+  random    descriptor_rf         30      0.689     0.047     0.498    0.026    0.889   0.014         224         230
+  random descriptor_ridge         30      0.969     0.055     0.752    0.039    0.781   0.024         224         230
+  random             mean         30      2.077     0.074     1.641    0.064   -0.004   0.005         224         230
+  random        morgan_rf         30      1.186     0.068     0.885    0.040    0.672   0.031         224         230
+  random     morgan_ridge         30      1.178     0.070     0.897    0.043    0.676   0.034         224         230
+scaffold    descriptor_rf         30      0.837     0.120     0.632    0.107    0.826   0.048          80         455
+scaffold descriptor_ridge         30      1.062     0.107     0.834    0.082    0.715   0.081          80         455
+scaffold             mean         30      2.238     0.388     1.805    0.342   -0.203   0.196          80         455
+scaffold        morgan_rf         30      1.698     0.332     1.358    0.301    0.258   0.351          80         455
+scaffold     morgan_ridge         30      1.558     0.229     1.256    0.209    0.392   0.186          80         455
+Results: resources/annual/2026-2027/results/ch06/esol

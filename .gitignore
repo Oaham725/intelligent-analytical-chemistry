@@ -1,0 +1,22 @@
+# 第 6 章本地运行及交接材料
+/.venv-ch06/
+/local-ch06/
+/提交说明.md
+/提交用文字/
+/变更说明.md
+/验收_ci.txt
+/code/__pycache__/
+/code/ch06_exercises/__pycache__/
+/resources/annual/2026-2027/results/ch06/esol/calculated_conformers.sdf
+/resources/annual/2026-2027/results/ch06/esol/conformer_diagnostics.csv
+/resources/annual/2026-2027/results/ch06/esol/duplicate_identities.csv
+/resources/annual/2026-2027/results/ch06/esol/failure_samples.csv
+/resources/annual/2026-2027/results/ch06/esol/fingerprint_aliases_2048.csv
+/resources/annual/2026-2027/results/ch06/esol/fingerprint_aliases_64.csv
+/resources/annual/2026-2027/results/ch06/esol/fingerprint_collisions.csv
+/resources/annual/2026-2027/results/ch06/esol/graph_examples.json
+/resources/annual/2026-2027/results/ch06/esol/isomer_pairs.csv
+/resources/annual/2026-2027/results/ch06/esol/molecules.csv
+/resources/annual/2026-2027/results/ch06/esol/predictions.csv
+/resources/annual/2026-2027/results/ch06/esol/rejected_rows.csv
+/resources/annual/2026-2027/results/ch06/esol/test_membership.csv

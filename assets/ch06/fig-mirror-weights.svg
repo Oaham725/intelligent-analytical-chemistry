@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-label="左：一对镜像分子的距离矩阵相同，带符号体积相反。右：两个构象的布居比随自由能差指数增长">
+<title>左：一对镜像分子的距离矩阵相同，带符号体积相反。右：两个构象的布居比随自由能差指数增长</title>
+<defs><style>.t{font-family:-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;fill:#172033}.h{font-size:30px;font-weight:700}.n{font-size:21px;font-weight:650}.s{font-size:17px}.m{font-size:15px;fill:#52606d}.k{font-size:17px;font-weight:650}.b{fill:#f7fafc;stroke:#315b7d;stroke-width:2}.g{fill:#f1f8f6;stroke:#22a06b;stroke-width:2}.w{fill:#fff6ef;stroke:#eb6834;stroke-width:1.5}.a{stroke:#315b7d;stroke-width:2.5;fill:none;marker-end:url(#m)}.d{stroke:#315b7d;stroke-width:2;fill:none;stroke-dasharray:6 5}.bond{stroke:#172033;stroke-width:2.5;fill:none}</style><marker id="m" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b7d"/></marker></defs>
+<rect width="1200" height="590" fill="#fff"/>
+<text x="40" y="48" class="t h" text-anchor="start">三维表示的两个提醒：距离看不见镜像；构象权重对能量误差很敏感</text>
+<path d="M190 230 L190 138" class="bond"/>
+<path d="M190 230 L94 284" class="bond"/>
+<path d="M190 230 L286 284" class="bond"/>
+<path d="M190 230 L204 316" class="bond" stroke-dasharray="5 4"/>
+<circle cx="190" cy="230" r="22" fill="#fff" stroke="#172033" stroke-width="2"/>
+<text x="190" y="236" class="t s" text-anchor="middle">C</text>
+<circle cx="190" cy="138" r="26" fill="#f7fafc" stroke="#315b7d" stroke-width="2"/>
+<text x="190" y="144" class="t m" text-anchor="middle">OH</text>
+<circle cx="94" cy="284" r="26" fill="#f7fafc" stroke="#315b7d" stroke-width="2"/>
+<text x="94" y="290" class="t m" text-anchor="middle">CH₃</text>
+<circle cx="286" cy="284" r="26" fill="#f7fafc" stroke="#315b7d" stroke-width="2"/>
+<text x="286" y="290" class="t m" text-anchor="middle">C₂H₅</text>
+<circle cx="204" cy="316" r="26" fill="#f7fafc" stroke="#315b7d" stroke-width="2"/>
+<text x="204" y="322" class="t m" text-anchor="middle">H</text>
+<path d="M470 230 L470 138" class="bond"/>
+<path d="M470 230 L566 284" class="bond"/>
+<path d="M470 230 L374 284" class="bond"/>
+<path d="M470 230 L456 316" class="bond" stroke-dasharray="5 4"/>
+<circle cx="470" cy="230" r="22" fill="#fff" stroke="#172033" stroke-width="2"/>
+<text x="470" y="236" class="t s" text-anchor="middle">C</text>
+<circle cx="470" cy="138" r="26" fill="#f7fafc" stroke="#315b7d" stroke-width="2"/>
+<text x="470" y="144" class="t m" text-anchor="middle">OH</text>
+<circle cx="566" cy="284" r="26" fill="#f7fafc" stroke="#315b7d" stroke-width="2"/>
+<text x="566" y="290" class="t m" text-anchor="middle">CH₃</text>
+<circle cx="374" cy="284" r="26" fill="#f7fafc" stroke="#315b7d" stroke-width="2"/>
+<text x="374" y="290" class="t m" text-anchor="middle">C₂H₅</text>
+<circle cx="456" cy="316" r="26" fill="#f7fafc" stroke="#315b7d" stroke-width="2"/>
+<text x="456" y="322" class="t m" text-anchor="middle">H</text>
+<path d="M330 110 L330 350" class="d"/>
+<text x="330" y="100" class="t m" text-anchor="middle">镜面</text>
+<text x="190" y="380" class="t n" text-anchor="middle">(R)-2-丁醇</text>
+<text x="470" y="380" class="t n" text-anchor="middle">(S)-2-丁醇</text>
+<rect x="44" y="410" width="572" height="150" rx="14" class="w"/>
+<text x="64" y="446" class="t s" text-anchor="start">对应镜像构象的原子间距离完全相同（最大差 0 Å）</text>
+<text x="64" y="478" class="t s" text-anchor="start">按固定邻居次序计算的带符号混合积：</text>
+<text x="64" y="510" class="t s" text-anchor="start">−2.04 Å³ 和 +2.04 Å³，只差一个符号</text>
+<text x="64" y="542" class="t k" text-anchor="start">只输入距离的模型分不开这两个分子</text>
+<text x="690" y="100" class="t k" text-anchor="start">两个构象的布居比 = exp(ΔG / RT)，298 K</text>
+<path d="M700 360 L1140 360" stroke="#52606d" stroke-width="1.5"/>
+<path d="M720 360 L720 356.0 Q720 352.0 724 352.0 L772 352.0 Q776 352.0 776 356.0 L776 360 Z" fill="#2a78d6"/>
+<text x="748" y="342" class="t k" text-anchor="middle">1</text>
+<text x="748" y="386" class="t s" text-anchor="middle">0</text>
+<path d="M824 360 L824 345.4 Q824 341.4 828 341.4 L876 341.4 Q880 341.4 880 345.4 L880 360 Z" fill="#2a78d6"/>
+<text x="852" y="331.36" class="t k" text-anchor="middle">2.33</text>
+<text x="852" y="386" class="t s" text-anchor="middle">0.5</text>
+<path d="M928 360 L928 320.7 Q928 316.7 932 316.7 L980 316.7 Q984 316.7 984 320.7 L984 360 Z" fill="#2a78d6"/>
+<text x="956" y="306.72" class="t k" text-anchor="middle">5.41</text>
+<text x="956" y="386" class="t s" text-anchor="middle">1.0</text>
+<path d="M1032 360 L1032 129.6 Q1032 125.6 1036 125.6 L1084 125.6 Q1088 125.6 1088 129.6 L1088 360 Z" fill="#2a78d6"/>
+<text x="1060" y="115.6" class="t k" text-anchor="middle">29.3</text>
+<text x="1060" y="386" class="t s" text-anchor="middle">2.0</text>
+<text x="920" y="416" class="t m" text-anchor="middle">两个构象的自由能差 ΔG / (kcal·mol⁻¹)</text>
+<rect x="676" y="440" width="480" height="120" rx="14" class="w"/>
+<text x="696" y="476" class="t s" text-anchor="start">能量算错 1 kcal/mol，布居比就错 5.4 倍。</text>
+<text x="696" y="508" class="t s" text-anchor="start">用构象加权的描述符之前，先确认</text>
+<text x="696" y="540" class="t s" text-anchor="start">能量方法的误差比构象间的能量差小。</text>
+</svg>
