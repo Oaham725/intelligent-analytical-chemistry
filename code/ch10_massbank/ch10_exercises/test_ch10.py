@@ -25,6 +25,24 @@ class TestCh10(unittest.TestCase):
     def test_no_double_matching(self):
         score,pairs=m.cosine_sparse([(90.9,1),(91.1,1)],[(91,1)],.3)
         self.assertEqual(len(pairs),1);self.assertLessEqual(score,1)
+    def test_competing_peaks_greedy_can_miss_maximum_cosine(self):
+        query = [(100.00, 1), (100.25, 1)]
+        reference = [(100.20, 1), (100.50, 1)]
+        tolerance = 0.3
+        score, pairs = m.cosine_sparse(query, reference, tolerance)
+        self.assertEqual([(p['query_mz'], p['reference_mz']) for p in pairs],
+                         [(100.25, 100.20)])
+        self.assertAlmostEqual(pairs[0]['mass_error_da'], 0.05)
+        self.assertGreater(abs(query[0][0] - reference[1][0]), tolerance)
+        self.assertAlmostEqual(score, 0.5)
+
+        # Pair in ascending m/z order instead. Both full-spectrum norms are sqrt(2).
+        alternative = list(zip(query, reference))
+        for (q, _), (r, _) in alternative:
+            self.assertLessEqual(abs(q - r), tolerance)
+        other_score = sum(qi * ri for (_, qi), (_, ri) in alternative) / 2
+        self.assertAlmostEqual(other_score, 1.0)
+        self.assertGreater(other_score, score)
     def test_invalid_intensity(self):
         with self.assertRaises(ValueError):m.clean_peaks([(91,-1)])
     def test_known_affine_drift_recovery(self):
