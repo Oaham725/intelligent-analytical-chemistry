@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "seed": 20261016,
+  "replicates_per_compound": 10,
+  "noise_sigma_grid": [
+    0.0,
+    0.05,
+    0.15,
+    0.3
+  ],
+  "missing_fraction_grid": [
+    0.0,
+    0.1,
+    0.3,
+    0.5
+  ],
+  "threshold_cosine_grid": [
+    0.8,
+    0.9,
+    0.95,
+    0.99,
+    0.999
+  ],
+  "threshold_ri_window_grid": [
+    5.0,
+    10.0,
+    20.0,
+    40.0
+  ],
+  "threshold_noise_sigma": 0.15,
+  "threshold_missing_fraction": 0.1,
+  "pairing_policy": "Same compound/repeat uses the same shuffled deletion order and Gaussian draws across all sigma/missing settings.",
+  "primary_rules": {
+    "mz_tolerance_da": 0.3,
+    "minimum_cosine": 0.8,
+    "ri_window": 20.0,
+    "cosine_weight": 0.5,
+    "ri_weight": 0.5,
+    "ambiguity_gap": 0.03
+  },
+  "selection_policy": "No optimized threshold is selected; original defaults are retained.",
+  "boundary": "All query spectra derive from the reference records; RI values and perturbations are teaching simulations. No independent real-sample accuracy is estimated."
+}

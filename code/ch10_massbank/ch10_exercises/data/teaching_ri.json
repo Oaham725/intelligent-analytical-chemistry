@@ -1,0 +1,18 @@
+{
+  "origin": "本文件所有RI均为教学模拟，不来自原始谱记录；假设同一非极性柱/相同方法，仅演示规则。",
+  "reference_ri": {
+    "ethylbenzene": 860.0,
+    "o-xylene": 900.0,
+    "m-xylene": 880.0,
+    "p-xylene": 878.0
+  },
+  "unknown_ri": {
+    "Q1_clean_o": 900.0,
+    "Q2_attenuated_p": 878.0,
+    "Q3_isomer_ambiguity": 879.0,
+    "Q4_missing_ri": null,
+    "Q5_ri_conflict": 1040.0,
+    "Q6_outside_library": 950.0,
+    "Q7_zero": 878.0
+  }
+}

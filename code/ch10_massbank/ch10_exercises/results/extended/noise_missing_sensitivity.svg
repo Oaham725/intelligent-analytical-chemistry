@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;fill:#203044} .small{font-size:15px}.label{font-size:18px}.title{font-size:25px;font-weight:700}</style>
+<rect width="1280" height="800" fill="#f7fafc"/>
+<text x="44" y="44" class="title">噪声与缺峰敏感性：保留全部结果，包括失败</text>
+<text x="44" y="76" class="small">每格70个派生查询：7种×10固定种子；不保护基峰；默认规则保持原样</text>
+<text x="65" y="120" class="label">来源保留：暂定回到来源标签 / 70</text>
+<text x="175" y="157" class="small">缺0%</text>
+<text x="277" y="157" class="small">缺10%</text>
+<text x="379" y="157" class="small">缺30%</text>
+<text x="481" y="157" class="small">缺50%</text>
+<text x="50" y="227" class="small">σ=0</text>
+<rect x="163" y="175" width="96" height="96" fill="rgb(80,149,246)"/>
+<text x="195" y="229" class="label">70</text>
+<rect x="265" y="175" width="96" height="96" fill="rgb(89,154,246)"/>
+<text x="297" y="229" class="label">66</text>
+<rect x="367" y="175" width="96" height="96" fill="rgb(114,170,246)"/>
+<text x="399" y="229" class="label">55</text>
+<rect x="469" y="175" width="96" height="96" fill="rgb(160,199,246)"/>
+<text x="501" y="229" class="label">35</text>
+<text x="50" y="329" class="small">σ=0.05</text>
+<rect x="163" y="277" width="96" height="96" fill="rgb(80,149,246)"/>
+<text x="195" y="331" class="label">70</text>
+<rect x="265" y="277" width="96" height="96" fill="rgb(89,154,246)"/>
+<text x="297" y="331" class="label">66</text>
+<rect x="367" y="277" width="96" height="96" fill="rgb(114,170,246)"/>
+<text x="399" y="331" class="label">55</text>
+<rect x="469" y="277" width="96" height="96" fill="rgb(160,199,246)"/>
+<text x="501" y="331" class="label">35</text>
+<text x="50" y="431" class="small">σ=0.15</text>
+<rect x="163" y="379" width="96" height="96" fill="rgb(80,149,246)"/>
+<text x="195" y="433" class="label">70</text>
+<rect x="265" y="379" width="96" height="96" fill="rgb(89,154,246)"/>
+<text x="297" y="433" class="label">66</text>
+<rect x="367" y="379" width="96" height="96" fill="rgb(114,170,246)"/>
+<text x="399" y="433" class="label">55</text>
+<rect x="469" y="379" width="96" height="96" fill="rgb(160,199,246)"/>
+<text x="501" y="433" class="label">35</text>
+<text x="50" y="533" class="small">σ=0.3</text>
+<rect x="163" y="481" width="96" height="96" fill="rgb(82,150,246)"/>
+<text x="195" y="535" class="label">69</text>
+<rect x="265" y="481" width="96" height="96" fill="rgb(91,156,246)"/>
+<text x="297" y="535" class="label">65</text>
+<rect x="367" y="481" width="96" height="96" fill="rgb(116,171,246)"/>
+<text x="399" y="535" class="label">54</text>
+<rect x="469" y="481" width="96" height="96" fill="rgb(160,199,246)"/>
+<text x="501" y="535" class="label">35</text>
+<text x="690" y="120" class="label">来源移除：错误接纳库外物 / 70</text>
+<text x="800" y="157" class="small">缺0%</text>
+<text x="902" y="157" class="small">缺10%</text>
+<text x="1004" y="157" class="small">缺30%</text>
+<text x="1106" y="157" class="small">缺50%</text>
+<text x="675" y="227" class="small">σ=0</text>
+<rect x="788" y="175" width="96" height="96" fill="rgb(248,193,180)"/>
+<text x="820" y="229" class="label">40</text>
+<rect x="890" y="175" width="96" height="96" fill="rgb(248,196,183)"/>
+<text x="922" y="229" class="label">38</text>
+<rect x="992" y="175" width="96" height="96" fill="rgb(248,202,190)"/>
+<text x="1024" y="229" class="label">33</text>
+<rect x="1094" y="175" width="96" height="96" fill="rgb(248,216,206)"/>
+<text x="1126" y="229" class="label">22</text>
+<text x="675" y="329" class="small">σ=0.05</text>
+<rect x="788" y="277" width="96" height="96" fill="rgb(248,193,180)"/>
+<text x="820" y="331" class="label">40</text>
+<rect x="890" y="277" width="96" height="96" fill="rgb(248,196,183)"/>
+<text x="922" y="331" class="label">38</text>
+<rect x="992" y="277" width="96" height="96" fill="rgb(248,202,190)"/>
+<text x="1024" y="331" class="label">33</text>
+<rect x="1094" y="277" width="96" height="96" fill="rgb(248,216,206)"/>
+<text x="1126" y="331" class="label">22</text>
+<text x="675" y="431" class="small">σ=0.15</text>
+<rect x="788" y="379" width="96" height="96" fill="rgb(248,193,180)"/>
+<text x="820" y="433" class="label">40</text>
+<rect x="890" y="379" width="96" height="96" fill="rgb(248,196,183)"/>
+<text x="922" y="433" class="label">38</text>
+<rect x="992" y="379" width="96" height="96" fill="rgb(248,202,190)"/>
+<text x="1024" y="433" class="label">33</text>
+<rect x="1094" y="379" width="96" height="96" fill="rgb(248,216,206)"/>
+<text x="1126" y="433" class="label">22</text>
+<text x="675" y="533" class="small">σ=0.3</text>
+<rect x="788" y="481" width="96" height="96" fill="rgb(248,194,182)"/>
+<text x="820" y="535" class="label">39</text>
+<rect x="890" y="481" width="96" height="96" fill="rgb(248,197,185)"/>
+<text x="922" y="535" class="label">37</text>
+<rect x="992" y="481" width="96" height="96" fill="rgb(248,203,192)"/>
+<text x="1024" y="535" class="label">32</text>
+<rect x="1094" y="481" width="96" height="96" fill="rgb(248,216,206)"/>
+<text x="1126" y="535" class="label">22</text>
+<text x="45" y="650" class="small">噪声：剩余峰I × max(0, 1 + N(0, σ²))；缺峰：均匀随机删除round(n×比例)个峰。</text>
+<text x="45" y="683" class="small">同源查询回查不是独立识别性能；开集错误接纳的下降也可能来自有效信号丢失。</text>
+<text x="45" y="716" class="small">完整逐查询结果、歧义/拒识数量及阈值网格见CSV；未根据这些结果重选默认阈值。</text>
+</svg>

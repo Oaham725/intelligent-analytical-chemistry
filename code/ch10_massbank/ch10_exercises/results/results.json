@@ -1,0 +1,588 @@
+{
+  "data_boundary": "Only four public MassBank reference EI spectra are experimental. Queries, RT, RI, errors and stress cases are simulated; not independent validation.",
+  "rules": {
+    "mz_tolerance_da": 0.3,
+    "minimum_cosine": 0.8,
+    "ri_window": 20.0,
+    "cosine_weight": 0.5,
+    "ri_weight": 0.5,
+    "ambiguity_gap": 0.03
+  },
+  "results": [
+    {
+      "query_id": "Q1_clean_o",
+      "baseline_forced_top1": "o-xylene",
+      "baseline_top3": [
+        "o-xylene",
+        "m-xylene",
+        "p-xylene"
+      ],
+      "fused_order": [
+        "o-xylene",
+        "m-xylene"
+      ],
+      "status": "tentative_candidate",
+      "selected": "o-xylene",
+      "reason_zh": "规则支持暂定候选；仍需同条件标准品等确认",
+      "evidence": [
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.9999999999999999,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": 900.0,
+          "delta_ri": 0.0,
+          "ri_score": 1.0,
+          "fused_score": 1.0,
+          "eligible": true
+        },
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.9919262053193615,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 880.0,
+          "query_ri": 900.0,
+          "delta_ri": 20.0,
+          "ri_score": 0.0,
+          "fused_score": 0.49596310265968074,
+          "eligible": true
+        },
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.9848705854093164,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": 900.0,
+          "delta_ri": 22.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4924352927046582,
+          "eligible": false
+        },
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.944733462242429,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 860.0,
+          "query_ri": 900.0,
+          "delta_ri": 40.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4723667311212145,
+          "eligible": false
+        }
+      ],
+      "source_label": "o-xylene",
+      "data_origin": "teaching simulation: 公开邻二甲苯谱平移+0.04 Da；RI900为模拟"
+    },
+    {
+      "query_id": "Q2_attenuated_p",
+      "baseline_forced_top1": "m-xylene",
+      "baseline_top3": [
+        "m-xylene",
+        "p-xylene",
+        "o-xylene"
+      ],
+      "fused_order": [
+        "p-xylene",
+        "m-xylene",
+        "ethylbenzene"
+      ],
+      "status": "tentative_candidate",
+      "selected": "p-xylene",
+      "reason_zh": "规则支持暂定候选；仍需同条件标准品等确认",
+      "evidence": [
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.9991669822380591,
+          "matched_peak_count": 23,
+          "cosine_defined": true,
+          "reference_ri": 880.0,
+          "query_ri": 878.0,
+          "delta_ri": 2.0,
+          "ri_score": 0.9,
+          "fused_score": 0.9495834911190295,
+          "eligible": true
+        },
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.9970501565915751,
+          "matched_peak_count": 23,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": 878.0,
+          "delta_ri": 0.0,
+          "ri_score": 1.0,
+          "fused_score": 0.9985250782957875,
+          "eligible": true
+        },
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.9938326397641808,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": 878.0,
+          "delta_ri": 22.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4969163198820904,
+          "eligible": false
+        },
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.9161856509930325,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 860.0,
+          "query_ri": 878.0,
+          "delta_ri": 18.0,
+          "ri_score": 0.09999999999999998,
+          "fused_score": 0.5080928254965162,
+          "eligible": true
+        }
+      ],
+      "source_label": "p-xylene",
+      "data_origin": "teaching simulation: 公开对二甲苯谱m/z105和106分别乘0.75和0.85；加0.04 Da；RI878模拟"
+    },
+    {
+      "query_id": "Q3_isomer_ambiguity",
+      "baseline_forced_top1": "p-xylene",
+      "baseline_top3": [
+        "p-xylene",
+        "m-xylene",
+        "o-xylene"
+      ],
+      "fused_order": [
+        "p-xylene",
+        "m-xylene",
+        "ethylbenzene"
+      ],
+      "status": "ambiguous",
+      "selected": null,
+      "reason_zh": "前两位融合分差小于0.03：保留异构体歧义",
+      "evidence": [
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.9999999999999996,
+          "matched_peak_count": 23,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": 879.0,
+          "delta_ri": 1.0,
+          "ri_score": 0.95,
+          "fused_score": 0.9749999999999998,
+          "eligible": true
+        },
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.997863927178879,
+          "matched_peak_count": 23,
+          "cosine_defined": true,
+          "reference_ri": 880.0,
+          "query_ri": 879.0,
+          "delta_ri": 1.0,
+          "ri_score": 0.95,
+          "fused_score": 0.9739319635894395,
+          "eligible": true
+        },
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.9848705854093164,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": 879.0,
+          "delta_ri": 21.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4924352927046582,
+          "eligible": false
+        },
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.8870771868730255,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 860.0,
+          "query_ri": 879.0,
+          "delta_ri": 19.0,
+          "ri_score": 0.050000000000000044,
+          "fused_score": 0.4685385934365128,
+          "eligible": true
+        }
+      ],
+      "source_label": "p-xylene",
+      "data_origin": "teaching simulation: 公开对二甲苯谱平移+0.04 Da；RI879模拟；特意处于间/对RI中间"
+    },
+    {
+      "query_id": "Q4_missing_ri",
+      "baseline_forced_top1": "p-xylene",
+      "baseline_top3": [
+        "p-xylene",
+        "m-xylene",
+        "o-xylene"
+      ],
+      "fused_order": [],
+      "status": "candidate_only_missing_ri",
+      "selected": null,
+      "reason_zh": "缺少RI：只报告谱图候选",
+      "evidence": [
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.9999999999999996,
+          "matched_peak_count": 23,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": null,
+          "delta_ri": null,
+          "ri_score": null,
+          "fused_score": null,
+          "eligible": false
+        },
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.997863927178879,
+          "matched_peak_count": 23,
+          "cosine_defined": true,
+          "reference_ri": 880.0,
+          "query_ri": null,
+          "delta_ri": null,
+          "ri_score": null,
+          "fused_score": null,
+          "eligible": false
+        },
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.9848705854093164,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": null,
+          "delta_ri": null,
+          "ri_score": null,
+          "fused_score": null,
+          "eligible": false
+        },
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.8870771868730255,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 860.0,
+          "query_ri": null,
+          "delta_ri": null,
+          "ri_score": null,
+          "fused_score": null,
+          "eligible": false
+        }
+      ],
+      "source_label": "p-xylene",
+      "data_origin": "teaching simulation: 公开对二甲苯谱平移+0.04 Da；RI故意缺失"
+    },
+    {
+      "query_id": "Q5_ri_conflict",
+      "baseline_forced_top1": "o-xylene",
+      "baseline_top3": [
+        "o-xylene",
+        "m-xylene",
+        "p-xylene"
+      ],
+      "fused_order": [],
+      "status": "reject_ri_conflict",
+      "selected": null,
+      "reason_zh": "可用谱图候选均与RI窗口冲突",
+      "evidence": [
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.9999999999999999,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": 1040.0,
+          "delta_ri": 140.0,
+          "ri_score": 0.0,
+          "fused_score": 0.49999999999999994,
+          "eligible": false
+        },
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.9919262053193615,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 880.0,
+          "query_ri": 1040.0,
+          "delta_ri": 160.0,
+          "ri_score": 0.0,
+          "fused_score": 0.49596310265968074,
+          "eligible": false
+        },
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.9848705854093164,
+          "matched_peak_count": 22,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": 1040.0,
+          "delta_ri": 162.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4924352927046582,
+          "eligible": false
+        },
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.944733462242429,
+          "matched_peak_count": 17,
+          "cosine_defined": true,
+          "reference_ri": 860.0,
+          "query_ri": 1040.0,
+          "delta_ri": 180.0,
+          "ri_score": 0.0,
+          "fused_score": 0.4723667311212145,
+          "eligible": false
+        }
+      ],
+      "source_label": "o-xylene",
+      "data_origin": "teaching simulation: 公开邻二甲苯谱平移+0.04 Da；RI1040为故意冲突的模拟值"
+    },
+    {
+      "query_id": "Q6_outside_library",
+      "baseline_forced_top1": "ethylbenzene",
+      "baseline_top3": [
+        "ethylbenzene",
+        "m-xylene",
+        "o-xylene"
+      ],
+      "fused_order": [],
+      "status": "reject_low_similarity",
+      "selected": null,
+      "reason_zh": "最高余弦低于教学阈值",
+      "evidence": [
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.0,
+          "matched_peak_count": 0,
+          "cosine_defined": true,
+          "reference_ri": 860.0,
+          "query_ri": 950.0,
+          "delta_ri": 90.0,
+          "ri_score": 0.0,
+          "fused_score": 0.0,
+          "eligible": false
+        },
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.0,
+          "matched_peak_count": 0,
+          "cosine_defined": true,
+          "reference_ri": 880.0,
+          "query_ri": 950.0,
+          "delta_ri": 70.0,
+          "ri_score": 0.0,
+          "fused_score": 0.0,
+          "eligible": false
+        },
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.0,
+          "matched_peak_count": 0,
+          "cosine_defined": true,
+          "reference_ri": 900.0,
+          "query_ri": 950.0,
+          "delta_ri": 50.0,
+          "ri_score": 0.0,
+          "fused_score": 0.0,
+          "eligible": false
+        },
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.0,
+          "matched_peak_count": 0,
+          "cosine_defined": true,
+          "reference_ri": 878.0,
+          "query_ri": 950.0,
+          "delta_ri": 72.0,
+          "ri_score": 0.0,
+          "fused_score": 0.0,
+          "eligible": false
+        }
+      ],
+      "source_label": "outside_library",
+      "data_origin": "teaching simulation: 完全手工构造的无重叠峰向量；不对应任何指定真实化合物"
+    },
+    {
+      "query_id": "Q7_zero",
+      "baseline_forced_top1": "ethylbenzene",
+      "baseline_top3": [
+        "ethylbenzene",
+        "m-xylene",
+        "o-xylene"
+      ],
+      "fused_order": [],
+      "status": "reject_no_signal",
+      "selected": null,
+      "reason_zh": "零谱：无有效信号",
+      "evidence": [
+        {
+          "candidate": "ethylbenzene",
+          "name_zh": "乙苯",
+          "cosine": 0.0,
+          "matched_peak_count": 0,
+          "cosine_defined": false,
+          "reference_ri": 860.0,
+          "query_ri": 878.0,
+          "delta_ri": 18.0,
+          "ri_score": 0.09999999999999998,
+          "fused_score": 0.04999999999999999,
+          "eligible": false
+        },
+        {
+          "candidate": "m-xylene",
+          "name_zh": "间二甲苯",
+          "cosine": 0.0,
+          "matched_peak_count": 0,
+          "cosine_defined": false,
+          "reference_ri": 880.0,
+          "query_ri": 878.0,
+          "delta_ri": 2.0,
+          "ri_score": 0.9,
+          "fused_score": 0.45,
+          "eligible": false
+        },
+        {
+          "candidate": "o-xylene",
+          "name_zh": "邻二甲苯",
+          "cosine": 0.0,
+          "matched_peak_count": 0,
+          "cosine_defined": false,
+          "reference_ri": 900.0,
+          "query_ri": 878.0,
+          "delta_ri": 22.0,
+          "ri_score": 0.0,
+          "fused_score": 0.0,
+          "eligible": false
+        },
+        {
+          "candidate": "p-xylene",
+          "name_zh": "对二甲苯",
+          "cosine": 0.0,
+          "matched_peak_count": 0,
+          "cosine_defined": false,
+          "reference_ri": 878.0,
+          "query_ri": 878.0,
+          "delta_ri": 0.0,
+          "ri_score": 1.0,
+          "fused_score": 0.5,
+          "eligible": false
+        }
+      ],
+      "source_label": null,
+      "data_origin": "teaching simulation: 完全手工构造零谱，用于拒识边界检查"
+    }
+  ],
+  "rt_alignment": {
+    "origin": "所有RT、内标、检查点均为教学模拟。检查点未用于拟合，但来自同一人工漂移模型；不构成外部验证。",
+    "generating_model": "observed_min = 1.025 * reference_min + 0.18 + specified error",
+    "correction_model": {
+      "a": 0.9760853608322956,
+      "b": -0.18057031348084074,
+      "equation": "reference_hat = a * observed + b"
+    },
+    "calibration": [
+      {
+        "standard": "IS1",
+        "reference_min": 4.0,
+        "observed_min": 4.284999999999999,
+        "corrected_min": 4.001955457685545,
+        "before_residual_min": 0.28499999999999925,
+        "after_residual_min": 0.00195545768554517
+      },
+      {
+        "standard": "IS2",
+        "reference_min": 8.0,
+        "observed_min": 8.376,
+        "corrected_min": 7.995120668850467,
+        "before_residual_min": 0.37599999999999945,
+        "after_residual_min": -0.004879331149533428
+      },
+      {
+        "standard": "IS3",
+        "reference_min": 12.0,
+        "observed_min": 12.482999999999999,
+        "corrected_min": 12.003903245788704,
+        "before_residual_min": 0.48299999999999876,
+        "after_residual_min": 0.003903245788704268
+      },
+      {
+        "standard": "IS4",
+        "reference_min": 16.0,
+        "observed_min": 16.575999999999997,
+        "corrected_min": 15.999020627675288,
+        "before_residual_min": 0.575999999999997,
+        "after_residual_min": -0.0009793723247124575
+      }
+    ],
+    "holdout_simulated_checkpoints": [
+      {
+        "standard": "CHECK1",
+        "reference_min": 5.0,
+        "observed_min": 5.3069999999999995,
+        "corrected_min": 4.999514696456151,
+        "before_residual_min": 0.3069999999999995,
+        "after_residual_min": -0.00048530354384901386
+      },
+      {
+        "standard": "CHECK2",
+        "reference_min": 9.0,
+        "observed_min": 9.402,
+        "corrected_min": 8.996584249064401,
+        "before_residual_min": 0.40199999999999925,
+        "after_residual_min": -0.0034157509355985383
+      },
+      {
+        "standard": "CHECK3",
+        "reference_min": 14.0,
+        "observed_min": 14.533999999999997,
+        "corrected_min": 14.00585432085574,
+        "before_residual_min": 0.5339999999999971,
+        "after_residual_min": 0.005854320855739559
+      }
+    ],
+    "anchor_rmse_before_min": 0.4437527464703724,
+    "anchor_rmse_after_min": 0.0033100674111041593,
+    "check_rmse_before_min": 0.4246602563618734,
+    "check_rmse_after_min": 0.0039232616815460175,
+    "linear_ri_example": {
+      "origin": "独立教学示例，不是上述查询的实测RI",
+      "n": 8,
+      "t_n_min": 6,
+      "t_next_min": 10,
+      "t_unknown_min": 9.12,
+      "ri": 877.9999999999999
+    }
+  }
+}

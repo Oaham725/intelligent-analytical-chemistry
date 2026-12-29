@@ -1,0 +1,15 @@
+﻿query_id,source_compound,mode,library_size,excluded_compound,source_present_in_library,sigma,missing_fraction,repeat,remaining_peak_count,top_cosine_candidate,top_cosine,selected_candidate,status,outcome,leading_fused_candidate,leading_fused_score,fused_margin,qualified_candidate_count,reason_zh
+ethylbenzene_s0_d0_r0,ethylbenzene,closed_set,7,,True,0.0,0.0,0,17,ethylbenzene,1.0,ethylbenzene,tentative_candidate,source_label_returned,ethylbenzene,1.0,0.5064614065634873,3,规则支持暂定候选；仍需同条件标准品等确认
+ethylbenzene_s0_d0_r0,ethylbenzene,open_set,6,ethylbenzene,False,0.0,0.0,0,17,o-xylene,0.944733462242429,p-xylene,tentative_candidate,false_accept_outside_library,p-xylene,0.49353859343651274,0.03812023836071843,2,规则支持暂定候选；仍需同条件标准品等确认
+o-xylene_s0_d0_r0,o-xylene,closed_set,7,,True,0.0,0.0,0,22,o-xylene,0.9999999999999999,o-xylene,tentative_candidate,source_label_returned,o-xylene,1.0,0.5040368973403193,2,规则支持暂定候选；仍需同条件标准品等确认
+o-xylene_s0_d0_r0,o-xylene,open_set,6,o-xylene,False,0.0,0.0,0,22,m-xylene,0.9919262053193615,m-xylene,tentative_candidate,false_accept_outside_library,m-xylene,0.49596310265968074,,1,规则支持暂定候选；仍需同条件标准品等确认
+m-xylene_s0_d0_r0,m-xylene,closed_set,7,,True,0.0,0.0,0,23,m-xylene,0.9999999999999999,m-xylene,tentative_candidate,source_label_returned,m-xylene,1.0,0.05106803641056046,4,规则支持暂定候选；仍需同条件标准品等确认
+m-xylene_s0_d0_r0,m-xylene,open_set,6,m-xylene,False,0.0,0.0,0,23,p-xylene,0.997863927178879,p-xylene,tentative_candidate,false_accept_outside_library,p-xylene,0.9489319635894395,0.4529688609297588,3,规则支持暂定候选；仍需同条件标准品等确认
+p-xylene_s0_d0_r0,p-xylene,closed_set,7,,True,0.0,0.0,0,23,p-xylene,0.9999999999999996,p-xylene,tentative_candidate,source_label_returned,p-xylene,0.9999999999999998,0.051068036410560236,3,规则支持暂定候选；仍需同条件标准品等确认
+p-xylene_s0_d0_r0,p-xylene,open_set,6,p-xylene,False,0.0,0.0,0,23,m-xylene,0.997863927178879,m-xylene,tentative_candidate,false_accept_outside_library,m-xylene,0.9489319635894395,0.4553933701529268,2,规则支持暂定候选；仍需同条件标准品等确认
+benzene_s0_d0_r0,benzene,closed_set,7,,True,0.0,0.0,0,17,benzene,1.0,benzene,tentative_candidate,source_label_returned,benzene,1.0,,1,规则支持暂定候选；仍需同条件标准品等确认
+benzene_s0_d0_r0,benzene,open_set,6,benzene,False,0.0,0.0,0,17,o-xylene,0.12235475511089007,,reject_low_similarity,rejected,,,,0,最高余弦低于教学阈值
+toluene_s0_d0_r0,toluene,closed_set,7,,True,0.0,0.0,0,20,toluene,1.0,toluene,tentative_candidate,source_label_returned,toluene,1.0,,1,规则支持暂定候选；仍需同条件标准品等确认
+toluene_s0_d0_r0,toluene,open_set,6,toluene,False,0.0,0.0,0,20,ethylbenzene,0.8084706787116256,,reject_ri_conflict,rejected,,,,0,可用谱图候选均与RI窗口冲突
+cumene_s0_d0_r0,cumene,closed_set,7,,True,0.0,0.0,0,29,cumene,0.9999999999999997,cumene,tentative_candidate,source_label_returned,cumene,0.9999999999999998,,1,规则支持暂定候选；仍需同条件标准品等确认
+cumene_s0_d0_r0,cumene,open_set,6,cumene,False,0.0,0.0,0,29,p-xylene,0.33006596982997083,,reject_low_similarity,rejected,,,,0,最高余弦低于教学阈值

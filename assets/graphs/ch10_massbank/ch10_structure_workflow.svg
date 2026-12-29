@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1350" viewBox="0 0 1500 1350" role="img" aria-labelledby="title desc">
+<title id="title">第十章结构判断流程图</title><desc id="desc">峰质量合格后完成谱库检索与保留信息比较，遇到条件不可比、差异不足和矛盾时停止确证并提出补测。</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#173B57"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:"PingFang SC","Heiti SC","Arial Unicode MS",sans-serif;fill:#173B57} .title{font-size:43px;font-weight:700}.head{font-size:30px;font-weight:700}.body{font-size:25px}.small{font-size:22px}.center{text-anchor:middle}.line{fill:none;stroke:#173B57;stroke-width:4;marker-end:url(#arrow)}</style>
+<text x="60" y="72" class="title">未知GC-MS峰的结构判断流程</text>
+<text x="60" y="117" class="small">流程中的阈值必须有来源或明确标为教学设定  条件不满足时保留不确定性</text>
+<rect x="75" y="165" width="850" height="125" rx="16" fill="#EAF2F8" stroke="#9DB4C5" stroke-width="2"/>
+<text x="97" y="208" class="head">检查原始数据</text>
+<text x="97" y="251" class="body">空白 峰纯度 共洗脱 仪器条件与样品身份</text>
+<rect x="75" y="335" width="850" height="125" rx="16" fill="#EAF2F8" stroke="#9DB4C5" stroke-width="2"/>
+<text x="97" y="378" class="head">生成并报告候选</text>
+<text x="97" y="421" class="body">质谱检索  记录m/z容差  相似度  Top-k与谱库版本</text>
+<rect x="75" y="505" width="850" height="145" rx="16" fill="#EAF6F4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="97" y="548" class="head">核对保留信息的可比性</text>
+<text x="97" y="591" class="body">跨运行时按需做RT对齐，再核对RI条件</text>
+<text x="97" y="628" class="body">不把另一固定相或不明程序的RI直接用于排除候选</text>
+<rect x="75" y="695" width="850" height="145" rx="16" fill="#EAF6F4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="97" y="738" class="head">整理候选证据矩阵</text>
+<text x="97" y="781" class="body">融合MS和RI，补可用NMR IR或其他独立证据</text>
+<text x="97" y="818" class="body">记录每条证据的支持 冲突与缺失，查看候选分数差</text>
+<rect x="75" y="885" width="850" height="145" rx="16" fill="#EAF2F8" stroke="#9DB4C5" stroke-width="2"/>
+<text x="97" y="928" class="head">判断证据是否足以区分候选</text>
+<text x="97" y="971" class="body">可区分时报告优先候选及依据</text>
+<text x="97" y="1008" class="body">必要时标准物同条件比对，按任务要求完成确证</text>
+<rect x="75" y="1075" width="850" height="145" rx="16" fill="#EAF2F8" stroke="#9DB4C5" stroke-width="2"/>
+<text x="97" y="1118" class="head">形成可追溯结论</text>
+<text x="97" y="1161" class="body">保存参数 数据来源 版本 失败样本与下一步建议</text>
+<text x="97" y="1198" class="body">结论等级与测量证据一致</text>
+<path class="line" d="M500 290 L500 325"/>
+<path class="line" d="M500 460 L500 495"/>
+<path class="line" d="M500 650 L500 685"/>
+<path class="line" d="M500 840 L500 875"/>
+<path class="line" d="M500 1030 L500 1065"/>
+<rect x="1030" y="165" width="405" height="190" rx="16" fill="#FFF3E4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="1052" y="208" class="head">不满足质量要求</text>
+<text x="1052" y="251" class="body">回查原始数据</text>
+<text x="1052" y="288" class="body">改进分离或重复测量</text>
+<text x="1052" y="325" class="body">先不进行身份确证</text>
+<rect x="1030" y="505" width="405" height="190" rx="16" fill="#FFF3E4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="1052" y="548" class="head">保留条件不可比</text>
+<text x="1052" y="591" class="body">仅作辅助线索</text>
+<text x="1052" y="628" class="body">补标准物或同条件RI</text>
+<text x="1052" y="665" class="body">不使用强制排除</text>
+<rect x="1030" y="885" width="405" height="235" rx="16" fill="#FFF3E4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="1052" y="928" class="head">候选接近或证据冲突</text>
+<text x="1052" y="971" class="body">保留多个候选或拒识</text>
+<text x="1052" y="1008" class="body">提出最有区分力补测</text>
+<text x="1052" y="1045" class="body">区分真实测量与模拟</text>
+<text x="1052" y="1082" class="body">库外不等于不存在</text>
+<path class="line" d="M925 225 L1020 225"/>
+<path class="line" d="M925 575 L1020 575"/>
+<path class="line" d="M925 960 L1020 960"/>
+<text x="75" y="1300" class="small">说明 本流程为教学与报告框架，不替代具体标准规定的身份确证程序。</text>
+</svg>

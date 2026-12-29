@@ -1,0 +1,5 @@
+# Preserve the byte-level SHA-256 values of the original MassBank records.
+**/raw/*.txt -text
+*.csv text eol=lf
+*.svg text eol=lf
+*.html text eol=lf

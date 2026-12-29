@@ -1,0 +1,28 @@
+交付核对日期 2026-10-17
+运行方式 解压后从材料包根目录运行
+Python 3.12.14
+
+test_ambiguity_missing_and_conflict (__main__.TestCh10.test_ambiguity_missing_and_conflict) ... ok
+test_deliberate_stress_ranking_change (__main__.TestCh10.test_deliberate_stress_ranking_change) ... ok
+test_identical_and_zero (__main__.TestCh10.test_identical_and_zero) ... ok
+test_invalid_intensity (__main__.TestCh10.test_invalid_intensity) ... ok
+test_known_affine_drift_recovery (__main__.TestCh10.test_known_affine_drift_recovery) ... ok
+test_mz_tolerance_and_unmatched_norm (__main__.TestCh10.test_mz_tolerance_and_unmatched_norm) ... ok
+test_no_double_matching (__main__.TestCh10.test_no_double_matching) ... ok
+test_outside_library_and_zero (__main__.TestCh10.test_outside_library_and_zero) ... ok
+test_real_record_integrity (__main__.TestCh10.test_real_record_integrity) ... ok
+test_ri_formula_and_outside_bracket (__main__.TestCh10.test_ri_formula_and_outside_bracket) ... ok
+test_simulated_checkpoint_improvement (__main__.TestCh10.test_simulated_checkpoint_improvement) ... ok
+test_deleting_all_peaks_rejects_no_signal (__main__.TestExtendedCase.test_deleting_all_peaks_rejects_no_signal) ... ok
+test_exclusion_is_by_compound_not_record (__main__.TestExtendedCase.test_exclusion_is_by_compound_not_record) ... ok
+test_extended_sources_are_70ev_and_have_expected_peaks (__main__.TestExtendedCase.test_extended_sources_are_70ev_and_have_expected_peaks) ... ok
+test_leave_one_out_keeps_similarity_failure_visible (__main__.TestExtendedCase.test_leave_one_out_keeps_similarity_failure_visible) ... ok
+test_mixture_conditioning_numerical_example (__main__.TestExtendedCase.test_mixture_conditioning_numerical_example) ... ok
+test_orthogonal_ri_can_reject_toluene_lookalike (__main__.TestExtendedCase.test_orthogonal_ri_can_reject_toluene_lookalike) ... ok
+test_queries_are_reproducible_and_deletions_nested (__main__.TestExtendedCase.test_queries_are_reproducible_and_deletions_nested) ... ok
+test_sensitivity_rules_do_not_mutate_defaults (__main__.TestExtendedCase.test_sensitivity_rules_do_not_mutate_defaults) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.003s
+
+OK

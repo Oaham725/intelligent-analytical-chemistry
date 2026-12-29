@@ -1,0 +1,14 @@
+CH10教学案例运行成功
+Python标准库实现；随机数未使用；输入及输出可复现。
+数据边界：4条MassBank真实参考EI谱；全部查询、RT、RI为模拟；不能计算真实鉴定性能。
+规则：{"mz_tolerance_da": 0.3, "minimum_cosine": 0.8, "ri_window": 20.0, "cosine_weight": 0.5, "ri_weight": 0.5, "ambiguity_gap": 0.03}
+Q1_clean_o: baseline=o-xylene; fused=o-xylene; status=tentative_candidate
+Q2_attenuated_p: baseline=m-xylene; fused=p-xylene; status=tentative_candidate
+Q3_isomer_ambiguity: baseline=p-xylene; fused=None; status=ambiguous
+Q4_missing_ri: baseline=p-xylene; fused=None; status=candidate_only_missing_ri
+Q5_ri_conflict: baseline=o-xylene; fused=None; status=reject_ri_conflict
+Q6_outside_library: baseline=ethylbenzene; fused=None; status=reject_low_similarity
+Q7_zero: baseline=ethylbenzene; fused=None; status=reject_no_signal
+RT fitted correction a=0.976085360832, b=-0.180570313481
+RT simulated checkpoint RMSE: 0.424660256 min -> 0.003923262 min
+数据许可：MassBank原始记录 CC BY-NC-SA；保留作者和来源。

@@ -1,0 +1,2 @@
+# Python >= 3.10. All analysis and native SVG output use only the standard library.
+# No third-party packages are required.

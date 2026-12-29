@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1030" viewBox="0 0 1600 1030" role="img" aria-labelledby="title desc">
+<title id="title">第十章基础知识图解</title><desc id="desc">同一未知峰的分离与质谱信息形成多个候选，再用保留与互补谱学证据缩小范围，并区分候选排序和身份确证。</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#173B57"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:"PingFang SC","Heiti SC","Arial Unicode MS",sans-serif;fill:#173B57} .title{font-size:43px;font-weight:700}.head{font-size:30px;font-weight:700}.body{font-size:25px}.small{font-size:22px}.center{text-anchor:middle}.line{fill:none;stroke:#173B57;stroke-width:4;marker-end:url(#arrow)}</style>
+<text x="70" y="78" class="title">从测量对象到可检验的结构候选</text>
+<text x="70" y="122" class="body">核心关系  互补证据缩小候选集合  高匹配分本身不保证唯一结构</text>
+<rect x="70" y="175" width="440" height="220" rx="16" fill="#EAF2F8" stroke="#9DB4C5" stroke-width="2"/>
+<text x="92" y="218" class="head">1 分离产生可解释的峰</text>
+<text x="92" y="261" class="body">输入 样品与GC或LC测量条件</text>
+<text x="92" y="298" class="body">输出 保留时间与峰轮廓</text>
+<text x="92" y="335" class="body">检查 空白 峰纯度与共洗脱</text>
+<rect x="600" y="175" width="440" height="220" rx="16" fill="#EAF2F8" stroke="#9DB4C5" stroke-width="2"/>
+<text x="622" y="218" class="head">2 谱图形成候选集合</text>
+<text x="622" y="261" class="body">输入 m/z与相对强度</text>
+<text x="622" y="298" class="body">方法 谱库检索或正向谱图预测</text>
+<text x="622" y="335" class="body">输出 Top-k候选与匹配分</text>
+<rect x="1130" y="175" width="400" height="220" rx="16" fill="#FFF3E4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="1152" y="218" class="head">3 多候选仍可能共存</text>
+<text x="1152" y="261" class="body">异构体可能共享碎片</text>
+<text x="1152" y="298" class="body">库中可能缺少真实化合物</text>
+<text x="1152" y="335" class="body">分数是规则量而非后验概率</text>
+<path class="line" d="M510 285 L590 285"/>
+<path class="line" d="M1040 285 L1120 285"/>
+<rect x="70" y="490" width="440" height="232" rx="16" fill="#EAF6F4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="92" y="533" class="head">保留信息约束</text>
+<text x="92" y="576" class="body">RT对齐  校正跨运行时间漂移</text>
+<text x="92" y="613" class="body">RI比较  核对固定相与程序条件</text>
+<text x="92" y="650" class="body">ΔRI  样品RI与候选RI之差</text>
+<text x="92" y="687" class="body">边界 条件不一致时避免硬筛</text>
+<rect x="600" y="490" width="440" height="232" rx="16" fill="#EAF6F4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="622" y="533" class="head">互补结构约束</text>
+<text x="622" y="576" class="body">MS 分子离子 碎片与同位素</text>
+<text x="622" y="613" class="body">NMR 化学环境 积分与连接</text>
+<text x="622" y="650" class="body">IR 官能团振动特征</text>
+<text x="622" y="687" class="body">缺失证据写明未测</text>
+<rect x="1130" y="490" width="400" height="232" rx="16" fill="#EAF6F4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="1152" y="533" class="head">证据矩阵与冲突检查</text>
+<text x="1152" y="576" class="body">行 候选化合物</text>
+<text x="1152" y="613" class="body">列 实测证据与来源条件</text>
+<text x="1152" y="650" class="body">记录 支持 冲突 缺失</text>
+<text x="1152" y="687" class="body">输出 下一步最有区分力测量</text>
+<path class="line" d="M1330 395 L1330 480"/>
+<path class="line" d="M510 605 L590 605"/>
+<path class="line" d="M1040 605 L1120 605"/>
+<rect x="70" y="815" width="650" height="145" rx="16" fill="#EAF2F8" stroke="#9DB4C5" stroke-width="2"/>
+<text x="92" y="858" class="head">证据支持候选排序</text>
+<text x="92" y="901" class="body">列出保留候选 分数差与已知限制</text>
+<text x="92" y="938" class="body">证据接近时保留多个候选，避免强制命名</text>
+<rect x="850" y="815" width="680" height="145" rx="16" fill="#FFF3E4" stroke="#9DB4C5" stroke-width="2"/>
+<text x="872" y="858" class="head">确证或拒绝输出</text>
+<text x="872" y="901" class="body">按任务所需等级，以标准物和互补测量核验</text>
+<text x="872" y="938" class="body">冲突未解除或库外时，报告尚不能确认</text>
+<path class="line" d="M1330 722 L1330 775 L1180 775 L1180 805"/>
+<path class="line" d="M1250 775 L395 775 L395 805"/>
+</svg>

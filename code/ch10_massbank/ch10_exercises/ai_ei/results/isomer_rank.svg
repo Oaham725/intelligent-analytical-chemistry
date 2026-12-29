@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1230 824" width="1230" height="824">
+<title>四种异构体的预测谱检索</title>
+<desc>每行同一实测查询，左列模型三种二甲苯始终同分，右列模型唯一命中一条。</desc>
+<rect width="1230" height="824" fill="white"/>
+<g font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">
+<text x="32" y="48" fill="#193148" font-size="32" text-anchor="start" font-weight="700">同一张实测谱，哪一个结构排在第一？</text>
+<text x="32" y="88" fill="#193148" font-size="21" text-anchor="start" font-weight="400">每格为余弦相似度，颜色越深越接近 1。橙框标示记录中的结构，圆点标示本行最高分（含并列）。</text>
+<text x="32" y="188" fill="#193148" font-size="20" text-anchor="start" font-weight="700">实测查询</text>
+<text x="235" y="144" fill="#193148" font-size="24" text-anchor="start" font-weight="700">A    只统计碳原子类型</text>
+<text x="292" y="188" fill="#193148" font-size="18" text-anchor="middle" font-weight="400">乙苯</text>
+<text x="408" y="188" fill="#193148" font-size="18" text-anchor="middle" font-weight="400">邻二甲苯</text>
+<text x="524" y="188" fill="#193148" font-size="18" text-anchor="middle" font-weight="400">间二甲苯</text>
+<text x="640" y="188" fill="#193148" font-size="18" text-anchor="middle" font-weight="400">对二甲苯</text>
+<text x="32" y="242" fill="#193148" font-size="19" text-anchor="start" font-weight="400">JP000961</text>
+<text x="140" y="242" fill="#425a70" font-size="17" text-anchor="start" font-weight="400">乙苯</text>
+<rect x="235" y="208" width="111" height="53" rx="3" fill="#538291"/>
+<rect x="237" y="210" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="295" y="242" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.686</text>
+<rect x="351" y="208" width="111" height="53" rx="3" fill="#467889"/>
+<circle cx="366" cy="234" r="4.5" fill="#fff"/>
+<text x="411" y="242" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.741</text>
+<rect x="467" y="208" width="111" height="53" rx="3" fill="#467889"/>
+<circle cx="482" cy="234" r="4.5" fill="#fff"/>
+<text x="527" y="242" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.741</text>
+<rect x="583" y="208" width="111" height="53" rx="3" fill="#467889"/>
+<circle cx="598" cy="234" r="4.5" fill="#fff"/>
+<text x="643" y="242" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.741</text>
+<text x="32" y="300" fill="#193148" font-size="19" text-anchor="start" font-weight="400">JP001672</text>
+<text x="140" y="300" fill="#425a70" font-size="17" text-anchor="start" font-weight="400">乙苯</text>
+<rect x="235" y="266" width="111" height="53" rx="3" fill="#3d7183"/>
+<rect x="237" y="268" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="295" y="300" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.779</text>
+<rect x="351" y="266" width="111" height="53" rx="3" fill="#30677a"/>
+<circle cx="366" cy="292" r="4.5" fill="#fff"/>
+<text x="411" y="300" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.837</text>
+<rect x="467" y="266" width="111" height="53" rx="3" fill="#30677a"/>
+<circle cx="482" cy="292" r="4.5" fill="#fff"/>
+<text x="527" y="300" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.837</text>
+<rect x="583" y="266" width="111" height="53" rx="3" fill="#30677a"/>
+<circle cx="598" cy="292" r="4.5" fill="#fff"/>
+<text x="643" y="300" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.837</text>
+<text x="32" y="367" fill="#193148" font-size="19" text-anchor="start" font-weight="400">JP000207</text>
+<text x="140" y="367" fill="#425a70" font-size="17" text-anchor="start" font-weight="400">邻二甲苯</text>
+<rect x="235" y="333" width="111" height="53" rx="3" fill="#30687b"/>
+<text x="295" y="367" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.833</text>
+<rect x="351" y="333" width="111" height="53" rx="3" fill="#245f73"/>
+<rect x="353" y="335" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<circle cx="366" cy="359" r="4.5" fill="#fff"/>
+<text x="411" y="367" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.884</text>
+<rect x="467" y="333" width="111" height="53" rx="3" fill="#245f73"/>
+<circle cx="482" cy="359" r="4.5" fill="#fff"/>
+<text x="527" y="367" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.884</text>
+<rect x="583" y="333" width="111" height="53" rx="3" fill="#245f73"/>
+<circle cx="598" cy="359" r="4.5" fill="#fff"/>
+<text x="643" y="367" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.884</text>
+<text x="32" y="425" fill="#193148" font-size="19" text-anchor="start" font-weight="400">JP001533</text>
+<text x="140" y="425" fill="#425a70" font-size="17" text-anchor="start" font-weight="400">邻二甲苯</text>
+<rect x="235" y="391" width="111" height="53" rx="3" fill="#94b2bc"/>
+<circle cx="250" cy="417" r="4.5" fill="#102c41"/>
+<text x="295" y="425" fill="#102c41" font-size="21" text-anchor="middle" font-weight="600">0.409</text>
+<rect x="351" y="391" width="111" height="53" rx="3" fill="#98b4be"/>
+<rect x="353" y="393" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="411" y="425" fill="#102c41" font-size="21" text-anchor="middle" font-weight="600">0.396</text>
+<rect x="467" y="391" width="111" height="53" rx="3" fill="#98b4be"/>
+<text x="527" y="425" fill="#102c41" font-size="21" text-anchor="middle" font-weight="600">0.396</text>
+<rect x="583" y="391" width="111" height="53" rx="3" fill="#98b4be"/>
+<text x="643" y="425" fill="#102c41" font-size="21" text-anchor="middle" font-weight="600">0.396</text>
+<text x="32" y="492" fill="#193148" font-size="19" text-anchor="start" font-weight="400">JP000208</text>
+<text x="140" y="492" fill="#425a70" font-size="17" text-anchor="start" font-weight="400">间二甲苯</text>
+<rect x="235" y="458" width="111" height="53" rx="3" fill="#2d6679"/>
+<text x="295" y="492" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.846</text>
+<rect x="351" y="458" width="111" height="53" rx="3" fill="#1f5b70"/>
+<circle cx="366" cy="484" r="4.5" fill="#fff"/>
+<text x="411" y="492" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.906</text>
+<rect x="467" y="458" width="111" height="53" rx="3" fill="#1f5b70"/>
+<rect x="469" y="460" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<circle cx="482" cy="484" r="4.5" fill="#fff"/>
+<text x="527" y="492" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.906</text>
+<rect x="583" y="458" width="111" height="53" rx="3" fill="#1f5b70"/>
+<circle cx="598" cy="484" r="4.5" fill="#fff"/>
+<text x="643" y="492" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.906</text>
+<text x="32" y="550" fill="#193148" font-size="19" text-anchor="start" font-weight="400">JP001534</text>
+<text x="140" y="550" fill="#425a70" font-size="17" text-anchor="start" font-weight="400">间二甲苯</text>
+<rect x="235" y="516" width="111" height="53" rx="3" fill="#276175"/>
+<text x="295" y="550" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.873</text>
+<rect x="351" y="516" width="111" height="53" rx="3" fill="#1a586c"/>
+<circle cx="366" cy="542" r="4.5" fill="#fff"/>
+<text x="411" y="550" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.927</text>
+<rect x="467" y="516" width="111" height="53" rx="3" fill="#1a586c"/>
+<rect x="469" y="518" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<circle cx="482" cy="542" r="4.5" fill="#fff"/>
+<text x="527" y="550" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.927</text>
+<rect x="583" y="516" width="111" height="53" rx="3" fill="#1a586c"/>
+<circle cx="598" cy="542" r="4.5" fill="#fff"/>
+<text x="643" y="550" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.927</text>
+<text x="32" y="617" fill="#193148" font-size="19" text-anchor="start" font-weight="400">JP000209</text>
+<text x="140" y="617" fill="#425a70" font-size="17" text-anchor="start" font-weight="400">对二甲苯</text>
+<rect x="235" y="583" width="111" height="53" rx="3" fill="#2a6376"/>
+<text x="295" y="617" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.861</text>
+<rect x="351" y="583" width="111" height="53" rx="3" fill="#1c596d"/>
+<circle cx="366" cy="609" r="4.5" fill="#fff"/>
+<text x="411" y="617" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.921</text>
+<rect x="467" y="583" width="111" height="53" rx="3" fill="#1c596d"/>
+<circle cx="482" cy="609" r="4.5" fill="#fff"/>
+<text x="527" y="617" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.921</text>
+<rect x="583" y="583" width="111" height="53" rx="3" fill="#1c596d"/>
+<rect x="585" y="585" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<circle cx="598" cy="609" r="4.5" fill="#fff"/>
+<text x="643" y="617" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.921</text>
+<text x="32" y="675" fill="#193148" font-size="19" text-anchor="start" font-weight="400">JP001535</text>
+<text x="140" y="675" fill="#425a70" font-size="17" text-anchor="start" font-weight="400">对二甲苯</text>
+<rect x="235" y="641" width="111" height="53" rx="3" fill="#256073"/>
+<text x="295" y="675" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.882</text>
+<rect x="351" y="641" width="111" height="53" rx="3" fill="#19566b"/>
+<circle cx="366" cy="667" r="4.5" fill="#fff"/>
+<text x="411" y="675" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.934</text>
+<rect x="467" y="641" width="111" height="53" rx="3" fill="#19566b"/>
+<circle cx="482" cy="667" r="4.5" fill="#fff"/>
+<text x="527" y="675" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.934</text>
+<rect x="583" y="641" width="111" height="53" rx="3" fill="#19566b"/>
+<rect x="585" y="643" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<circle cx="598" cy="667" r="4.5" fill="#fff"/>
+<text x="643" y="675" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.934</text>
+<text x="235" y="741" fill="#193148" font-size="21" text-anchor="start" font-weight="700">唯一命中 0/8    最高分并列 7/8</text>
+<text x="728" y="144" fill="#193148" font-size="24" text-anchor="start" font-weight="700">B    加入一轮邻居信息</text>
+<text x="785" y="188" fill="#193148" font-size="18" text-anchor="middle" font-weight="400">乙苯</text>
+<text x="901" y="188" fill="#193148" font-size="18" text-anchor="middle" font-weight="400">邻二甲苯</text>
+<text x="1017" y="188" fill="#193148" font-size="18" text-anchor="middle" font-weight="400">间二甲苯</text>
+<text x="1133" y="188" fill="#193148" font-size="18" text-anchor="middle" font-weight="400">对二甲苯</text>
+<rect x="728" y="208" width="111" height="53" rx="3" fill="#658f9d"/>
+<rect x="730" y="210" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="788" y="242" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.612</text>
+<rect x="844" y="208" width="111" height="53" rx="3" fill="#437687"/>
+<text x="904" y="242" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.753</text>
+<rect x="960" y="208" width="111" height="53" rx="3" fill="#487a8a"/>
+<text x="1020" y="242" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.732</text>
+<rect x="1076" y="208" width="111" height="53" rx="3" fill="#3c7182"/>
+<circle cx="1091" cy="234" r="4.5" fill="#fff"/>
+<text x="1136" y="242" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.783</text>
+<rect x="728" y="266" width="111" height="53" rx="3" fill="#4c7d8d"/>
+<rect x="730" y="268" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="788" y="300" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.715</text>
+<rect x="844" y="266" width="111" height="53" rx="3" fill="#2c6578"/>
+<circle cx="859" cy="292" r="4.5" fill="#fff"/>
+<text x="904" y="300" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.851</text>
+<rect x="960" y="266" width="111" height="53" rx="3" fill="#356c7e"/>
+<text x="1020" y="300" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.812</text>
+<rect x="1076" y="266" width="111" height="53" rx="3" fill="#336a7d"/>
+<text x="1136" y="300" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.820</text>
+<rect x="728" y="333" width="111" height="53" rx="3" fill="#3d7283"/>
+<text x="788" y="367" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.778</text>
+<rect x="844" y="333" width="111" height="53" rx="3" fill="#225e71"/>
+<rect x="846" y="335" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<circle cx="859" cy="359" r="4.5" fill="#fff"/>
+<text x="904" y="367" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.893</text>
+<rect x="960" y="333" width="111" height="53" rx="3" fill="#2a6376"/>
+<text x="1020" y="367" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.861</text>
+<rect x="1076" y="333" width="111" height="53" rx="3" fill="#296376"/>
+<text x="1136" y="367" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.864</text>
+<rect x="728" y="391" width="111" height="53" rx="3" fill="#92b0ba"/>
+<circle cx="743" cy="417" r="4.5" fill="#102c41"/>
+<text x="788" y="425" fill="#102c41" font-size="21" text-anchor="middle" font-weight="600">0.421</text>
+<rect x="844" y="391" width="111" height="53" rx="3" fill="#97b4be"/>
+<rect x="846" y="393" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="904" y="425" fill="#102c41" font-size="21" text-anchor="middle" font-weight="600">0.397</text>
+<rect x="960" y="391" width="111" height="53" rx="3" fill="#9eb9c2"/>
+<text x="1020" y="425" fill="#102c41" font-size="21" text-anchor="middle" font-weight="600">0.370</text>
+<rect x="1076" y="391" width="111" height="53" rx="3" fill="#b0c6ce"/>
+<text x="1136" y="425" fill="#102c41" font-size="21" text-anchor="middle" font-weight="600">0.292</text>
+<rect x="728" y="458" width="111" height="53" rx="3" fill="#396f81"/>
+<text x="788" y="492" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.795</text>
+<rect x="844" y="458" width="111" height="53" rx="3" fill="#1d5a6e"/>
+<circle cx="859" cy="484" r="4.5" fill="#fff"/>
+<text x="904" y="492" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.916</text>
+<rect x="960" y="458" width="111" height="53" rx="3" fill="#245f73"/>
+<rect x="962" y="460" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="1020" y="492" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.886</text>
+<rect x="1076" y="458" width="111" height="53" rx="3" fill="#266074"/>
+<text x="1136" y="492" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.879</text>
+<rect x="728" y="516" width="111" height="53" rx="3" fill="#31697b"/>
+<text x="788" y="550" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.829</text>
+<rect x="844" y="516" width="111" height="53" rx="3" fill="#18566a"/>
+<circle cx="859" cy="542" r="4.5" fill="#fff"/>
+<text x="904" y="550" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.938</text>
+<rect x="960" y="516" width="111" height="53" rx="3" fill="#205c70"/>
+<rect x="962" y="518" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="1020" y="550" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.901</text>
+<rect x="1076" y="516" width="111" height="53" rx="3" fill="#286275"/>
+<text x="1136" y="550" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.870</text>
+<rect x="728" y="583" width="111" height="53" rx="3" fill="#356b7d"/>
+<text x="788" y="617" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.815</text>
+<rect x="844" y="583" width="111" height="53" rx="3" fill="#19576c"/>
+<circle cx="859" cy="609" r="4.5" fill="#fff"/>
+<text x="904" y="617" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.931</text>
+<rect x="960" y="583" width="111" height="53" rx="3" fill="#205c70"/>
+<text x="1020" y="617" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.902</text>
+<rect x="1076" y="583" width="111" height="53" rx="3" fill="#235e72"/>
+<rect x="1078" y="585" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="1136" y="617" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.888</text>
+<rect x="728" y="641" width="111" height="53" rx="3" fill="#2e6779"/>
+<text x="788" y="675" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.841</text>
+<rect x="844" y="641" width="111" height="53" rx="3" fill="#16556a"/>
+<circle cx="859" cy="667" r="4.5" fill="#fff"/>
+<text x="904" y="675" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.945</text>
+<rect x="960" y="641" width="111" height="53" rx="3" fill="#1f5b6f"/>
+<text x="1020" y="675" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.908</text>
+<rect x="1076" y="641" width="111" height="53" rx="3" fill="#276175"/>
+<rect x="1078" y="643" width="107" height="49" rx="2" fill="none" stroke="#f78c31" stroke-width="4"/>
+<text x="1136" y="675" fill="#fff" font-size="21" text-anchor="middle" font-weight="600">0.872</text>
+<text x="728" y="741" fill="#193148" font-size="21" text-anchor="start" font-weight="700">唯一命中 1/8    最高分并列 0/8</text>
+<text x="32" y="792" fill="#43596a" font-size="17" text-anchor="start" font-weight="400">MassBank 2025.05.1   /   Fac_Eng_Univ_Tokyo   /   EI 70 eV   /   CC BY-NC-SA   /   记录与作者见 selection.csv</text>
+</g></svg>

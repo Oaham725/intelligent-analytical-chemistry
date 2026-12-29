@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四选一的陷阱 · EI 谱检索实验</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f7;color:#153245;margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:920px;margin:auto;background:white;padding:clamp(14px,4vw,38px)}
+h1{font-size:clamp(23px,4vw,34px);letter-spacing:.01em;margin:10px 0 6px;line-height:1.35}
+p{margin:8px 0 14px}header{color:#00695e;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+h2{font-size:18px;margin:18px 0 8px}select,button{border:1px solid #739797;border-radius:6px;background:#fff;color:#14364a;padding:9px 12px;min-height:44px;max-width:100%;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #d56d20;outline-offset:3px}button:hover,button[aria-pressed=true]{background:#095c58;color:#fff}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600}select{width:100%;font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1.5fr;gap:15px;margin-top:20px}
+.row{display:grid;grid-template-columns:95px 1fr 80px;gap:12px;align-items:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.row span:last-child{text-align:right}.track{height:18px;background:#e6eeef;border-radius:3px}.track div{background:#73949d;height:100%;border-radius:3px}.leader .track div{background:#006b62}.leader{font-weight:700}
+small,footer{display:block;color:#506471;font-size:14px}footer{border-top:1px solid #dae4e6;margin-top:22px;padding-top:10px}
+#msg,#nextmsg{border-left:4px solid #16756c;background:#eff7f6;padding:10px 15px;margin-top:12px}
+#msg:empty,#nextmsg:empty{display:none}.buttons{display:flex;gap:9px;flex-wrap:wrap}
+#scores{margin:15px 0 5px}#hint{font-size:15px}#guide{color:#055c54}#transfer{margin-top:18px}
+@media(max-width:540px){.grid{grid-template-columns:1fr;gap:8px}.row{grid-template-columns:82px minmax(0,1fr) 72px;gap:6px;font-size:14px}button,select{font-size:15px}header{font-size:12px}.buttons button{flex:auto}main{padding:14px}}
+</style></head><body><main>
+<header><span>第 10 章　/　实测 EI 谱检索</span><button id="reset">重置</button></header>
+<h1>最高分，够不够写进鉴定报告？</h1>
+<p>你在复核一张谱。已知样品是四种异构体之一，只有质谱，尚无可比的保留指数。先决定怎样报告，再查看原始标签。</p>
+<div class="grid"><label>1　选择实测查询<select id="query"></select></label>
+<label>2　选择比较方法<select id="model">
+<option value="atom_mix">A　原子计数 · 两路平均</option><option value="graph_mix">B　邻域计数 · 两路平均</option>
+<option value="graph_abs">B　邻域计数 · 绝对坐标</option><option value="graph_loss">B　邻域计数 · 质量差坐标</option>
+<option value="mean">对照 · 训练平均谱</option><option value="other_record">对照 · 另一套实测谱</option></select></label></div>
+<div id="scores" aria-live="polite"></div>
+<small>横条范围 0–1，深色及 ◆ 表示最高分，按未舍入值判断并列。下列分数均为余弦。</small>
+<p id="hint"></p>
+<h2>3　你会怎么报告？</h2>
+<div class="buttons" id="actions"><button>确认为第一名</button><button>仅列优先核查对象</button><button>保留并列候选</button></div>
+<div id="msg" role="status"></div>
+<div id="transfer" hidden>
+<h2>迁移判断　换一张谱，结论还能照搬吗？</h2>
+<p>两条邻二甲苯记录的基峰分别在 91 和 90。同时遮掉这两个通道后，余弦由 0.243 升到 0.987。如何处理？</p>
+<div class="buttons" id="follow"><button>用 0.987 替换原分数</button><button>保留全谱结果，另报诊断</button><button>把 90 直接移到 91</button></div>
+<div id="nextmsg" role="status"></div>
+</div>
+<footer>请再试一次。固定 JP000209，在 A 与 B 两路平均之间切换，比较三种二甲苯的分差。<br>来源为 MassBank 2025.05.1 · Fac_Eng_Univ_Tokyo · CC BY-NC-SA。分数取自本章 ranking.csv，作者与原始记录见 selection.csv。所有操作在本页完成。</footer>
+</main><script>
+const rows=__ROWS__, names=['乙苯','邻二甲苯','间二甲苯','对二甲苯'];
+const el=id=>document.getElementById(id), q=el('query'),m=el('model');
+for(const id of [...new Set(rows.map(r=>r[1]))].sort()) q.add(new Option(id,id));
+let current, leaders;
+function buttons(id,sel){[...el(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sel)))}
+function draw(){
+ current=rows.find(r=>r[0]===m.value&&r[1]===q.value);
+ const values=current.slice(3,7), best=Math.max(...values);
+ leaders=names.filter((v,i)=>best-values[i]<=1e-10);
+ el('scores').innerHTML=values.map((v,i)=>{
+  const top=leaders.includes(names[i]);
+  return '<div class="row '+(top?'leader':'')+'"><span>'+names[i]+(top?' ◆':'')+'</span><div class="track"><div style="width:'+100*v+'%"></div></div><span>'+v.toFixed(6)+'</span></div>'
+ }).join('');
+ const hints={atom_mix:'三种二甲苯的原子计数相同，预测谱完全重合。',graph_mix:'加入直接邻居后两路等权。观察打破并列是否带来正确排序。',graph_abs:'绝对坐标比较相同质荷比的峰，留意共同碎片的影响。',graph_loss:'质量差坐标对齐相同的质量差，不保证对应同一断裂。',mean:'四个候选使用同一平均谱，无法从中选择结构。',other_record:'用另一套实测记录作库。这一对照额外拥有同结构实测信息。'};
+ el('hint').textContent=hints[m.value];
+ el('msg').textContent=el('nextmsg').textContent='';el('transfer').hidden=true;
+ buttons('actions',-1);buttons('follow',-1)
+}
+function assess(i){
+ buttons('actions',i);
+ const tie=leaders.length>1, right=leaders.includes(current[2]);
+ const message=['单张谱的第一名不足以确证，先核查峰纯度与同条件标准物。',tie?'最高分并列，缺少选出单一优先对象的依据。':'可以优先复核领先者，同时保留候选清单。该分数没有校准为身份概率。',tie?'应明确列出并列者，也要警惕真结构排在并列组之后。':'这里没有数值并列。可以保留多个候选，但应说明依据，例如噪声足以改变排序。'][i];
+ el('msg').textContent=message+' 数据库标注为'+current[2]+'，最高分为'+leaders.join('、')+'。'+(right?(tie?'真结构仅并列第一。':'本次唯一命中。'):'真结构落后。')+' 带符号分差 d = '+current[8].toFixed(6)+'。';
+ el('transfer').hidden=false
+}
+function follow(i){buttons('follow',i);el('nextmsg').textContent=['看完结果再删峰会造成偏差。遮挡只用于诊断，另取未参与选择的记录检验新规则。','保留主分析并注明事后遮挡，回查两台仪器的原始峰表和标准物，才能判断差异来源。','未证实录入错误或校准偏差，单独移动基峰会人为改变证据。应保留原始坐标。'][i]}
+function reset(){q.value='JP000209';m.value='atom_mix';draw()}
+q.onchange=m.onchange=draw;
+for(const [id,fn] of [['actions',assess],['follow',follow]])[...el(id).children].forEach((b,i)=>b.onclick=()=>fn(i));
+el('reset').onclick=reset; reset();
+</script></body></html>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1300" viewBox="0 0 1600 1300" role="img" aria-labelledby="title desc">
+<title id="title">相同分子式下的碳环境差异</title><desc id="desc">乙苯与邻间对二甲苯的结构和等价碳分组。理想去耦碳谱分别为六四五三类，非实测谱图。</desc>
+<rect width="1600" height="1300" fill="white"/>
+<g font-family="PingFang SC,Arial Unicode MS,Arial,sans-serif">
+<text x="65" y="75" font-size="42" fill="#182E3C" text-anchor="start" font-weight="bold">相同分子式  不同对称性  不同核磁约束</text>
+<text x="65" y="125" font-size="27" fill="#182E3C" text-anchor="start" font-weight="normal">颜色和字母表示等价碳环境  仅在各自分子内比较  以下为结构预期</text>
+<rect x="65" y="180" width="735" height="480" rx="18" fill="#F7FAFC" stroke="#C6D5DF" stroke-width="2"/>
+<text x="95" y="228" font-size="34" fill="#182E3C" text-anchor="start" font-weight="bold">乙苯</text>
+<polygon points="430.00,300.00 520.93,352.50 520.93,457.50 430.00,510.00 339.07,457.50 339.07,352.50" fill="none" stroke="#273C46" stroke-width="5"/>
+<circle cx="430" cy="405" r="63" fill="none" stroke="#273C46" stroke-width="3"/>
+<circle cx="430.0" cy="300.0" r="19" fill="#1D6388"/>
+<text x="430.0" y="309.0" font-size="25" fill="white" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="520.932667397366" cy="352.5" r="19" fill="#C76526"/>
+<text x="520.932667397366" y="361.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="549.5115057222525" y="343.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">2</text>
+<circle cx="520.932667397366" cy="457.5" r="19" fill="#358053"/>
+<text x="520.932667397366" y="466.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">C</text>
+<text x="549.5115057222525" y="481.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">3</text>
+<circle cx="430.0" cy="510.0" r="19" fill="#855BA0"/>
+<text x="430.0" y="519.0" font-size="25" fill="white" text-anchor="middle" font-weight="bold">D</text>
+<text x="430.0" y="550.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">4</text>
+<circle cx="339.06733260263394" cy="457.50000000000006" r="19" fill="#358053"/>
+<text x="339.06733260263394" y="466.50000000000006" font-size="25" fill="white" text-anchor="middle" font-weight="bold">C</text>
+<text x="310.48849427774746" y="481.00000000000006" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">5</text>
+<circle cx="339.06733260263394" cy="352.5" r="19" fill="#C76526"/>
+<text x="339.06733260263394" y="361.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="310.48849427774746" y="343.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">6</text>
+<line x1="430.0" y1="279.0" x2="430.0" y2="253.0" stroke="#273C46" stroke-width="4"/>
+<text x="430.0" y="235.0" font-size="29" fill="#182E3C" text-anchor="middle" font-weight="normal">CH₂</text>
+<text x="373.0" y="235.0" font-size="24" fill="#A25872" text-anchor="start" font-weight="bold">E</text>
+<line x1="465.0" y1="225.0" x2="535.0" y2="225.0" stroke="#273C46" stroke-width="3"/>
+<text x="570.0" y="235.0" font-size="29" fill="#182E3C" text-anchor="middle" font-weight="normal">CH₃</text>
+<text x="635.0" y="235.0" font-size="24" fill="#547383" text-anchor="start" font-weight="bold">F</text>
+<text x="95" y="619" font-size="29" fill="#182E3C" text-anchor="start" font-weight="bold">理想去耦 ¹³C NMR  6 类信号</text>
+<rect x="835" y="180" width="735" height="480" rx="18" fill="#F7FAFC" stroke="#C6D5DF" stroke-width="2"/>
+<text x="865" y="228" font-size="34" fill="#182E3C" text-anchor="start" font-weight="bold">邻二甲苯</text>
+<polygon points="1200.00,300.00 1290.93,352.50 1290.93,457.50 1200.00,510.00 1109.07,457.50 1109.07,352.50" fill="none" stroke="#273C46" stroke-width="5"/>
+<circle cx="1200" cy="405" r="63" fill="none" stroke="#273C46" stroke-width="3"/>
+<circle cx="1200.0" cy="300.0" r="19" fill="#1D6388"/>
+<text x="1200.0" y="309.0" font-size="25" fill="white" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="1290.932667397366" cy="352.5" r="19" fill="#1D6388"/>
+<text x="1290.932667397366" y="361.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="1290.932667397366" cy="457.5" r="19" fill="#C76526"/>
+<text x="1290.932667397366" y="466.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="1319.5115057222524" y="481.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">3</text>
+<circle cx="1200.0" cy="510.0" r="19" fill="#358053"/>
+<text x="1200.0" y="519.0" font-size="25" fill="white" text-anchor="middle" font-weight="bold">C</text>
+<text x="1200.0" y="550.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">4</text>
+<circle cx="1109.067332602634" cy="457.50000000000006" r="19" fill="#358053"/>
+<text x="1109.067332602634" y="466.50000000000006" font-size="25" fill="white" text-anchor="middle" font-weight="bold">C</text>
+<text x="1080.4884942777476" y="481.00000000000006" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">5</text>
+<circle cx="1109.067332602634" cy="352.5" r="19" fill="#C76526"/>
+<text x="1109.067332602634" y="361.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="1080.4884942777476" y="343.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">6</text>
+<line x1="1200.0" y1="279.0" x2="1200.0" y2="250.0" stroke="#273C46" stroke-width="4"/>
+<text x="1200.0" y="235.0" font-size="29" fill="#182E3C" text-anchor="middle" font-weight="normal">CH₃</text>
+<text x="1248.0" y="235.0" font-size="24" fill="#855BA0" text-anchor="start" font-weight="bold">D</text>
+<line x1="1309.1192008768392" y1="342.0" x2="1334.233937586588" y2="327.5" stroke="#273C46" stroke-width="4"/>
+<text x="1347.2243186433545" y="320.0" font-size="29" fill="#182E3C" text-anchor="middle" font-weight="normal">CH₃</text>
+<text x="1395.2243186433545" y="320.0" font-size="24" fill="#855BA0" text-anchor="start" font-weight="bold">D</text>
+<text x="865" y="619" font-size="29" fill="#182E3C" text-anchor="start" font-weight="bold">理想去耦 ¹³C NMR  4 类信号</text>
+<rect x="65" y="695" width="735" height="480" rx="18" fill="#F7FAFC" stroke="#C6D5DF" stroke-width="2"/>
+<text x="95" y="743" font-size="34" fill="#182E3C" text-anchor="start" font-weight="bold">间二甲苯</text>
+<polygon points="430.00,815.00 520.93,867.50 520.93,972.50 430.00,1025.00 339.07,972.50 339.07,867.50" fill="none" stroke="#273C46" stroke-width="5"/>
+<circle cx="430" cy="920" r="63" fill="none" stroke="#273C46" stroke-width="3"/>
+<circle cx="430.0" cy="815.0" r="19" fill="#1D6388"/>
+<text x="430.0" y="824.0" font-size="25" fill="white" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="520.932667397366" cy="867.5" r="19" fill="#C76526"/>
+<text x="520.932667397366" y="876.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="549.5115057222525" y="858.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">2</text>
+<circle cx="520.932667397366" cy="972.5" r="19" fill="#1D6388"/>
+<text x="520.932667397366" y="981.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="430.0" cy="1025.0" r="19" fill="#358053"/>
+<text x="430.0" y="1034.0" font-size="25" fill="white" text-anchor="middle" font-weight="bold">C</text>
+<text x="430.0" y="1065.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">4</text>
+<circle cx="339.06733260263394" cy="972.5" r="19" fill="#855BA0"/>
+<text x="339.06733260263394" y="981.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">D</text>
+<text x="310.48849427774746" y="996.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">5</text>
+<circle cx="339.06733260263394" cy="867.5" r="19" fill="#358053"/>
+<text x="339.06733260263394" y="876.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">C</text>
+<text x="310.48849427774746" y="858.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">6</text>
+<line x1="430.0" y1="794.0" x2="430.0" y2="765.0" stroke="#273C46" stroke-width="4"/>
+<text x="430.0" y="750.0" font-size="29" fill="#182E3C" text-anchor="middle" font-weight="normal">CH₃</text>
+<text x="478.0" y="750.0" font-size="24" fill="#A25872" text-anchor="start" font-weight="bold">E</text>
+<line x1="539.1192008768392" y1="983.0" x2="564.2339375865879" y2="997.5" stroke="#273C46" stroke-width="4"/>
+<text x="577.2243186433545" y="1014.0" font-size="29" fill="#182E3C" text-anchor="middle" font-weight="normal">CH₃</text>
+<text x="625.2243186433545" y="1014.0" font-size="24" fill="#A25872" text-anchor="start" font-weight="bold">E</text>
+<text x="95" y="1134" font-size="29" fill="#182E3C" text-anchor="start" font-weight="bold">理想去耦 ¹³C NMR  5 类信号</text>
+<rect x="835" y="695" width="735" height="480" rx="18" fill="#F7FAFC" stroke="#C6D5DF" stroke-width="2"/>
+<text x="865" y="743" font-size="34" fill="#182E3C" text-anchor="start" font-weight="bold">对二甲苯</text>
+<polygon points="1200.00,815.00 1290.93,867.50 1290.93,972.50 1200.00,1025.00 1109.07,972.50 1109.07,867.50" fill="none" stroke="#273C46" stroke-width="5"/>
+<circle cx="1200" cy="920" r="63" fill="none" stroke="#273C46" stroke-width="3"/>
+<circle cx="1200.0" cy="815.0" r="19" fill="#1D6388"/>
+<text x="1200.0" y="824.0" font-size="25" fill="white" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="1290.932667397366" cy="867.5" r="19" fill="#C76526"/>
+<text x="1290.932667397366" y="876.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="1319.5115057222524" y="858.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">2</text>
+<circle cx="1290.932667397366" cy="972.5" r="19" fill="#C76526"/>
+<text x="1290.932667397366" y="981.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="1319.5115057222524" y="996.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">3</text>
+<circle cx="1200.0" cy="1025.0" r="19" fill="#1D6388"/>
+<text x="1200.0" y="1034.0" font-size="25" fill="white" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="1109.067332602634" cy="972.5" r="19" fill="#C76526"/>
+<text x="1109.067332602634" y="981.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="1080.4884942777476" y="996.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">5</text>
+<circle cx="1109.067332602634" cy="867.5" r="19" fill="#C76526"/>
+<text x="1109.067332602634" y="876.5" font-size="25" fill="white" text-anchor="middle" font-weight="bold">B</text>
+<text x="1080.4884942777476" y="858.0" font-size="19" fill="#677783" text-anchor="middle" font-weight="normal">6</text>
+<line x1="1200.0" y1="794.0" x2="1200.0" y2="765.0" stroke="#273C46" stroke-width="4"/>
+<text x="1200.0" y="750.0" font-size="29" fill="#182E3C" text-anchor="middle" font-weight="normal">CH₃</text>
+<text x="1248.0" y="750.0" font-size="24" fill="#358053" text-anchor="start" font-weight="bold">C</text>
+<line x1="1200.0" y1="1046.0" x2="1200.0" y2="1075.0" stroke="#273C46" stroke-width="4"/>
+<text x="1200.0" y="1099.0" font-size="29" fill="#182E3C" text-anchor="middle" font-weight="normal">CH₃</text>
+<text x="1248.0" y="1099.0" font-size="24" fill="#358053" text-anchor="start" font-weight="bold">C</text>
+<text x="865" y="1134" font-size="29" fill="#182E3C" text-anchor="start" font-weight="bold">理想去耦 ¹³C NMR  3 类信号</text>
+<text x="65" y="1250" font-size="25" fill="#182E3C" text-anchor="start" font-weight="normal">前提  非手性溶液与通常快速平均条件  实测需检查弱峰 重叠 杂质与采集完整性</text>
+</g></svg>
