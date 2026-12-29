@@ -72,7 +72,7 @@
 - 对应 10.6.4、10.6.5 与图 11。考查邻域表示、并列处理、数据泄漏及独立验证。数据来自本章 47 条 MassBank 记录的分组实验。
 - [学生题面](./ch10_ai_student.md) · [参考解答与 10 分评分细则](./ch10_ai_answers.md)。可以纸笔完成。
 
-[MassBank 案例组任务单 #45](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/45)
+[MassBank 案例组任务单 #47](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/47) · [贡献 PR #48](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/48)
 
 ### ch11
 
