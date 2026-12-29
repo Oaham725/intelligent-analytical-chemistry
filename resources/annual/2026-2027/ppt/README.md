@@ -6,17 +6,17 @@
 
 | 编号 | 覆盖章节 | PDF | 状态 |
 |---:|---|---|---|
-| 01 | 第1章 | <a href="./resources/annual/2026-2027/ppt/1AI4AC.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 02 | 第2章 | <a href="./resources/annual/2026-2027/ppt/2数据收集、预处理与可视化.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 03 | 第3章 | <a href="./resources/annual/2026-2027/ppt/3化学计量学概述.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 04–05 | 第4–5章 | <a href="./resources/annual/2026-2027/ppt/4-5Machine-Learning.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 06 | 第6章 | <a href="./resources/annual/2026-2027/ppt/6Molecular Representation.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 07 | 第7章 | <a href="./resources/annual/2026-2027/ppt/7神经网络与深度学习.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 08 | 第9章 | <a href="./resources/annual/2026-2027/ppt/8谱学分析new.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 09 | 第10章 | <a href="./resources/annual/2026-2027/ppt/9质谱与色谱分析new.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 10 | 第11章 | <a href="./resources/annual/2026-2027/ppt/10Imaging成像分析.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 11 | 第12章 | <a href="./resources/annual/2026-2027/ppt/11生物分析.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
-| 12 | 第14章 | <a href="./resources/annual/2026-2027/ppt/12Data_standard - clean.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 01 | 第1章 | <a href="resources/annual/2026-2027/ppt/1AI4AC.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 02 | 第2章 | <a href="resources/annual/2026-2027/ppt/2数据收集、预处理与可视化.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 03 | 第3章 | <a href="resources/annual/2026-2027/ppt/3化学计量学概述.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 04–05 | 第4–5章 | <a href="resources/annual/2026-2027/ppt/4-5Machine-Learning.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 06 | 第6章 | <a href="resources/annual/2026-2027/ppt/6Molecular Representation.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 07 | 第7章 | <a href="resources/annual/2026-2027/ppt/7神经网络与深度学习.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 08 | 第9章 | <a href="resources/annual/2026-2027/ppt/8谱学分析new.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 09 | 第10章 | <a href="resources/annual/2026-2027/ppt/9质谱与色谱分析new.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 10 | 第11章 | <a href="resources/annual/2026-2027/ppt/10Imaging成像分析.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 11 | 第12章 | <a href="resources/annual/2026-2027/ppt/11生物分析.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
+| 12 | 第14章 | <a href="resources/annual/2026-2027/ppt/12Data_standard - clean.pdf" target="_blank" rel="noopener">PDF</a> | 已归档 |
 | 扩展章节 | 第8、13、15–18章 | 待后续专题课件归档 | 待补充 |
 
 ## 与教材章节的对应

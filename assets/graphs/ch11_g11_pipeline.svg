@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="672" viewBox="0 0 1200 672" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5a6b80"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#b0413e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="672" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="600" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#1f2d3d">第11章 化学成像：从光谱立方体到可辩护的空间化学结论</text>
+  <text x="600" y="62" text-anchor="middle" font-size="12.5" fill="#6b7a8d">G11 组基础知识图 · 符号与教材一致：PSF、Δx、λ、NA、X×Y×λ、Dice / IoU · 箭头表示“测量—变换—评价”方向</text>
+
+  <!-- ============ 主流程 5 个盒子 ============ -->
+  <!-- 盒1 -->
+  <g>
+    <rect x="24" y="80" width="208" height="206" rx="10" fill="#f5f8fc" stroke="#c6d2e0" stroke-width="1.4"/>
+    <rect x="24" y="80" width="208" height="8" rx="4" fill="#345a8a"/>
+    <text x="38" y="112" font-size="15" font-weight="700" fill="#234">① 样品：位置 × 组成</text>
+    <text x="38" y="140" font-size="12.5" fill="#33414f">
+      <tspan x="38" dy="0">组分丰度 Aₖ(x,y)</tspan>
+      <tspan x="38" dy="22">纯谱 sₖ(λ)：拉曼/红外/质谱</tspan>
+      <tspan x="38" dy="22">背景 B：荧光、暗电流、基质</tspan>
+      <tspan x="38" dy="22">一个像素 = 一条局部谱</tspan>
+      <tspan x="38" dy="22">伪彩色条只是显示映射，</tspan>
+      <tspan x="38" dy="18">不改变样品含量</tspan>
+    </text>
+  </g>
+  <!-- 盒2 -->
+  <g>
+    <rect x="250" y="80" width="208" height="206" rx="10" fill="#f5f8fc" stroke="#c6d2e0" stroke-width="1.4"/>
+    <rect x="250" y="80" width="208" height="8" rx="4" fill="#345a8a"/>
+    <text x="264" y="112" font-size="15" font-weight="700" fill="#234">② 成像物理与噪声</text>
+    <text x="264" y="140" font-size="12.5" fill="#33414f">
+      <tspan x="264" dy="0">观测 ≈ [A ∗ h</tspan><tspan baseline-shift="sub" font-size="9.5">PSF</tspan><tspan>] 采样 + 噪声</tspan>
+      <tspan x="264" dy="22">Rayleigh：d ≈ 0.61λ / NA</tspan>
+      <tspan x="264" dy="22">SNR ≈ S / √(S+B+σ</tspan><tspan baseline-shift="sub" font-size="9.5">read</tspan><tspan>²)</tspan>
+      <tspan x="264" dy="22">Δx 是像素采样间隔；</tspan>
+      <tspan x="264" dy="18">曝光↑可提 SNR，但会饱和、</tspan>
+      <tspan x="264" dy="18">漂白或产生运动模糊</tspan>
+    </text>
+  </g>
+  <!-- 盒3 -->
+  <g>
+    <rect x="476" y="80" width="208" height="206" rx="10" fill="#f5f8fc" stroke="#c6d2e0" stroke-width="1.4"/>
+    <rect x="476" y="80" width="208" height="8" rx="4" fill="#345a8a"/>
+    <text x="490" y="112" font-size="15" font-weight="700" fill="#234">③ X×Y×λ 数据立方体</text>
+    <text x="490" y="140" font-size="12.5" fill="#33414f">
+      <tspan x="490" dy="0">像素谱：固定 (x,y) 读全部 λ</tspan>
+      <tspan x="490" dy="22">波段图：固定 λ 显示所有位置</tspan>
+      <tspan x="490" dy="22">展开为 (XY)×λ 矩阵，</tspan>
+      <tspan x="490" dy="18">另存像素空间索引以便成图</tspan>
+      <tspan x="490" dy="22">交换轴会混淆空间邻近与</tspan>
+      <tspan x="490" dy="18">波段邻近，程序仍可能运行</tspan>
+    </text>
+  </g>
+  <!-- 盒4 -->
+  <g>
+    <rect x="702" y="80" width="208" height="206" rx="10" fill="#f5f8fc" stroke="#c6d2e0" stroke-width="1.4"/>
+    <rect x="702" y="80" width="208" height="8" rx="4" fill="#345a8a"/>
+    <text x="716" y="112" font-size="15" font-weight="700" fill="#234">④ 处理、分解与分割</text>
+    <text x="716" y="140" font-size="12.5" fill="#33414f">
+      <tspan x="716" dy="0">平场/配准/基线/去噪</tspan>
+      <tspan x="716" dy="22">特征峰积分 → 组分图</tspan>
+      <tspan x="716" dy="22">PCA / MCR：X ≈ C Sᵀ（+约束）</tspan>
+      <tspan x="716" dy="22">阈值、分水岭、U-Net 分割</tspan>
+      <tspan x="716" dy="22">已知 PSF 去卷积：频域反演</tspan>
+      <tspan x="716" dy="18">需正则化抑制噪声放大</tspan>
+    </text>
+  </g>
+  <!-- 盒5 -->
+  <g>
+    <rect x="928" y="80" width="248" height="206" rx="10" fill="#eef5ef" stroke="#b9d2c0" stroke-width="1.4"/>
+    <rect x="928" y="80" width="248" height="8" rx="4" fill="#3a7d54"/>
+    <text x="942" y="112" font-size="15" font-weight="700" fill="#234">⑤ 结论与任务化评价</text>
+    <text x="942" y="140" font-size="12.5" fill="#33414f">
+      <tspan x="942" dy="0">组分图、掩膜、对象计数</tspan>
+      <tspan x="942" dy="22">分割：Dice / IoU、漏检合并拆分</tspan>
+      <tspan x="942" dy="22">定量：强度保持与浓度误差</tspan>
+      <tspan x="942" dy="22">按样品/个体/成像运行划分</tspan>
+      <tspan x="942" dy="22">原始图、处理图、结果图并列，</tspan>
+      <tspan x="942" dy="18">结论依赖物理量而非“更好看”</tspan>
+    </text>
+  </g>
+
+  <!-- 箭头与标注 -->
+  <line x1="232" y1="183" x2="248" y2="183" stroke="#5a6b80" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="458" y1="183" x2="474" y2="183" stroke="#5a6b80" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="684" y1="183" x2="700" y2="183" stroke="#5a6b80" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="910" y1="183" x2="926" y2="183" stroke="#5a6b80" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="240" y="172" text-anchor="middle" font-size="10" fill="#7a8794">卷积采样</text>
+  <text x="466" y="172" text-anchor="middle" font-size="10" fill="#7a8794">数字化</text>
+  <text x="692" y="172" text-anchor="middle" font-size="10" fill="#7a8794">展开建模</text>
+  <text x="918" y="172" text-anchor="middle" font-size="10" fill="#7a8794">判读</text>
+
+  <!-- ============ 三条越界警示 ============ -->
+  <text x="24" y="318" font-size="15" font-weight="700" fill="#9a3b38">三条最容易越界的解释：处理改善显示，并不自动增加测量信息</text>
+
+  <g>
+    <rect x="24" y="330" width="372" height="158" rx="10" fill="#fdf3f2" stroke="#e2bcb9" stroke-width="1.3"/>
+    <text x="40" y="358" font-size="14" font-weight="700" fill="#a33">A · 像素小 ≠ 光学分辨率高</text>
+    <text x="40" y="384" font-size="12.5" fill="#4a3b3a">
+      <tspan x="40" dy="0">• 缩小像素只提高采样密度；d 由 λ 与 NA 决定</tspan>
+      <tspan x="40" dy="21">• 上采样、锐化不会分开原本混叠的两个点</tspan>
+      <tspan x="40" dy="21">• 去卷积/超分辨依赖 PSF、多帧编码或学习先验</tspan>
+      <tspan x="40" dy="21">• 传递函数 H(f)≈0 的频率无观测依据，</tspan>
+      <tspan x="52" dy="18">生成的高频细节不能直接当作测量事实</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="414" y="330" width="372" height="158" rx="10" fill="#fdf7ec" stroke="#e4cf9f" stroke-width="1.3"/>
+    <text x="430" y="358" font-size="14" font-weight="700" fill="#9a6a17">B · 分割好 ≠ 浓度测得准</text>
+    <text x="430" y="384" font-size="12.5" fill="#4a4030">
+      <tspan x="430" dy="0">• Dice=2|A∩B|/(|A|+|B|)，IoU=|A∩B|/|A∪B|</tspan>
+      <tspan x="430" dy="21">• IoU=0.5 对应 Dice=2/3，两指标不能直接比高低</tspan>
+      <tspan x="430" dy="21">• 为描边做的增强可能改变像素强度：分割改善、</tspan>
+      <tspan x="442" dy="18">定量却出现系统偏差</tspan>
+      <tspan x="430" dy="21">• 接触细胞被合并时掩膜面积仍可能很高，需对象级统计</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="804" y="330" width="372" height="158" rx="10" fill="#f1f6fb" stroke="#b9cde2" stroke-width="1.3"/>
+    <text x="820" y="358" font-size="14" font-weight="700" fill="#2c5a86">C · 图块泄漏与分解多解</text>
+    <text x="820" y="384" font-size="12.5" fill="#33414f">
+      <tspan x="820" dy="0">• 同图相邻图块共享 PSF、照明、染色与背景</tspan>
+      <tspan x="820" dy="21">• 随机图块划分高估泛化；图块数 ≠ 独立患者数</tspan>
+      <tspan x="820" dy="21">• 按个体/切片/成像运行分组，增强副本不得跨集</tspan>
+      <tspan x="820" dy="21">• 纯谱高度共线时 MCR 解不唯一，需参照谱、</tspan>
+      <tspan x="832" dy="18">不同组成样品或选择性波段提供约束</tspan>
+    </text>
+  </g>
+
+  <!-- ============ 代码/交互对应条 ============ -->
+  <rect x="24" y="506" width="1152" height="112" rx="10" fill="#eef4fb" stroke="#c4d6ea" stroke-width="1.3"/>
+  <text x="40" y="534" font-size="14" font-weight="700" fill="#234a73">本组成码与可交互证据（可复现，合成数据种子 seed=42）</text>
+  <text x="40" y="560" font-size="12.5" fill="#33414f">
+    <tspan x="40" dy="0">code/ch11_g11_hyperspectral_case.py：生成两组分 X×Y×λ 立方体 → PSF 卷积 + 泊松/读出噪声；输出峰积分与 PCA 组分图、阈值—Dice/IoU 曲线、</tspan>
+    <tspan x="40" dy="20">划分最近邻距离对照（随机像素中位数 1.0 px、99% 紧邻训练集；按区域留出 16.5 px）、Wiener 去卷积背景标准差（0.113→小正则 1.750 / 中正则 0.120）。</tspan>
+    <tspan x="40" dy="20">交互模块 ch11_g11_interactive.html：拖动 λ、NA、像素尺寸、曝光与分割阈值，即时查看 Rayleigh 尺度、SNR、采样判断与 Dice/IoU，无需联网。</tspan>
+  </text>
+
+  <text x="24" y="646" font-size="11" fill="#8a97a5">依据：教材第11章《化学成像、空间分辨率与多维数据》；Weigert et al., CARE, Nature Methods 2018；Stringer &amp; Pachitariu, Cellpose3, Nature Methods 2025；Xie et al., MEISTER, Nature Methods 2024。完整出处见年度引文页。</text>
+</svg>

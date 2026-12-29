@@ -69,8 +69,21 @@
 <a id="ch11"></a>
 ## 第11章 化学成像、空间分辨率与多维数据
 
+本年度 G11 综合应用补充了峰积分、PCA、图块泄漏和 Wiener 去卷积案例。网页第11章 11.9 节直接嵌入两张输出图和独立互动 HTML，运行指标和案例说明见仓库中的 [ch11_g11_data](#/code/ch11_g11_data/) 目录，脚本仅需 NumPy 和 Matplotlib，供下一届复现和扩展。
+
 1. Weigert, M. *et al.* [Content-aware image restoration: pushing the limits of fluorescence microscopy](https://doi.org/10.1038/s41592-018-0216-7). *Nature Methods* **15**, 1090–1097 (2018).
    - 用途：讨论低信噪比图像恢复、空间分辨率提升与深度学习；配合本章强调恢复结果仍须受成像物理和验证样本约束。
+2. Stringer, C.; Pachitariu, M. [Cellpose3: one-click image restoration for improved cellular segmentation](https://doi.org/10.1038/s41592-025-02595-5). *Nature Methods* **22**, 592–599 (2025).
+   - 用途：说明面向细胞分割任务的图像恢复可以优化边界和对象识别，但恢复图像的像素强度不能自动当作定量化学测量。
+3. Ouyang, W. *et al.* [Deep learning massively accelerates super-resolution localization microscopy](https://doi.org/10.1038/nbt.4106). *Nature Biotechnology* **36**, 460–468 (2018).
+   - 用途：用于区分额外观测约束下的定位分辨率提升与仅凭单幅图像先验生成细节，并引出独立高分辨率参照的必要性。
+
+
+4. scikit-image contributors．[scikit-image Examples and User Guide](https://scikit-image.org/docs/stable/auto_examples/). 官方技术文档，包含阈值、分水岭、区域测量、反卷积和图像恢复示例。对应 11.4.5、11.6.6 和代码实践。
+5. Stringer, C.; Pachitariu, M. [Cellpose documentation](https://cellpose.readthedocs.io/). 官方文档，补充面向细胞分割的图像恢复与对象评价说明。对应 11.5.6 和 11.8.5。
+
+**本轮参考文献更新范围**　网页正文、年度引文页和传承题已同步纳入 Cellpose3（2025）、Ouyang 等（2018）、Weigert 等（2018）以及 scikit-image 官方文档。新增条目均与第11章的组分图、分割评价、去卷积和独立验证步骤对应。
+**G11年度更新说明**　2026年检索重点覆盖化学成像、荧光显微图像恢复、细胞分割和超分辨重建。新增条目用于更新教学判断，不把论文中的特定数据集性能外推到任意化学样品。
 
 <a id="ch12"></a>
 ## 第12章 生物分析、单细胞与多组学测量

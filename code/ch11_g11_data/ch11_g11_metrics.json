@@ -1,0 +1,31 @@
+{
+  "rayleigh_nm_600nm_NA1.2": 305.0,
+  "pixel_size_nm": 100.0,
+  "note_sampling": "像素100nm仅为采样间隔；光学Rayleigh尺度约305nm，缩小像素不提高光学分辨率",
+  "dice_when_iou_0.5": 0.6667,
+  "pca_explained_variance_ratio": [
+    0.1819,
+    0.1293,
+    0.01
+  ],
+  "best_dice": 0.9696,
+  "best_iou": 0.9409,
+  "best_threshold": 3.2867,
+  "split": {
+    "random_median_nn_dist_px": 1.0,
+    "random_frac_test_with_train_within_1_5px": 0.9941,
+    "group_median_nn_dist_px": 16.5,
+    "group_frac_test_with_train_within_1_5px": 0.0312
+  },
+  "deconv_bg_std": {
+    "blurred_obs": 0.1127,
+    "wiener_reg_1e-4": 1.7505,
+    "wiener_reg_2e-2": 0.1199
+  },
+  "deconv_corr_with_clean": {
+    "blurred_obs": 0.8861,
+    "wiener_reg_1e-4": 0.1103,
+    "wiener_reg_2e-2": 0.8351
+  },
+  "deconv_note": "去卷积是PSF模型与正则先验下的估计，并非恢复系统未记录的频率；相关系数不一定升高，但reg过小会显著放大背景噪声，需按任务权衡。"
+}
