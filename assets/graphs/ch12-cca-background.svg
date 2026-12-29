@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 510" role="img" aria-labelledby="title desc"><title id="title">供体背景强度与测试集相关系数</title><desc id="desc">背景增强后，按供体整组留出的平均相关系数下降更多，重复间波动增大。</desc><rect width="880" height="510" rx="14" fill="#f7fafc"/><g font-family="Microsoft YaHei, sans-serif" fill="#18354b" font-size="22">
+<text x="25" y="40" text-anchor="start">测试集相关系数 r</text>
+<rect x="398" y="22" width="20" height="20" rx="3" fill="#1862a7"/>
+<text x="428" y="40" text-anchor="start">按细胞随机划分</text>
+<rect x="628" y="22" width="20" height="20" rx="3" fill="#00796d"/>
+<text x="658" y="40" text-anchor="start">按供体整组留出</text>
+<path d="M82 390H850" stroke="#cbd9e2" stroke-width="2"/>
+<text x="68" y="397" text-anchor="end">0.0</text>
+<path d="M82 328H850" stroke="#cbd9e2" stroke-width="2"/>
+<text x="68" y="335" text-anchor="end">0.2</text>
+<path d="M82 266H850" stroke="#cbd9e2" stroke-width="2"/>
+<text x="68" y="273" text-anchor="end">0.4</text>
+<path d="M82 204H850" stroke="#cbd9e2" stroke-width="2"/>
+<text x="68" y="211" text-anchor="end">0.6</text>
+<path d="M82 142H850" stroke="#cbd9e2" stroke-width="2"/>
+<text x="68" y="149" text-anchor="end">0.8</text>
+<path d="M82 80H850" stroke="#cbd9e2" stroke-width="2"/>
+<text x="68" y="87" text-anchor="end">1.0</text>
+<text x="210" y="422" text-anchor="middle">0</text>
+<rect x="118" y="128.74145574919027" width="82" height="261.25854425080973" fill="#1862a7"/><path d="M159 115.75378932784822v25.975332842684093 M147 115.75378932784822h24 M147 141.72912217053232h24" stroke="#112331" stroke-width="3"/>
+<text x="159" y="105.75378932784822" text-anchor="middle">0.843</text>
+<rect x="220" y="128.70155015273792" width="82" height="261.2984498472621" fill="#00796d"/><path d="M261 115.6874562556428v26.028187794190238 M249 115.6874562556428h24 M249 141.71564404983303h24" stroke="#112331" stroke-width="3"/>
+<text x="261" y="105.6874562556428" text-anchor="middle">0.843</text>
+<text x="465" y="422" text-anchor="middle">0.5</text>
+<rect x="373" y="157.60005141115906" width="82" height="232.39994858884094" fill="#1862a7"/><path d="M414 140.3142361308033v34.571630560711554 M402 140.3142361308033h24 M402 174.88586669151482h24" stroke="#112331" stroke-width="3"/>
+<text x="414" y="130.3142361308033" text-anchor="middle">0.750</text>
+<rect x="475" y="170.34064320288746" width="82" height="219.65935679711254" fill="#00796d"/><path d="M516 149.32520445030642v42.0308775051621 M504 149.32520445030642h24 M504 191.3560819554685h24" stroke="#112331" stroke-width="3"/>
+<text x="516" y="139.32520445030642" text-anchor="middle">0.709</text>
+<text x="720" y="422" text-anchor="middle">1</text>
+<rect x="628" y="192.14656904796735" width="82" height="197.85343095203265" fill="#1862a7"/><path d="M669 174.08388129220862v36.125375511517476 M657 174.08388129220862h24 M657 210.20925680372608h24" stroke="#112331" stroke-width="3"/>
+<text x="669" y="164.08388129220862" text-anchor="middle">0.638</text>
+<rect x="730" y="278.4200052674788" width="82" height="111.5799947325212" fill="#00796d"/><path d="M771 225.15014644875984v106.53971763743796 M759 225.15014644875984h24 M759 331.6898640861978h24" stroke="#112331" stroke-width="3"/>
+<text x="771" y="215.15014644875984" text-anchor="middle">0.360</text>
+<text x="465" y="456" text-anchor="middle">供体背景强度 λ</text>
+<text x="440" y="493" text-anchor="middle">柱高为 20 次重复的均值，误差棒为 ±1 个样本标准差</text>
+</g></svg>

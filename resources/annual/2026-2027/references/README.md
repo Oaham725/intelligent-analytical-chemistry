@@ -75,8 +75,58 @@
 <a id="ch12"></a>
 ## 第12章 生物分析、单细胞与多组学测量
 
-1. Jumper, J. *et al.* [Highly accurate protein structure prediction with AlphaFold](https://doi.org/10.1038/s41586-021-03819-2). *Nature* **596**, 583–589 (2021).
-   - 用途：说明生物序列、结构信息和深度学习如何结合，并为后续的蛋白质组学、结构生物学和多组学数据解释提供背景。
+1. Alberts, B. *et al.* [Molecular Biology of the Cell](https://wwnorton.co.uk/books/9780393427080-molecular-biology-of-the-cell-6e11e846-be91-4910-a590-e7bb43cdb221/formats). 7th ed. W. W. Norton & Company (2022).
+   - 用途：12.1–12.2　理解生物分子的结构、功能及其测量条件。
+2. Jansz, N. & Faulkner, G. J. [Viral genome sequencing methods: benefits and pitfalls of current approaches](https://doi.org/10.1042/BST20231322). *Biochemical Society Transactions* **52**, 1431–1447 (2024).
+   - 用途：12.3　比较 Sanger、Illumina、PacBio 与纳米孔测序的信号读出。图 12.3.4 引自[原文图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11346438/figure/BST-52-1431F1/)。
+3. Ermini, L. & Driguez, P. [The Application of Long-Read Sequencing to Cancer](https://doi.org/10.3390/cancers16071275). *Cancers* **16**, 1275 (2024).
+   - 用途：12.3.4　解释环形模板的一致性读出及长读长测序的应用。
+4. Meyer, N., Torrent, J. & Balme, S. [Characterizing Prion-Like Protein Aggregation: Emerging Nanopore-Based Approaches](https://doi.org/10.1002/smtd.202400058). *Small Methods* **8**, e2400058 (2024).
+   - 用途：12.4.1　从电流轨迹识别阻断幅度和持续时间。图 12.4.1 引自[原文图 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC11672191/figure/smtd202400058-fig-0003/)。
+5. Motone, K. *et al.* [Multi-pass, single-molecule nanopore reading of long protein strands](https://doi.org/10.1038/s41586-024-07935-7). *Nature* **633**, 662–669 (2024).
+   - 用途：12.4.4　说明同一蛋白链的重复读取及单个氨基酸替换的识别。图 12.4.4 引自[原文图 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11410661/figure/Fig4/)。
+6. Wang, K. *et al.* [High-resolution nanopore peptide sensing, profiling and sequence assembly](https://doi.org/10.1038/s41565-026-02192-3). *Nature Nanotechnology* **21**, 976–986 (2026). [PubMed 摘要](https://pubmed.ncbi.nlm.nih.gov/42298104/)
+   - 用途：12.4.4　利用酶解片段的纳米孔信号和重叠关系拼接肽序列。
+7. Jiang, Y. *et al.* [Comprehensive Overview of Bottom-Up Proteomics Using Mass Spectrometry](https://doi.org/10.1021/acsmeasuresciau.3c00068). *ACS Measurement Science Au* **4**, 338–417 (2024).
+   - 用途：12.5.2　梳理蛋白质酶解、肽段鉴定和相对定量流程。
+8. Tagliazucchi, L. & Costi, M. P. [Mass Spectrometry Proteomics: A Key to Faster Drug Discovery](https://doi.org/10.1021/acs.jmedchem.5c01986). *Journal of Medicinal Chemistry* **69**, 30–71 (2026).
+   - 用途：12.5.2　比较 DDA 与 DIA 选择前体离子的方式。图 12.5.2 引自[原文图 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC12794250/figure/fig3/)。
+9. Jumper, J. *et al.* [Highly accurate protein structure prediction with AlphaFold](https://doi.org/10.1038/s41586-021-03819-2). *Nature* **596**, 583–589 (2021).
+   - 用途：12.5.4　理解从氨基酸序列预测蛋白质三维结构的基本思路。
+10. Abramson, J. *et al.* [Accurate structure prediction of biomolecular interactions with AlphaFold 3](https://doi.org/10.1038/s41586-024-07487-w). *Nature* **630**, 493–500 (2024).
+   - 用途：12.5.4　解释扩散模型如何生成生物分子复合物的候选结构。
+11. Lin, P.-Y. *et al.* [Analysing protein complexes in plant science: insights and limitation with AlphaFold 3](https://doi.org/10.1186/s40529-025-00462-2). *Botanical Studies* **66**, 14 (2025).
+   - 用途：12.5.4　结合 SUVH6 与 DNA 复合物解读 pLDDT、PAE、pTM 和 ipTM。图 12.5.4 引自[原文图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12098255/figure/Fig2/)。
+12. Heumos, L., Schaar, A. & Single-cell Best Practices Consortium. [Single-cell best practices](https://www.sc-best-practices.org/). 在线手册（访问日期 2026-12-26）。
+   - 用途：12.6　查阅单细胞数据质控、归一化和整合的操作示例。
+13. Heumos, L. *et al.* [Best practices for single-cell analysis across modalities](https://doi.org/10.1038/s41576-023-00586-w). *Nature Reviews Genetics* **24**, 550–572 (2023).
+   - 用途：12.6–12.7　比较单细胞不同测量模态的分析流程与方法选择。
+14. scverse. [Preprocessing and clustering](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering.html). *Scanpy* 在线教程（访问日期 2026-12-26）。
+   - 用途：12.6　查看单细胞表达矩阵的预处理、双细胞检测和聚类示例。
+15. Hafner, L. *et al.* [Single-cell differential expression analysis between conditions within nested settings](https://doi.org/10.1093/bib/bbaf397). *Briefings in Bioinformatics* **26**, bbaf397 (2025).
+   - 用途：12.6.2　解释细胞与供体的嵌套关系及按样本汇总表达量的依据。
+16. Swaminath, S. & Russell, A. B. [The use of single-cell RNA-seq to study heterogeneity at varying levels of virus–host interactions](https://doi.org/10.1371/journal.ppat.1011898). *PLOS Pathogens* **20**, e1011898 (2024).
+   - 用途：12.6.3　说明微液滴分隔、细胞条形码标记和测序流程。图 12.6.3 引自[原文图 2](https://doi.org/10.1371/journal.ppat.1011898.g002)。
+17. Sun, J. *et al.* [Correcting PCR amplification errors in unique molecular identifiers to generate accurate numbers of sequencing molecules](https://doi.org/10.1038/s41592-024-02168-y). *Nature Methods* **21**, 401–405 (2024).
+   - 用途：12.6.3　说明 PCR 扩增错误如何影响 UMI 分子计数。
+18. Valihrach, L. *et al.* [A practical guide to spatial transcriptomics](https://doi.org/10.1016/j.mam.2024.101276). *Molecular Aspects of Medicine* **97**, 101276 (2024). [PubMed 摘要](https://pubmed.ncbi.nlm.nih.gov/38776574/)
+   - 用途：12.6.6　比较空间转录组学的测量原理与适用场景。
+19. You, Y. *et al.* [Systematic comparison of sequencing-based spatial transcriptomic methods](https://doi.org/10.1038/s41592-024-02325-3). *Nature Methods* **21**, 1743–1754 (2024).
+   - 用途：12.6.6　分析分子扩散和检测灵敏度对有效空间分辨率的影响。
+20. Ozirmak Lermi, N. *et al.* [Comparison of imaging based single-cell resolution spatial transcriptomics profiling platforms using formalin-fixed paraffin-embedded tumor samples](https://doi.org/10.1038/s41467-025-63414-1). *Nature Communications* **16**, 8499 (2025).
+   - 用途：12.6.6　比较不同原位成像平台在固定肿瘤组织中的表现。
+21. Zahedi, R. *et al.* [Deep learning in spatially resolved transcriptomics: a comprehensive technical view](https://doi.org/10.1093/bib/bbae082). *Briefings in Bioinformatics* **25**, bbae082 (2024).
+   - 用途：12.6.6　区分原位成像与测序读出两条技术路线。图 12.6.6 引自[原文图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC10939360/figure/f1/)。
+22. 10x Genomics. [Your introduction to Visium HD: Spatial biology in high definition](https://www.10xgenomics.com/blog/your-introduction-to-visium-hd-spatial-biology-in-high-definition). 官方技术介绍（2024-04-19）。
+   - 用途：12.6.6 与前沿更新卡　查阅 Visium HD 的 2 μm 捕获方格与网格合并方式。
+23. Oliveira, M. F. de *et al.* [High-definition spatial transcriptomic profiling of immune cell populations in colorectal cancer](https://doi.org/10.1038/s41588-025-02193-3). *Nature Genetics* **57**, 1512–1523 (2025).
+   - 用途：12.6.6 与前沿更新卡　结合[原文图 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC12165841/#Fig6)理解结直肠癌组织边缘 T 细胞的空间定位。
+24. Song, H.-W. *et al.* [Key Considerations on CITE-Seq for Single-Cell Multiomics](https://doi.org/10.1002/pmic.202400011). *Proteomics* **25**, 206–213 (2025).
+   - 用途：12.7.6　解释 CITE-seq 的抗体标记、微孔捕获与建库原理。图 12.7.6 引自[原文图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12645808/figure/pmic13927-fig-0001/)。
+25. Zheng, Y. *et al.* [ADTnorm: robust integration of single-cell protein measurement across CITE-seq datasets](https://doi.org/10.1038/s41467-025-61023-6). *Nature Communications* **16**, 5852 (2025).
+   - 用途：12.7.6　分析抗体标签背景对跨样本表面蛋白丰度比较的影响。
+26. Zhang, Z. *et al.* [Recovery of biological signals lost in single-cell batch integration with CellANOVA](https://doi.org/10.1038/s41587-024-02463-1). *Nature Biotechnology* **43**, 1861–1877 (2025). [PubMed 摘要](https://pubmed.ncbi.nlm.nih.gov/39592777/)
+   - 用途：12.8.2　评估批次整合过程中生物信号的保留与恢复。
 
 <a id="ch13"></a>
 ## 第13章 多模态基础模型与知识增强分析
