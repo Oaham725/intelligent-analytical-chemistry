@@ -23,6 +23,16 @@
 
 1. Bro, R.; Smilde, A. K. [Principal component analysis](https://doi.org/10.1039/C3AY41907J). *Analytical Methods* **6**, 2812–2831 (2014).
    - 用途：连接数据矩阵、秩、投影、方差分解与主成分分析；适用于理解多变量测量信号为何能被低维结构表征。
+2. Eckart, C. & Young, G. [The approximation of one matrix by another of lower rank](https://doi.org/10.1007/BF02288367). *Psychometrika* **1**, 211–218 (1936).
+   - 用途：说明截断 SVD 在固定秩下如何使重构误差最小。
+3. Wold, S., Sjöström, M. & Eriksson, L. [PLS-regression: a basic tool of chemometrics](https://doi.org/10.1016/S0169-7439%2801%2900155-1). *Chemometrics and Intelligent Laboratory Systems* **58**, 109–130 (2001).
+   - 用途：核对 3.5 节的 PLS 权重与回归关系。
+4. Fearn, T., Beleites, C., Fernández Pierna, J. A., Baeten, V., Lagerholm, M., Roger, J.-M. & Koidis, A. [Multivariate calibration of non-destructive spectral sensors with a particular focus on food applications: Validation issues and guidelines](https://doi.org/10.1016/j.trac.2025.118410). *TrAC Trends in Analytical Chemistry* **192**, 118410 (2025).
+   - 用途：支撑 3.7–3.8 节对分组验证和独立样品复核的要求。
+5. Ma, Q., Zhang, L., Ju, Y., Xie, G. & Li, F. [Bagging partial least squares for accurate and stable wheat protein content detection using near-infrared spectroscopy](https://doi.org/10.1039/D6AY00743K). *Analytical Methods* **18**, 5256–5264 (2026).
+   - 用途：补充小麦蛋白定量的 BA-PLS 前沿案例，区分预测稳定性与系统偏差。
+6. scikit-learn developers. [Principal Component Regression vs Partial Least Squares Regression](https://scikit-learn.org/stable/auto_examples/cross_decomposition/plot_pcr_vs_pls.html). scikit-learn 官方示例。
+   - 用途：供练习比较低方差方向携带目标信息时 PCR 和 PLS 的表现。
 
 <a id="ch04"></a>
 ## 第4章 机器学习：化学计量学的非线性扩展

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 525" width="1040" height="525" role="img" aria-labelledby="title desc" xml:lang="zh-CN"><title id="title">RMSEP 相同，模型却以不同方式出错</title><desc id="desc">在反向偏移的四份合成测试样品中，PCR(1) 误差为 +0.50、−0.50、+0.50、−0.50 个百分点，PLS(1) 四个均为 +0.50。二者 RMSEP 均为 0.50，但偏差分别为 0.00 和 +0.50 个百分点。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#526a7e"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" fill="#17334b">
+<rect x="0" y="0" width="1040" height="525" rx="0" fill="#fff" stroke="none"/>
+<text x="34" y="33" font-size="17" font-weight="700" fill="#147477" text-anchor="start">§3.8 · 诊断图</text>
+<text x="34" y="78" font-size="34" font-weight="700" fill="#17334b" text-anchor="start">RMSEP 相同，模型却以不同方式出错</text>
+<text x="35" y="111" font-size="19" font-weight="400" fill="#526a7e" text-anchor="start">固定建模结果；测试读数 x₁ 加 0.01、x₂ 减 0.01。</text>
+<rect x="34" y="139" width="475" height="287" rx="12" fill="#edf5fb" stroke="#c4d7e5"/>
+<text x="54" y="173" font-size="23" font-weight="700" fill="#175d9b" text-anchor="start">PCR(1)</text>
+<text x="54" y="201" font-size="20" font-weight="700" fill="#27465d" text-anchor="start">RMSEP 0.50    Bias 0.00</text>
+<text x="113" y="243" font-size="16" font-weight="400" fill="#526a7e" text-anchor="end">+0.50</text>
+<path d="M123 238L478 238" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="113" y="294" font-size="16" font-weight="400" fill="#526a7e" text-anchor="end">0</text>
+<path d="M123 289L478 289" fill="none" stroke="#526a7e" stroke-width="2"/>
+<text x="113" y="345" font-size="16" font-weight="400" fill="#526a7e" text-anchor="end">−0.50</text>
+<path d="M123 340L478 340" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M164 289L164 238.0" fill="none" stroke="#175d9b" stroke-width="2"/>
+<circle cx="164" cy="238.0" r="5.8" fill="#175d9b"/>
+<text x="164" y="371" font-size="17" font-weight="700" fill="#27465d" text-anchor="middle">T1</text>
+<path d="M253 289L253 340.0" fill="none" stroke="#175d9b" stroke-width="2"/>
+<circle cx="253" cy="340.0" r="5.8" fill="#175d9b"/>
+<text x="253" y="371" font-size="17" font-weight="700" fill="#27465d" text-anchor="middle">T2</text>
+<path d="M342 289L342 238.0" fill="none" stroke="#175d9b" stroke-width="2"/>
+<circle cx="342" cy="238.0" r="5.8" fill="#175d9b"/>
+<text x="342" y="371" font-size="17" font-weight="700" fill="#27465d" text-anchor="middle">T3</text>
+<path d="M431 289L431 340.0" fill="none" stroke="#175d9b" stroke-width="2"/>
+<circle cx="431" cy="340.0" r="5.8" fill="#175d9b"/>
+<text x="431" y="371" font-size="17" font-weight="700" fill="#27465d" text-anchor="middle">T4</text>
+<text x="54" y="405" font-size="18" font-weight="700" fill="#175d9b" text-anchor="start">高估和低估相抵，不代表准。</text>
+<rect x="531" y="139" width="475" height="287" rx="12" fill="#faf2e8" stroke="#c4d7e5"/>
+<text x="551" y="173" font-size="23" font-weight="700" fill="#9d4c22" text-anchor="start">PLS(1)</text>
+<text x="551" y="201" font-size="20" font-weight="700" fill="#27465d" text-anchor="start">RMSEP 0.50    Bias +0.50</text>
+<text x="610" y="243" font-size="16" font-weight="400" fill="#526a7e" text-anchor="end">+0.50</text>
+<path d="M620 238L975 238" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="610" y="294" font-size="16" font-weight="400" fill="#526a7e" text-anchor="end">0</text>
+<path d="M620 289L975 289" fill="none" stroke="#526a7e" stroke-width="2"/>
+<text x="610" y="345" font-size="16" font-weight="400" fill="#526a7e" text-anchor="end">−0.50</text>
+<path d="M620 340L975 340" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M661 289L661 238.0" fill="none" stroke="#9d4c22" stroke-width="2"/>
+<rect x="656" y="233.0" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<text x="661" y="371" font-size="17" font-weight="700" fill="#27465d" text-anchor="middle">T1</text>
+<path d="M750 289L750 238.0" fill="none" stroke="#9d4c22" stroke-width="2"/>
+<rect x="745" y="233.0" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<text x="750" y="371" font-size="17" font-weight="700" fill="#27465d" text-anchor="middle">T2</text>
+<path d="M839 289L839 238.0" fill="none" stroke="#9d4c22" stroke-width="2"/>
+<rect x="834" y="233.0" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<text x="839" y="371" font-size="17" font-weight="700" fill="#27465d" text-anchor="middle">T3</text>
+<path d="M928 289L928 238.0" fill="none" stroke="#9d4c22" stroke-width="2"/>
+<rect x="923" y="233.0" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<text x="928" y="371" font-size="17" font-weight="700" fill="#27465d" text-anchor="middle">T4</text>
+<text x="551" y="405" font-size="18" font-weight="700" fill="#9d4c22" text-anchor="start">四份样品都被报高。</text>
+<text x="35" y="465" font-size="18" font-weight="400" fill="#27465d" text-anchor="start">纵轴：预测值 − 参考值（蛋白质量分数的百分点）。零线上方为高估，下方为低估。</text>
+<text x="35" y="496" font-size="17" font-weight="400" fill="#526a7e" text-anchor="start">仅为合成测试情形；PCR(2) 在此例与 PLS(1) 结果相同。无实测样本或重复误差棒。</text>
+</g></svg>

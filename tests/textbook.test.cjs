@@ -83,3 +83,10 @@ test('existing Python workbook and all legacy labs are retained',()=>{
  const c=fs.readFileSync(path.join(root,'docs/ch02.md'),'utf8');assert.ok(c.includes('assets/labs/python-basics/index.html?embedded=1'));assert.ok(c.includes('ch02-quality-console'));
  assert.ok(fs.existsSync(path.join(root,'assets/labs/python-basics/index.html')));
 });
+
+// Chapter 3 numerical examples and browser activities.
+require('./ch03-wheat-lab.test.cjs');
+require('./ch03-wheat-figures.test.cjs');
+require('./ch03-wheat-slider.test.cjs');
+require('./ch03-extra-labs.test.cjs');
+require('./ch03-integration.test.cjs');

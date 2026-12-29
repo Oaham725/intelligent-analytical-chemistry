@@ -1,10 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760"><defs><style>.t{font-family:'Noto Sans CJK SC','PingFang SC',sans-serif;fill:#172033}.h{font-size:34px;font-weight:700}.n{font-size:23px;font-weight:650}.s{font-size:18px}.b{fill:#f8fbfd;stroke:#275d78;stroke-width:2}.a{stroke:#275d78;stroke-width:3;fill:none;marker-end:url(#m)}</style><marker id="m" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0V6L9 3z" fill="#275d78"/></marker></defs><rect width="1200" height="760" fill="white"/><text x="55" y="62" class="t h">第3章　化学计量学：测量链中的信息提取</text>
-<g class="t"><rect x="50" y="120" width="205" height="120" rx="14" class="b"/><text x="152" y="160" text-anchor="middle" class="n">总体与样品</text><text x="152" y="198" text-anchor="middle" class="s">代表性、分层、批次</text>
-<rect x="310" y="120" width="205" height="120" rx="14" class="b"/><text x="412" y="160" text-anchor="middle" class="n">测量矩阵 X</text><text x="412" y="198" text-anchor="middle" class="s">信号＋误差结构</text>
-<rect x="570" y="120" width="205" height="120" rx="14" class="b"/><text x="672" y="160" text-anchor="middle" class="n">低维结构</text><text x="672" y="195" text-anchor="middle" class="s">SVD / PCA / 秩</text>
-<rect x="830" y="120" width="310" height="120" rx="14" class="b"/><text x="985" y="160" text-anchor="middle" class="n">两类任务</text><text x="985" y="195" text-anchor="middle" class="s">校准：MLR→PCR→PLS</text><text x="985" y="222" text-anchor="middle" class="s">识别：距离→聚类→分类</text>
-<rect x="830" y="350" width="310" height="135" rx="14" class="b"/><text x="985" y="390" text-anchor="middle" class="n">验证</text><text x="985" y="425" text-anchor="middle" class="s">分组/外部/嵌套交叉验证</text><text x="985" y="455" text-anchor="middle" class="s">RMSEP、混淆矩阵、置换</text>
-<rect x="570" y="350" width="205" height="135" rx="14" class="b"/><text x="672" y="390" text-anchor="middle" class="n">适用域</text><text x="672" y="425" text-anchor="middle" class="s">T²、Q、邻域密度</text><text x="672" y="455" text-anchor="middle" class="s">拒绝预测</text>
-<rect x="310" y="350" width="205" height="135" rx="14" class="b"/><text x="412" y="390" text-anchor="middle" class="n">部署与维护</text><text x="412" y="425" text-anchor="middle" class="s">控制样、漂移、转移</text><text x="412" y="455" text-anchor="middle" class="s">模型更新</text>
-<path d="M255 180H310M515 180H570M775 180H830M985 240V350M830 418H775M570 418H515" class="a"/><path d="M412 485V570H152V240" class="a"/>
-<text x="55" y="650" class="n">贯穿判断</text><text x="200" y="650" class="s">矩阵加法是否对应混合？投影是否有化学方向？残差是噪声还是新组分？未知样品是否仍在校准空间内？</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 738" width="1040" height="738" role="img" aria-labelledby="title desc" xml:lang="zh-CN"><title id="title">第 3 章知识图谱：从测量读数到可验证的化学判断</title><desc id="desc">入口是采样、参照测量和数据预处理；PCA 解释 X 的变化；PCR 和 PLS 用于定量，距离、聚类和分类用于模式识别。留批次外验证并检查适用域；失效时回到采样或测量。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#526a7e"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" fill="#17334b">
+<rect x="0" y="0" width="1040" height="738" rx="0" fill="#fff" stroke="none"/>
+<text x="34" y="33" font-size="17" font-weight="700" fill="#147477" text-anchor="start">第 3 章 · 知识图谱</text>
+<text x="34" y="78" font-size="34" font-weight="700" fill="#17334b" text-anchor="start">从测量读数到可验证的化学判断</text>
+<text x="35" y="111" font-size="19" font-weight="400" fill="#526a7e" text-anchor="start">先问数据哪里来，再问模型保留了什么，最后问未知样品能不能用。</text>
+<rect x="34" y="143" width="972" height="109" rx="12" fill="#edf5fb" stroke="#c4d7e5"/>
+<text x="55" y="179" font-size="23" font-weight="700" fill="#17334b" text-anchor="start">01  采样与测量</text>
+<text x="55" y="212" font-size="21" font-weight="400" fill="#27465d" text-anchor="start">§3.1–3.3｜X：样品 × 通道；y：独立参考值。训练集内拟合预处理。</text>
+<text x="55" y="237" font-size="17" font-weight="400" fill="#526a7e" text-anchor="start">独立响应决定可辨识性；相关变量、噪声和背景都可能改变观测秩。</text>
+<path d="M272 252L272 282" fill="none" stroke="#526a7e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M768 252L768 282" fill="none" stroke="#526a7e" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="34" y="289" width="470" height="180" rx="12" fill="#edf5fb" stroke="#c4d7e5"/>
+<rect x="536" y="289" width="470" height="180" rx="12" fill="#faf2e8" stroke="#e8d4c1"/>
+<text x="55" y="323" font-size="23" font-weight="700" fill="#175d9b" text-anchor="start">02A  解释 X 的变化</text>
+<text x="55" y="357" font-size="21" font-weight="400" fill="#27465d" text-anchor="start">§3.4｜中心化后做 SVD / PCA</text>
+<text x="55" y="390" font-size="20" font-weight="400" fill="#27465d" text-anchor="start">得分：样品位置；载荷：通道方向。</text>
+<text x="55" y="425" font-size="22" font-weight="700" fill="#175d9b" text-anchor="start">最大方差 ≠ 最大定量价值。</text>
+<text x="55" y="452" font-size="17" font-weight="400" fill="#526a7e" text-anchor="start">主成分数也不等于物种数。</text>
+<text x="557" y="323" font-size="23" font-weight="700" fill="#9d4c22" text-anchor="start">02B  把数据用于分析任务</text>
+<text x="557" y="357" font-size="20" font-weight="400" fill="#27465d" text-anchor="start">§3.5｜定量：MLR 直接回归；PCR 用得分；</text>
+<text x="557" y="385" font-size="20" font-weight="400" fill="#27465d" text-anchor="start">PLS 提取与 y 协变的方向。</text>
+<text x="557" y="417" font-size="19" font-weight="400" fill="#27465d" text-anchor="start">§3.6｜识别：按任务选择距离、聚类、分类。</text>
+<text x="557" y="448" font-size="17" font-weight="400" fill="#526a7e" text-anchor="start">分群不等于辨明了化学机制。</text>
+<path d="M504 373L530 373" fill="none" stroke="#526a7e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M272 469L272 496" fill="none" stroke="#526a7e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M768 469L768 496" fill="none" stroke="#526a7e" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="34" y="502" width="972" height="103" rx="12" fill="#edf7f6" stroke="#bad8d4"/>
+<text x="55" y="538" font-size="23" font-weight="700" fill="#147477" text-anchor="start">03  验证、适用域与复核</text>
+<text x="55" y="571" font-size="20" font-weight="400" fill="#27465d" text-anchor="start">§3.7–3.8｜留出未来批次 → 检查 RMSEP、Bias、T² / Q → 超域或漂移时复测。</text>
+<path d="M984 606V626H18V196H33" fill="none" stroke="#147477" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="520" y="657" font-size="20" font-weight="700" fill="#147477" text-anchor="middle">诊断失效 → 回查采样、参考值和仪器 → 修正后重新验证</text>
+<path d="M34 680L1006 680" fill="none" stroke="#c4d7e5" stroke-width="2"/>
+<text x="35" y="712" font-size="17" font-weight="400" fill="#526a7e" text-anchor="start">读图提示：箭头表示数据流或复核；左向右的短箭头只指 PCA 得分用于 PCR。</text>
+</g></svg>
