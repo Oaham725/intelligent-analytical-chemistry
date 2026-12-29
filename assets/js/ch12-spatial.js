@@ -42,7 +42,7 @@
           const count=j===1?b.a:b.b
           const value=count/(side/8)**2
           const color=heat[[0,2,4,8,12,16].filter(k=>value>k).length]
-          svg+='<rect x="'+(i%n*step)+'" y="'+(33+Math.floor(i/n)*step)+'" width="'+step+'" height="'+step+'" stroke="white" stroke-width=".75" fill="'+color+'"><title>第'+(Math.floor(i/n)+1)+'行，第'+(i%n+1)+'列，捕获 '+count+' 个分子</title></rect>'
+          svg+='<rect x="'+(i%n*step)+'" y="'+(33+Math.floor(i/n)*step)+'" width="'+step+'" height="'+step+'" stroke="white" stroke-width=".75" fill="'+color+'"><title>第'+(Math.floor(i/n)+1)+'行，第'+(i%n+1)+'列\n捕获总数：'+count+' 个分子\n归一化计数：'+value.toFixed(2)+' 个分子 / 64 μm²</title></rect>'
         })
         svg+=label(104,269,'共捕获 '+(j===1?m.a:m.b)+' 个分子',15)
       }
@@ -52,7 +52,15 @@
     heat.forEach((c,i)=>{svg+='<rect x="'+(250+i*41)+'" y="281" width="40" height="12" fill="'+c+'"/>'+label(270+i*41,310,['0','≤2','≤4','≤8','≤12','≤16','>16'][i],13)})
     return svg+label(623,297,'分子数 / 64 μm²',15)+'</svg>'
   }
-  if(typeof module!=='undefined' && module.exports){module.exports={measure,draw};return}
+  function gridSummary({bins,mixed}) {
+    const percent=count=>+(100*count/bins.length).toFixed(1)+'%'
+    const missing=key=>{
+      const count=bins.filter(bin=>bin[key]===0).length
+      return `${count} 格（${percent(count)}）`
+    }
+    return `共 ${bins.length} 格，其中 ${mixed} 格混合两类细胞（占 ${percent(mixed)}）。未检出目标 RNA 的网格：批次 A ${missing('a')}、批次 B ${missing('b')}。`
+  }
+  if(typeof module!=='undefined' && module.exports){module.exports={measure,draw,gridSummary};return}
   function mount(){
     const el=document.getElementById('spatial-lab')
     if(!el||el.shadowRoot)return
@@ -75,6 +83,7 @@
       <label>批次 A 的 RNA 捕获效率<output></output><input aria-label="批次 A 的 RNA 捕获效率" type="range" min="10" max="100" step="5" value="65"></label>
       <label>批次 B 的 RNA 捕获效率<output></output><input aria-label="批次 B 的 RNA 捕获效率" type="range" min="10" max="100" step="5" value="65"></label></div>
       <div id="plot"></div><div id="result" aria-live="polite"></div>
+      <p>增大网格只是合并已有计数，捕获的分子总数不变。未检出目标 RNA 的网格比例可能随之降低，但不同细胞的信号也更容易混在一起，空间细节随之减少。</p>
       <details><summary>模拟条件与计算方法</summary><p>128 μm 见方的组织分成 16 × 16 个边长 8 μm 的理想细胞。橙色和蓝色细胞各含目标 RNA 20 和 2 个分子。每个分子在各批次中按该批次设定的概率独立被捕获。固定随机种子 61，改变网格只合并计数。</p><p>混合格指同时覆盖两类细胞的网格。色阶按每格计数 × 64 / 边长² 划分，单位为每 64 μm² 捕获的分子数。最细网格恰好与细胞对齐，模型忽略扩散与边界偏移。这里仅模拟捕获效率造成的批次差异。</p></details>
       <footer><button id="csv">下载模拟数据 CSV</button><button id="svg">保存图解 SVG</button><a href="./code/ch12_exercises/spatial_grid.py" download>Python 练习</a></footer></section>`
     const inputs=[...root.querySelectorAll('input')]
@@ -86,8 +95,7 @@
       inputs[0].setAttribute('aria-valuetext',m.side+' 微米')
       root.querySelectorAll('output').forEach((o,i)=>o.value=[m.side+' μm',effA+'%',effB+'%'][i])
       get('plot').innerHTML=draw(m)
-      const zero=k=>m.bins.filter(b=>!b[k]).length
-      get('result').textContent=`共 ${m.bins.length} 格，其中 ${m.mixed} 格混合两类细胞（占 ${+(100*m.mixed/m.bins.length).toFixed(1)}%）。未检出目标 RNA 的网格数为批次 A ${zero('a')} 格、批次 B ${zero('b')} 格。`+(effA===effB ? (effA===100?'两批均捕获全部目标分子，热图一致。':'两批捕获效率相同，计数差异来自随机波动。') : '批次 '+(effA>effB?'A':'B')+' 的捕获效率更高，平均能检出更多分子。两批真实表达量相同。')
+      get('result').textContent=gridSummary(m)+(effA===effB ? (effA===100?'两批均捕获全部目标分子，热图一致。':'两批捕获效率相同，计数差异来自随机波动。') : '批次 '+(effA>effB?'A':'B')+' 的捕获效率更高，平均能检出更多分子。两批真实表达量相同。')
     }
     root.addEventListener('input',update)
     get('reset').onclick=()=>{inputs.forEach(i=>i.value=i.defaultValue);update()}

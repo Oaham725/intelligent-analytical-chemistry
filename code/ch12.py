@@ -52,7 +52,10 @@ def validate(seed, strength=1.0):
 def repeat(strength):
     # 每种强度复用相同的种子，保持细胞状态、噪声和分折一致。
     means = np.array([validate(seed, strength).mean(axis=1) for seed in range(20)])
-    return means.mean(axis=0), means.std(axis=0, ddof=1)
+    # 同一次模拟中，先对两种划分各自的五折结果取平均，再作差。
+    differences = means[:, 0] - means[:, 1]
+    results = np.column_stack((means, differences))
+    return results.mean(axis=0), results.std(axis=0, ddof=1)
 
 
 def main():
@@ -62,11 +65,11 @@ def main():
         print(label, " ".join(f"{r:6.2f}" for r in scores), f"    {scores.mean():.2f}")
 
     print("实验二  20 次重复的均值 ± 样本标准差")
-    print("背景强度    按细胞随机划分    按供体整组留出    均值之差")
+    print("背景强度    按细胞随机划分    按供体整组留出    配对差值")
     for strength in (0, 0.5, 1):
         avg, sd = repeat(strength)
         print(f"{strength:6.1f}      {avg[0]:.3f} ± {sd[0]:.3f}     "
-              f"{avg[1]:.3f} ± {sd[1]:.3f}       {round(float(avg[0]-avg[1]), 3) + 0.0:.3f}")
+              f"{avg[1]:.3f} ± {sd[1]:.3f}       {round(float(avg[2]), 3) + 0.0:.3f} ± {sd[2]:.3f}")
 
 
 if __name__ == "__main__":
