@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">第11章空间—光谱数据与质量评价</title>
+  <desc id="desc">从成像采样到高光谱立方体、像素谱矩阵、模型评价和独立样品验证的流程图。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#345a8a"/></marker>
+    <style>
+      .box{fill:#eef4fa;stroke:#345a8a;stroke-width:3;rx:20} .accent{fill:#e9f6f0;stroke:#2c7a58;stroke-width:3;rx:20}
+      .warn{fill:#fff4e5;stroke:#c77700;stroke-width:3;rx:20} .arrow{stroke:#345a8a;stroke-width:4;fill:none;marker-end:url(#arrow)}
+      .label{font-family:Arial,'Microsoft YaHei',sans-serif;font-size:28px;text-anchor:middle;fill:#18324b;font-weight:700}
+      .small{font-family:Arial,'Microsoft YaHei',sans-serif;font-size:22px;text-anchor:middle;fill:#18324b}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="800" y="58" class="label" font-size="36">空间—光谱数据如何支持可核查结论</text>
+  <rect class="box" x="70" y="150" width="300" height="180"/>
+  <text x="220" y="205" class="label">成像采样</text><text x="220" y="250" class="small">X、Y：空间位置</text><text x="220" y="285" class="small">λ：波长或 m/z</text>
+  <rect class="box" x="450" y="150" width="330" height="180"/>
+  <text x="615" y="205" class="label">X×Y×λ 立方体</text><text x="615" y="250" class="small">每个像素保存一条谱</text><text x="615" y="285" class="small">PSF、噪声和采样影响边界</text>
+  <path class="arrow" d="M370 240 H440"/>
+  <rect class="box" x="860" y="150" width="330" height="180"/>
+  <text x="1025" y="205" class="label">像素谱矩阵</text><text x="1025" y="250" class="small">行：像素（保留 x,y 索引）</text><text x="1025" y="285" class="small">列：波段 λ 或 m/z</text>
+  <path class="arrow" d="M780 240 H850"/>
+  <rect class="accent" x="1270" y="150" width="260" height="180"/>
+  <text x="1400" y="205" class="label">组分图</text><text x="1400" y="250" class="small">PCA / MCR / 分割</text><text x="1400" y="285" class="small">重新映射回空间</text>
+  <path class="arrow" d="M1190 240 H1260"/>
+  <rect class="warn" x="250" y="500" width="350" height="190"/>
+  <text x="425" y="555" class="label">质量评价</text><text x="425" y="600" class="small">Dice = 2|A∩B|/(|A|+|B|)</text><text x="425" y="635" class="small">IoU = |A∩B|/|A∪B|</text><text x="425" y="670" class="small">对象级：漏检、合并、拆分</text>
+  <path class="arrow" d="M1400 330 V430 H425 V490"/>
+  <rect class="accent" x="800" y="500" width="500" height="190"/>
+  <text x="1050" y="555" class="label">独立验证与边界</text><text x="1050" y="600" class="small">按样品、切片或采集批次划分</text><text x="1050" y="635" class="small">相邻图块随机切分会造成空间泄漏</text><text x="1050" y="670" class="small">合成数据结果不能替代真实外部验证</text>
+  <path class="arrow" d="M600 595 H790"/>
+  <text x="800" y="805" class="small">像素更小、图像更锐利或模型输出更大，都不能单独证明获得了更高的真实化学分辨率。</text>
+</svg>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第11章 化学成像交互实验 · G11</title>
+<style>
+  :root{
+    --blue:#345a8a; --blue2:#2c5a86; --bg:#f4f7fb; --card:#ffffff;
+    --line:#d5dee9; --ink:#22303f; --muted:#66758a; --red:#b0413e;
+    --amber:#9a6a17; --green:#3a7d54; --greenbg:#eef5ef; --redbg:#fdf3f2; --amberbg:#fdf7ec; --bluebg:#eef4fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.6}
+  header{background:linear-gradient(120deg,#27466b,#345a8a);color:#fff;padding:22px 20px 18px}
+  header h1{margin:0 0 6px;font-size:21px}
+  header p{margin:0;font-size:13px;opacity:.9}
+  main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab-btn{border:1.5px solid var(--line);background:#fff;color:var(--blue2);
+    padding:9px 16px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+  .tab-btn[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px 22px;box-shadow:0 2px 10px rgba(40,70,110,.05)}
+  .panel.active{display:block}
+  h2{font-size:17px;margin:2px 0 4px;color:var(--blue2)}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .controls{background:var(--bluebg);border:1px solid #cfdff0;border-radius:12px;padding:14px 14px 6px}
+  .ctrl{margin-bottom:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+  .ctrl output{color:var(--blue2);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--blue);height:26px}
+  .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:19px;font-weight:800;color:var(--blue2);font-variant-numeric:tabular-nums}
+  .stat .u{font-size:12px;color:var(--muted);font-weight:600}
+  canvas{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+  .canvas-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:640px){.canvas-row{grid-template-columns:1fr}}
+  .cap{font-size:12px;color:var(--muted);text-align:center;margin-top:5px}
+  .feedback{border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:14px;border:1px solid}
+  .feedback.good{background:var(--greenbg);border-color:#b9d2c0}
+  .feedback.warn{background:var(--amberbg);border-color:#e4cf9f}
+  .feedback.bad{background:var(--redbg);border-color:#e2bcb9}
+  .feedback b{display:block;margin-bottom:3px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+  button.reset{margin-top:6px;border:1px solid var(--blue);background:#fff;color:var(--blue2);
+    border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  button.reset:hover{background:var(--bluebg)}
+  .formula{font-family:ui-monospace,Consolas,monospace;background:#f0f4f9;border-radius:6px;padding:1px 6px;font-size:12.5px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>第11章 化学成像 · 交互探究模块（G11 组）</h1>
+  <p>拖动参数，观察“像素尺寸—光学分辨率—采样—信噪比”的区别，以及阈值如何同时改变掩膜指标。所有计算在本机浏览器完成，不上传任何数据。</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab-btn" id="tab-a" role="tab" aria-selected="true" aria-controls="panel-a">实验 A · 分辨率 / 采样 / SNR</button>
+    <button class="tab-btn" id="tab-b" role="tab" aria-selected="false" aria-controls="panel-b">实验 B · 阈值分割与 Dice/IoU</button>
+  </div>
+
+  <!-- ===================== 实验 A ===================== -->
+  <section class="panel active" id="panel-a" role="tabpanel">
+    <h2>缩小像素，能看到更小的结构吗？</h2>
+    <p class="sub">两个相距 Rayleigh 尺度的理想点源；蓝线为连续强度剖面，红点为当前像素间隔下的实际采样。</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctrl">
+          <label>波长 λ <output id="o-lam">600 nm</output></label>
+          <input type="range" id="s-lam" min="400" max="900" step="10" value="600">
+        </div>
+        <div class="ctrl">
+          <label>数值孔径 NA <output id="o-na">1.20</output></label>
+          <input type="range" id="s-na" min="0.30" max="1.45" step="0.01" value="1.20">
+        </div>
+        <div class="ctrl">
+          <label>样品面像素尺寸 Δx <output id="o-px">100 nm</output></label>
+          <input type="range" id="s-px" min="20" max="500" step="5" value="100">
+        </div>
+        <div class="ctrl">
+          <label>相对曝光/积分时间 t <output id="o-exp">1.0×</output></label>
+          <input type="range" id="s-exp" min="0.25" max="8" step="0.25" value="1">
+        </div>
+        <button class="reset" id="btn-reset-a">重置参数</button>
+      </div>
+      <div>
+        <canvas id="cv-a" width="680" height="280" aria-label="两点源剖面与采样示意图"></canvas>
+        <div class="cap">横轴为空间位置（nm）；红点/竖线表示数字采样，不代表光学分辨率。</div>
+        <div class="readouts">
+          <div class="stat"><div class="k">Rayleigh 尺度 d≈0.61λ/NA</div><div class="v"><span id="r-d">305</span><span class="u"> nm</span></div></div>
+          <div class="stat"><div class="k">每分辨单元像素 d/Δx</div><div class="v"><span id="r-spp">3.1</span><span class="u"> px</span></div></div>
+          <div class="stat"><div class="k">严格采样上限 λ/(4NA)</div><div class="v"><span id="r-nyq">125</span><span class="u"> nm</span></div></div>
+          <div class="stat"><div class="k">近似 SNR（S/√(S+B+σ²)）</div><div class="v" id="r-snr">9.6</div></div>
+        </div>
+        <div class="feedback good" id="fb-a"></div>
+        <p class="note">说明：SNR 采用教学近似——目标光子 S=150t、背景光子 B=60t、读出噪声方差 σ²=36；未模拟饱和。Rayleigh 判据是特定孔径与等强点假设下的尺度，强弱悬殊或低噪声参数估计时实际难度不同。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 实验 B ===================== -->
+  <section class="panel" id="panel-b" role="tabpanel">
+    <h2>Dice 很高，就代表组分测得准吗？</h2>
+    <p class="sub">在合成“组分峰图”上拖动阈值，观察预测掩膜（蓝=正确、橙=误检、绿=漏检）与 Dice/IoU 的联动。真值来自模糊加噪前的人为设定。</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctrl">
+          <label>分割阈值（强度 0–255）<output id="o-thr">120</output></label>
+          <input type="range" id="s-thr" min="0" max="255" step="1" value="120">
+        </div>
+        <div class="ctrl">
+          <label>噪声水平 <output id="o-noise">中</output></label>
+          <input type="range" id="s-noise" min="0" max="60" step="2" value="24">
+        </div>
+        <button class="reset" id="btn-regen">重新生成噪声</button>
+        <button class="reset" id="btn-reset-b">重置阈值</button>
+        <div class="legend" style="margin-top:14px">
+          <span><i class="sw" style="background:#7fb3e8"></i>正确 TP</span>
+          <span><i class="sw" style="background:#f0a35e"></i>误检 FP</span>
+          <span><i class="sw" style="background:#74c476"></i>漏检 FN</span>
+        </div>
+      </div>
+      <div>
+        <div class="canvas-row">
+          <div><canvas id="cv-obs" width="160" height="160"></canvas><div class="cap">观测峰图（PSF+噪声）</div></div>
+          <div><canvas id="cv-mask" width="160" height="160"></canvas><div class="cap">当前阈值分类结果</div></div>
+          <div><canvas id="cv-truth" width="160" height="160"></canvas><div class="cap">真值掩膜（模糊前）</div></div>
+        </div>
+        <div class="readouts">
+          <div class="stat"><div class="k">Dice = 2|A∩B|/(|A|+|B|)</div><div class="v" id="r-dice">–</div></div>
+          <div class="stat"><div class="k">IoU = |A∩B|/|A∪B|</div><div class="v" id="r-iou">–</div></div>
+          <div class="stat"><div class="k">由 IoU 换算 Dice</div><div class="v" id="r-conv">–</div></div>
+          <div class="stat"><div class="k">最优阈值附近 Dice</div><div class="v" id="r-best">–</div></div>
+        </div>
+        <div class="feedback warn" id="fb-b"></div>
+        <p class="note">提醒：阈值与形态学操作改变的是对象几何掩膜，不是化学浓度校准。为让边界更整齐而做的增强/平滑可能改变像素强度，使分割指标上升却让峰面积定量出现系统偏差；细胞合并、漏检还需对象级计数指标。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  配套代码：<span class="formula">code/ch11_g11_hyperspectral_case.py</span>（PCA/峰积分、阈值扫描、图块泄漏距离、Wiener 去卷积）。结论依据教材第11章及 CARE(2018)、Cellpose3(2025)、MEISTER(2024) 等文献，详见年度引文页。
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){return document.getElementById(id);};
+
+  /* ---------- 标签切换（键盘可达：button 原生） ---------- */
+  var tabs=[["tab-a","panel-a"],["tab-b","panel-b"]];
+  tabs.forEach(function(pair,i){
+    $(pair[0]).addEventListener("click",function(){
+      tabs.forEach(function(p,j){
+        $(p[0]).setAttribute("aria-selected", j===i ? "true":"false");
+        $(p[1]).classList.toggle("active", j===i);
+      });
+    });
+  });
+
+  /* ================= 实验 A ================= */
+  var sLam=$("s-lam"),sNa=$("s-na"),sPx=$("s-px"),sExp=$("s-exp");
+  function gauss(x,c,sig){return Math.exp(-0.5*Math.pow((x-c)/sig,2));}
+
+  function drawA(){
+    var lam=+sLam.value, na=+sNa.value, px=+sPx.value, t=+sExp.value;
+    $("o-lam").textContent=lam+" nm";
+    $("o-na").textContent=na.toFixed(2);
+    $("o-px").textContent=px+" nm";
+    $("o-exp").textContent=t.toFixed(2)+"×";
+
+    var d=0.61*lam/na, nyq=lam/(4*na), spp=d/px;
+    var S=150*t, B=60*t, snr=S/Math.sqrt(S+B+36);
+    $("r-d").textContent=Math.round(d);
+    $("r-nyq").textContent=Math.round(nyq);
+    $("r-spp").textContent=spp.toFixed(1);
+    $("r-snr").textContent=snr.toFixed(1);
+
+    var fb=$("fb-a"), cls, title, msg;
+    if(px > d/2){
+      cls="bad"; title="采样不足（欠采样风险）";
+      msg="当前 Δx="+px+" nm 大于约 d/2="+Math.round(d/2)+" nm，每个 Rayleigh 单元不足约 2 个像素，较粗采样可能丢掉系统本可提供的细节。注意：此时限制来自采样间隔，而不是像素“不够小”本身。";
+    }else if(px < nyq){
+      cls="warn"; title="采样很密（过采样），但光学分辨率没有提高";
+      msg="Δx 已小于严格采样参考 λ/(4NA)="+Math.round(nyq)+" nm。继续缩小像素只会让显示更平滑、文件更大，Rayleigh 尺度仍约 "+Math.round(d)+" nm；要分辨更小结构需更短 λ、更大 NA、特殊编码照明或有依据的计算重建。";
+    }else{
+      cls="good"; title="采样基本合适";
+      msg="Δx 处于约 λ/(4NA) 到 d/2 之间，采样与当前光学分辨率匹配。但像素清晰不等于能定量：仍需校准曝光、背景、PSF 与信号—浓度关系。";
+    }
+    if(t>=4){
+      msg+=" 另外，"+t.toFixed(1)+"× 长曝光可能导致饱和、光漂白或运动模糊，SNR 公式的稳定假设会失效。";
+      if(cls==="good") cls="warn";
+    }
+    fb.className="feedback "+cls;
+    fb.innerHTML="<b>"+title+"</b>"+msg;
+
+    /* 绘制剖面 */
+    var cv=$("cv-a"), ctx=cv.getContext("2d");
+    var W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
+    var padL=46,padR=16,padT=18,padB=34;
+    var pw=W-padL-padR, ph=H-padT-padB;
+    var half=2.3*d;
+    function X(nm){return padL+(nm+half)/(2*half)*pw;}
+    var sig=0.21*lam/na;
+    var ymax=1.05;
+    function Y(v){return padT+ph-(v/ymax)*ph;}
+
+    ctx.strokeStyle="#e6ecf3";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(padL,padT+ph);ctx.lineTo(W-padR,padT+ph);ctx.stroke();
+    ctx.fillStyle="#8a97a5";ctx.font="11px sans-serif";ctx.textAlign="right";
+    ctx.fillText("强度",padL-8,padT+8);
+
+    /* 连续剖面 */
+    ctx.beginPath();
+    for(var i=0;i<=pw;i++){
+      var nm=-half+(i/pw)*2*half;
+      var v=gauss(nm,-d/2,sig)+gauss(nm,d/2,sig);
+      var x=padL+i,y=Y(v);
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle="#345a8a";ctx.lineWidth=2.4;ctx.stroke();
+
+    /* 采样茎 */
+    ctx.fillStyle="#d05a4f";ctx.strokeStyle="rgba(208,90,79,.55)";ctx.lineWidth=1;
+    var start=Math.ceil(-half/px)*px;
+    for(var q=start;q<=half;q+=px){
+      var sv=gauss(q,-d/2,sig)+gauss(q,d/2,sig);
+      var sx=X(q),sy=Y(sv),base=Y(0);
+      ctx.beginPath();ctx.moveTo(sx,base);ctx.lineTo(sx,sy);ctx.stroke();
+      ctx.beginPath();ctx.arc(sx,sy,3.2,0,Math.PI*2);ctx.fill();
+    }
+    /* Rayleigh 标注 */
+    ctx.strokeStyle="#3a7d54";ctx.setLineDash([5,4]);ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(X(-d/2),padT);ctx.lineTo(X(-d/2),padT+ph);
+    ctx.moveTo(X(d/2),padT);ctx.lineTo(X(d/2),padT+ph);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#3a7d54";ctx.textAlign="center";ctx.font="12px sans-serif";
+    ctx.fillText("两峰间距 d≈"+Math.round(d)+" nm",X(0),padT+12);
+    ctx.fillStyle="#66758a";
+    ctx.fillText("−"+Math.round(half),padL,H-12);
+    ctx.fillText("0",X(0),H-12);
+    ctx.fillText("+"+Math.round(half),W-padR,H-12);
+  }
+  [sLam,sNa,sPx,sExp].forEach(function(s){s.addEventListener("input",drawA);});
+  $("btn-reset-a").addEventListener("click",function(){
+    sLam.value=600;sNa.value=1.20;sPx.value=100;sExp.value=1;drawA();
+  });
+
+  /* ================= 实验 B ================= */
+  var N=160;
+  var sThr=$("s-thr"),sNoise=$("s-noise");
+  var obs=new Float32Array(N*N), truth=new Uint8Array(N*N);
+  var seed=42;
+  function rng(){ // mulberry32
+    seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);
+    t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;
+  }
+  function gauss2(x,y,cx,cy,r){var d2=(x-cx)*(x-cx)+(y-cy)*(y-cy);return Math.exp(-d2/(2*(r*0.55)*(r*0.55)));}
+
+  function buildObs(){
+    seed=seed; // 保留当前种子（重新生成时外部改变）
+    for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+      var a1=gauss2(x,y,58,80,30), a2=gauss2(x,y,104,80,24);
+      var t=(a1>0.55||a2>0.55)?1:0; truth[y*N+x]=t;
+      var sig=+sNoise.value/255;
+      // 轻微照明梯度 + 高斯噪声（Box-Muller）
+      var grad=0.85+0.25*((x/N-0.5)*(x/N-0.5)+(y/N-0.5)*(y/N-0.5));
+      var u=Math.max(rng(),1e-9), v=rng();
+      var nz=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+      var val=grad*(0.15+0.95*Math.max(a1,a2))+sig*nz;
+      obs[y*N+x]=Math.max(0,Math.min(1,val));
+    }
+    scanBest();
+  }
+  function diceAt(thr){
+    var inter=0,predN=0,truthN=0;
+    for(var i=0;i<N*N;i++){
+      var p=obs[i]*255>=thr, t=truth[i];
+      if(p)predN++; if(t)truthN++;
+      if(p&&t)inter++;
+    }
+    var dice=2*inter/(predN+truthN+1e-9);
+    var union=predN+truthN-inter;
+    var iou=inter/(union+1e-9);
+    return {dice:dice,iou:iou};
+  }
+  var bestDice=0,bestThr=128;
+  function scanBest(){
+    bestDice=0;
+    for(var t=0;t<=255;t++){var m=diceAt(t);if(m.dice>bestDice){bestDice=m.dice;bestThr=t;}}
+    $("r-best").textContent=bestDice.toFixed(3)+" @"+bestThr;
+  }
+  function drawB(){
+    var thr=+sThr.value;
+    $("o-thr").textContent=thr;
+    $("o-noise").textContent=(+sNoise.value<=10?"低":+sNoise.value<=34?"中":"高");
+    var m=diceAt(thr);
+    $("r-dice").textContent=m.dice.toFixed(3);
+    $("r-iou").textContent=m.iou.toFixed(3);
+    $("r-conv").textContent=(2*m.iou/(1+m.iou)).toFixed(3);
+
+    var cvO=$("cv-obs"),cxO=cvO.getContext("2d"),imO=cxO.createImageData(N,N);
+    var cvM=$("cv-mask"),cxM=cvM.getContext("2d"),imM=cxM.createImageData(N,N);
+    for(var i=0;i<N*N;i++){
+      var g=Math.round(obs[i]*255);
+      imO.data[i*4]=g;imO.data[i*4+1]=g;imO.data[i*4+2]=g;imO.data[i*4+3]=255;
+      var p=obs[i]*255>=thr, t=truth[i];
+      var r=0,gg=0,b=0;
+      if(p&&t){r=127;gg=179;b=232;}        // TP 蓝
+      else if(p&&!t){r=240;gg=163;b=94;}   // FP 橙
+      else if(!p&&t){r=116;gg=196;b=124;}  // FN 绿
+      else {r=24;gg=28;b=36;}
+      imM.data[i*4]=r;imM.data[i*4+1]=gg;imM.data[i*4+2]=b;imM.data[i*4+3]=255;
+    }
+    cxO.putImageData(imO,0,0);
+    cxM.putImageData(imM,0,0);
+
+    var cvT=$("cv-truth"),cxT=cvT.getContext("2d"),imT=cxT.createImageData(N,N);
+    for(var j=0;j<N*N;j++){var c=truth[j]?230:30;imT.data[j*4]=c;imT.data[j*4+1]=c;imT.data[j*4+2]=c;imT.data[j*4+3]=255;}
+    cxT.putImageData(imT,0,0);
+
+    var fb=$("fb-b"),cls,title,msg;
+    if(thr<bestThr-18){
+      cls="bad";title="阈值偏低：误检（橙色）增多";
+      msg="大量背景与噪声被划入前景，预测面积偏大。Dice="+m.dice.toFixed(3)+"、IoU="+m.iou.toFixed(3)+"；此时若用掩膜内总强度做定量，背景会被错误计入。";
+    }else if(thr>bestThr+18){
+      cls="bad";title="阈值偏高：漏检（绿色）增多";
+      msg="较弱的边缘或低丰度区域被切掉，组分面积与积分强度系统性偏低。Dice="+m.dice.toFixed(3)+"、IoU="+m.iou.toFixed(3)+"。";
+    }else{
+      cls="good";title="接近本组合成数据的最佳阈值";
+      msg="Dice="+m.dice.toFixed(3)+"、IoU="+m.iou.toFixed(3)+"，且满足 Dice=2IoU/(1+IoU)。但这是像素重合指标：它不评价峰面积/浓度是否无偏，也不统计两个相邻对象是否被合并；换样品、曝光或染色批次后阈值需重新校准。";
+    }
+    fb.className="feedback "+cls;fb.innerHTML="<b>"+title+"</b>"+msg;
+  }
+  sThr.addEventListener("input",drawB);
+  sNoise.addEventListener("input",function(){buildObs();drawB();});
+  $("btn-regen").addEventListener("click",function(){seed=(Math.random()*1e9)|0;buildObs();drawB();});
+  $("btn-reset-b").addEventListener("click",function(){sThr.value=120;sNoise.value=24;seed=42;buildObs();drawB();});
+
+  buildObs();drawA();drawB();
+})();
+</script>
+</body>
+</html>

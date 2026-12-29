@@ -245,7 +245,11 @@
   }
   function mount() {
     var book = global.IAC_TEXTBOOK_DATA || {};
-    document.querySelectorAll('[data-textbook-lab]').forEach(function (root) { if (root.dataset.tlMounted) return; var c = book[root.getAttribute('data-textbook-lab')]; if (c) { root.dataset.tlMounted = 'true'; mountLab(root, c); } });
+    document.querySelectorAll('[data-textbook-lab]').forEach(function (root) {
+      if (root.dataset.tlMounted || root.dataset.suppressDefault === 'true') return;
+      var c = book[root.getAttribute('data-textbook-lab')];
+      if (c) { root.dataset.tlMounted = 'true'; mountLab(root, c); }
+    });
     document.querySelectorAll('[data-textbook-recall]').forEach(function (root) { if (root.dataset.tlMounted) return; var c = book[root.getAttribute('data-textbook-recall')]; if (c) { root.dataset.tlMounted = 'true'; mountRecall(root, c); } });
   }
   var api = { models: models, mount: mount, rmse: rmse };

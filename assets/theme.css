@@ -344,6 +344,19 @@ body {
 .lab-inline-question h5 { margin: 0 0 .65rem; color: var(--lab-ink); font-size: .94rem; }
 
 .lab-note { margin-top: 0; border-left-color: #0b6095; background: #edf7fb; }
+.ch11-console { margin: 1rem 0 1.4rem; padding: 1.1rem; border: 1px solid #c6dce8; border-radius: 14px; background: linear-gradient(135deg, #f5fbfe, #eef7f4); box-shadow: 0 5px 16px rgba(28, 85, 112, .08); }
+.ch11-console__intro h3 { margin: 0 0 .3rem; color: #164b68; font-size: 1.15rem; }
+.ch11-console__intro p { margin: 0 0 .9rem; color: #426b7c; font-size: .9rem; }
+.ch11-console__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.ch11-console__grid label { display: grid; gap: .42rem; padding: .7rem; border: 1px solid #d2e4ec; border-radius: 10px; background: #fff; color: #315e73; font-weight: 700; }
+.ch11-console__grid output { color: #0b6f9d; font-family: Consolas, monospace; font-weight: 800; }
+.ch11-console__grid input { width: 100%; accent-color: #117eb1; }
+.ch11-console__results { display: grid; grid-template-columns: 8rem 8rem minmax(0, 1fr); gap: .7rem; align-items: center; margin-top: .8rem; }
+.ch11-console__results > div { display: grid; gap: .2rem; padding: .65rem .75rem; border-radius: 10px; background: #164f6c; color: #fff; }
+.ch11-console__results span { font-size: .75rem; opacity: .82; }
+.ch11-console__results strong { color: #fff !important; font-size: 1.35rem; }
+.ch11-console__figure { display: block; width: 100%; margin-top: .8rem; border: 1px solid #d2e4ec; border-radius: 10px; background: #fff; }
+.ch11-console__results p { margin: 0; padding: .7rem .8rem; border-radius: 10px; background: #fff; color: #426b7c; font-size: .88rem; }
 .lab-note strong { color: #0b6095; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
@@ -355,6 +368,7 @@ body {
   .lab-option-grid, .lab-record-grid, .lab-plot-wrap { grid-template-columns: 1fr; }
   .lab-match-row { grid-template-columns: 1fr; gap: .4rem; }
   .lab-select-wrap { max-width: 100%; }
+  .ch11-console__grid, .ch11-console__results { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
