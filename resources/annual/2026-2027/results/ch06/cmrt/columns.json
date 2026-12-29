@@ -1,0 +1,34 @@
+{
+  "ADH": {
+    "rows": 5416,
+    "literature_sources": 338,
+    "molecules_flat": 2780,
+    "scaffolds": 975,
+    "mirror_pairs": 2188,
+    "duplicate_rows": 35,
+    "chiral_equal_pairs": 337,
+    "literature_iso_overlap": [
+      159,
+      191,
+      187,
+      199,
+      195
+    ]
+  },
+  "ODH": {
+    "rows": 4972,
+    "literature_sources": 371,
+    "molecules_flat": 2393,
+    "scaffolds": 813,
+    "mirror_pairs": 2041,
+    "duplicate_rows": 131,
+    "chiral_equal_pairs": 82,
+    "literature_iso_overlap": [
+      602,
+      506,
+      496,
+      580,
+      514
+    ]
+  }
+}

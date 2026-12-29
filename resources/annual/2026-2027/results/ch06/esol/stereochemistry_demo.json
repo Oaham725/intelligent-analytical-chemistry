@@ -1,0 +1,12 @@
+{
+  "source": "controlled structural examples; no measured labels",
+  "smiles": [
+    "C[C@H](O)C(=O)O",
+    "C[C@@H](O)C(=O)O"
+  ],
+  "morgan_similarity_without_chirality": 1.0,
+  "morgan_similarity_with_chirality": 0.6923076923076923,
+  "reflection_distance_matrix_max_abs_difference_A": 0.0,
+  "signed_volume_original_A3": 2.236265686662051,
+  "signed_volume_mirrored_A3": -2.236265686662051
+}

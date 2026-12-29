@@ -1,0 +1,124 @@
+{
+  "rows_raw": 25867,
+  "rows_used": 25864,
+  "columns": 25,
+  "literature_sources": 644,
+  "stereo_smiles": 23779,
+  "flat_smiles": 12761,
+  "nonpositive_or_missing_rt": 1,
+  "invalid_source_rows": 2,
+  "duplicate_rows": 284,
+  "mirror_pairs": {
+    "n": 10697,
+    "groups_skipped_as_ambiguous": 164,
+    "pairs_with_equal_RT": 0,
+    "pairs_within_0.2_min": 10,
+    "abs_dlogRT_median": 0.07575285295107625,
+    "abs_dRT_median_min": 2.700000000000003,
+    "share_above_repeat_median": 0.9489576516780406,
+    "share_above_repeat_p90": 0.20473029821445266
+  },
+  "cross_literature_repeats": {
+    "n_pairs": 626,
+    "abs_dlogRT_median": 0.024764728258903634,
+    "abs_dlogRT_p90": 0.14826670692812272
+  },
+  "elution_order_across_literature": {
+    "entries_reported_by_2_or_more_sources": 254,
+    "entries_with_opposite_order": 54,
+    "share_opposite": 0.2125984251968504,
+    "by_column": {
+      "ODH": {
+        "entries": 88,
+        "opposite": 31
+      },
+      "OJH": {
+        "entries": 42,
+        "opposite": 2
+      },
+      "ADH": {
+        "entries": 22,
+        "opposite": 7
+      },
+      "ASH": {
+        "entries": 19,
+        "opposite": 2
+      },
+      "IA": {
+        "entries": 18,
+        "opposite": 7
+      },
+      "IC3": {
+        "entries": 16,
+        "opposite": 0
+      },
+      "AZ": {
+        "entries": 14,
+        "opposite": 0
+      },
+      "ICH": {
+        "entries": 7,
+        "opposite": 1
+      },
+      "OD3": {
+        "entries": 6,
+        "opposite": 0
+      },
+      "AD3": {
+        "entries": 6,
+        "opposite": 0
+      },
+      "IC": {
+        "entries": 4,
+        "opposite": 2
+      },
+      "IF": {
+        "entries": 3,
+        "opposite": 0
+      },
+      "OZ3": {
+        "entries": 2,
+        "opposite": 2
+      },
+      "ID": {
+        "entries": 2,
+        "opposite": 0
+      },
+      "IG": {
+        "entries": 1,
+        "opposite": 0
+      },
+      "IB": {
+        "entries": 1,
+        "opposite": 0
+      },
+      "AS": {
+        "entries": 1,
+        "opposite": 0
+      },
+      "OJ3": {
+        "entries": 1,
+        "opposite": 0
+      },
+      "IE": {
+        "entries": 1,
+        "opposite": 0
+      }
+    }
+  },
+  "chiral_morgan_on_mirror_pairs": {
+    "unique_molecule_pairs": 10034,
+    "radius_1": {
+      "identical_fingerprints": 3461,
+      "share": 0.34492724735897945
+    },
+    "radius_2": {
+      "identical_fingerprints": 923,
+      "share": 0.09198724337253339
+    },
+    "radius_3": {
+      "identical_fingerprints": 521,
+      "share": 0.05192346023520032
+    }
+  }
+}

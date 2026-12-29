@@ -1,0 +1,11 @@
+﻿split,comparison,model_a,model_b,n_repeats,a_better,mean_RMSE_a,mean_RMSE_b,mean_difference_b_minus_a
+random,只换表示（Ridge）,descriptor_ridge,morgan_ridge,30,30,0.96929,1.17847,0.209175
+random,只换表示（随机森林）,descriptor_rf,morgan_rf,30,30,0.688544,1.18627,0.49773
+random,只换回归器（描述符）,descriptor_ridge,descriptor_rf,30,0,0.96929,0.688544,-0.280746
+random,只换回归器（Morgan）,morgan_ridge,morgan_rf,30,15,1.17847,1.18627,0.00780854
+random,同时换表示和回归器（原教学包的对照）,descriptor_ridge,morgan_rf,30,30,0.96929,1.18627,0.216984
+scaffold,只换表示（Ridge）,descriptor_ridge,morgan_ridge,30,29,1.06245,1.5582,0.495746
+scaffold,只换表示（随机森林）,descriptor_rf,morgan_rf,30,30,0.837305,1.69769,0.860386
+scaffold,只换回归器（描述符）,descriptor_ridge,descriptor_rf,30,1,1.06245,0.837305,-0.225145
+scaffold,只换回归器（Morgan）,morgan_ridge,morgan_rf,30,25,1.5582,1.69769,0.139494
+scaffold,同时换表示和回归器（原教学包的对照）,descriptor_ridge,morgan_rf,30,29,1.06245,1.69769,0.635241

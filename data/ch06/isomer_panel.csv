@@ -1,0 +1,13 @@
+set,name_zh,smiles,boiling_point_C,note
+C4H10O,1-丁醇,CCCCO,117.7,
+C4H10O,(R)-2-丁醇,CC[C@@H](C)O,99.5,对映体沸点相同
+C4H10O,(S)-2-丁醇,CC[C@H](C)O,99.5,对映体沸点相同
+C4H10O,异丁醇,CC(C)CO,108.0,
+C4H10O,叔丁醇,CC(C)(C)O,82.4,
+C4H10O,乙醚,CCOCC,34.6,
+C4H10O,甲基丙基醚,CCCOC,38.8,
+C4H10O,甲基异丙基醚,COC(C)C,30.8,
+alkene,"顺-1,2-二氯乙烯",Cl/C=C\Cl,60.1,
+alkene,"反-1,2-二氯乙烯",Cl/C=C/Cl,47.6,
+alkane,癸烷,CCCCCCCCCC,174.1,
+alkane,十二烷,CCCCCCCCCCCC,216.3,

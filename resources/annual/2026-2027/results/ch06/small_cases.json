@@ -1,0 +1,426 @@
+{
+  "rdkit_version": "2026.09.1",
+  "isomer_panel": {
+    "molecules": [
+      {
+        "name": "1-丁醇",
+        "smiles": "CCCCO",
+        "boiling_point_C": 117.7,
+        "MolWt": 74.12,
+        "HBD": 1,
+        "HBA": 1,
+        "TPSA": 20.23,
+        "CrippenLogP": 0.779
+      },
+      {
+        "name": "(R)-2-丁醇",
+        "smiles": "CC[C@@H](C)O",
+        "boiling_point_C": 99.5,
+        "MolWt": 74.12,
+        "HBD": 1,
+        "HBA": 1,
+        "TPSA": 20.23,
+        "CrippenLogP": 0.777
+      },
+      {
+        "name": "(S)-2-丁醇",
+        "smiles": "CC[C@H](C)O",
+        "boiling_point_C": 99.5,
+        "MolWt": 74.12,
+        "HBD": 1,
+        "HBA": 1,
+        "TPSA": 20.23,
+        "CrippenLogP": 0.777
+      },
+      {
+        "name": "异丁醇",
+        "smiles": "CC(C)CO",
+        "boiling_point_C": 108.0,
+        "MolWt": 74.12,
+        "HBD": 1,
+        "HBA": 1,
+        "TPSA": 20.23,
+        "CrippenLogP": 0.635
+      },
+      {
+        "name": "叔丁醇",
+        "smiles": "CC(C)(C)O",
+        "boiling_point_C": 82.4,
+        "MolWt": 74.12,
+        "HBD": 1,
+        "HBA": 1,
+        "TPSA": 20.23,
+        "CrippenLogP": 0.777
+      },
+      {
+        "name": "乙醚",
+        "smiles": "CCOCC",
+        "boiling_point_C": 34.6,
+        "MolWt": 74.12,
+        "HBD": 0,
+        "HBA": 1,
+        "TPSA": 9.23,
+        "CrippenLogP": 1.043
+      },
+      {
+        "name": "甲基丙基醚",
+        "smiles": "CCCOC",
+        "boiling_point_C": 38.8,
+        "MolWt": 74.12,
+        "HBD": 0,
+        "HBA": 1,
+        "TPSA": 9.23,
+        "CrippenLogP": 1.043
+      },
+      {
+        "name": "甲基异丙基醚",
+        "smiles": "COC(C)C",
+        "boiling_point_C": 30.8,
+        "MolWt": 74.12,
+        "HBD": 0,
+        "HBA": 1,
+        "TPSA": 9.23,
+        "CrippenLogP": 1.041
+      }
+    ],
+    "distinct_by_representation": {
+      "分子式": {
+        "distinct_values": 1,
+        "merged_groups": [
+          [
+            "1-丁醇",
+            "(R)-2-丁醇",
+            "(S)-2-丁醇",
+            "异丁醇",
+            "叔丁醇",
+            "乙醚",
+            "甲基丙基醚",
+            "甲基异丙基醚"
+          ]
+        ]
+      },
+      "分子量 + 氢键供体数 + 氢键受体数 + TPSA": {
+        "distinct_values": 2,
+        "merged_groups": [
+          [
+            "1-丁醇",
+            "(R)-2-丁醇",
+            "(S)-2-丁醇",
+            "异丁醇",
+            "叔丁醇"
+          ],
+          [
+            "乙醚",
+            "甲基丙基醚",
+            "甲基异丙基醚"
+          ]
+        ]
+      },
+      "再加 Crippen logP": {
+        "distinct_values": 5,
+        "merged_groups": [
+          [
+            "(R)-2-丁醇",
+            "(S)-2-丁醇",
+            "叔丁醇"
+          ],
+          [
+            "乙醚",
+            "甲基丙基醚"
+          ]
+        ]
+      },
+      "MACCS 键": {
+        "distinct_values": 7,
+        "merged_groups": [
+          [
+            "(R)-2-丁醇",
+            "(S)-2-丁醇"
+          ]
+        ]
+      },
+      "Morgan（半径 2，不含手性）": {
+        "distinct_values": 7,
+        "merged_groups": [
+          [
+            "(R)-2-丁醇",
+            "(S)-2-丁醇"
+          ]
+        ]
+      },
+      "Morgan（半径 2，含手性）": {
+        "distinct_values": 8,
+        "merged_groups": []
+      },
+      "规范 SMILES（去掉立体）": {
+        "distinct_values": 7,
+        "merged_groups": [
+          [
+            "(R)-2-丁醇",
+            "(S)-2-丁醇"
+          ]
+        ]
+      },
+      "规范 SMILES（保留立体）": {
+        "distinct_values": 8,
+        "merged_groups": []
+      }
+    }
+  },
+  "stereo_and_counts": {
+    "butan-2-ol_enantiomers": {
+      "morgan_without_chirality": 1.0,
+      "morgan_with_chirality": 0.6666666666666666
+    },
+    "dichloroethene_cis_trans": {
+      "same_MolWt_TPSA_logP": true,
+      "morgan_without_stereo": 1.0,
+      "morgan_with_stereo": 0.42857142857142855
+    },
+    "decane_dodecane": {
+      "radius_1": {
+        "bit": 1.0,
+        "count": 0.8333333333333334
+      },
+      "radius_2": {
+        "bit": 1.0,
+        "count": 0.8235294117647058
+      },
+      "radius_3": {
+        "bit": 1.0,
+        "count": 0.8095238095238095
+      },
+      "radius_4": {
+        "bit": 0.9285714285714286,
+        "count": 0.7916666666666666
+      }
+    }
+  },
+  "chirality_visibility": {
+    "2-丁醇": {
+      "smiles": [
+        "CC[C@@H](C)O",
+        "CC[C@H](C)O"
+      ],
+      "tanimoto_with_chirality": {
+        "radius_1": 0.8,
+        "radius_2": 0.6666666666666666,
+        "radius_3": 0.6666666666666666,
+        "radius_5": 0.6666666666666666
+      }
+    },
+    "乳酸": {
+      "smiles": [
+        "C[C@H](O)C(=O)O",
+        "C[C@@H](O)C(=O)O"
+      ],
+      "tanimoto_with_chirality": {
+        "radius_1": 0.8181818181818182,
+        "radius_2": 0.6923076923076923,
+        "radius_3": 0.6923076923076923,
+        "radius_5": 0.6923076923076923
+      }
+    },
+    "1-溴-2,2-二芳基乙烷型（手性碳带两个芳环）": {
+      "smiles": [
+        "BrC[C@H](c1ccccc1)c1cc(-c2ccccc2)cc(-c2ccccc2)c1",
+        "BrC[C@@H](c1ccccc1)c1cc(-c2ccccc2)cc(-c2ccccc2)c1"
+      ],
+      "tanimoto_with_chirality": {
+        "radius_1": 1.0,
+        "radius_2": 1.0,
+        "radius_3": 0.9459459459459459,
+        "radius_5": 0.7547169811320755
+      }
+    },
+    "甲基苯基亚砜（手性硫）": {
+      "smiles": [
+        "C[S@](=O)c1ccccc1",
+        "C[S@@](=O)c1ccccc1"
+      ],
+      "tanimoto_with_chirality": {
+        "radius_1": 1.0,
+        "radius_2": 1.0,
+        "radius_3": 1.0,
+        "radius_5": 1.0
+      },
+      "charge_separated": {
+        "smiles": [
+          "C[S@+]([O-])c1ccccc1",
+          "C[S@@+]([O-])c1ccccc1"
+        ],
+        "radius_2_with_chirality": 0.6842105263157895
+      }
+    },
+    "乙基甲基苯基氧化膦（手性磷）": {
+      "smiles": [
+        "CC[P@](C)(=O)c1ccccc1",
+        "CC[P@@](C)(=O)c1ccccc1"
+      ],
+      "tanimoto_with_chirality": {
+        "radius_1": 1.0,
+        "radius_2": 1.0,
+        "radius_3": 1.0,
+        "radius_5": 1.0
+      }
+    }
+  },
+  "folding": {
+    "molecule": "布洛芬",
+    "distinct_environments_radius_2": 26,
+    "on_bits_by_length": {
+      "64": 22,
+      "128": 24,
+      "256": 25,
+      "512": 25,
+      "1024": 25,
+      "2048": 25
+    }
+  },
+  "wl_pair": {
+    "molecules": {
+      "十氢萘": "C1CCC2CCCCC2C1",
+      "联环戊烷": "C1CCC(C1)C1CCCC1"
+    },
+    "formula": "C10H18",
+    "wl_round_0": {
+      "十氢萘": [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "联环戊烷": [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C"
+      ]
+    },
+    "radius_3_count_with_redundant_environments": 1.0,
+    "wl_histograms_identical_per_round": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "morgan_tanimoto": {
+      "radius_1": {
+        "bit": 1.0,
+        "count": 1.0
+      },
+      "radius_2": {
+        "bit": 1.0,
+        "count": 1.0
+      },
+      "radius_3": {
+        "bit": 1.0,
+        "count": 0.875
+      },
+      "radius_4": {
+        "bit": 0.9166666666666666,
+        "count": 0.8536585365853658
+      }
+    }
+  },
+  "mirror_geometry": {
+    "molecule": "(R)-2-丁醇",
+    "distance_matrix_max_abs_difference_A": 0.0,
+    "signed_volume_A3": -2.038695787943446,
+    "signed_volume_mirrored_A3": 2.038695787943446
+  },
+  "boltzmann": {
+    "temperature_K": 298.15,
+    "population_ratio_per_kcal": {
+      "0.5": 2.325426359460313,
+      "1.0": 5.407607753272844,
+      "2.0": 29.24222161325658
+    }
+  },
+  "hammett": {
+    "n_points": 8,
+    "all_sigma": {
+      "rho": 2.5640412051597616,
+      "intercept": 0.17985186198094746,
+      "R2": 0.8865242508992982
+    },
+    "p_nitro_uses_sigma_minus": {
+      "rho": 2.059741331682543,
+      "intercept": 0.1532919304271425,
+      "R2": 0.9793743512843004
+    },
+    "through_origin_rho": {
+      "all_sigma": 2.765720369056068,
+      "p_nitro_uses_sigma_minus": 2.191216076237829
+    },
+    "without_p_nitro": {
+      "rho": 1.9443011965674244,
+      "intercept": 0.15636557753515198,
+      "R2": 0.9461441091814782
+    },
+    "points": [
+      {
+        "label": "H",
+        "pKa": 9.99,
+        "sigma": 0.0,
+        "sigma_minus": 0.0
+      },
+      {
+        "label": "p-CH3",
+        "pKa": 10.26,
+        "sigma": -0.17,
+        "sigma_minus": -0.17
+      },
+      {
+        "label": "m-CH3",
+        "pKa": 10.09,
+        "sigma": -0.07,
+        "sigma_minus": -0.07
+      },
+      {
+        "label": "p-OCH3",
+        "pKa": 10.05,
+        "sigma": -0.27,
+        "sigma_minus": -0.27
+      },
+      {
+        "label": "p-Cl",
+        "pKa": 9.41,
+        "sigma": 0.23,
+        "sigma_minus": 0.23
+      },
+      {
+        "label": "m-Cl",
+        "pKa": 9.12,
+        "sigma": 0.37,
+        "sigma_minus": 0.37
+      },
+      {
+        "label": "m-NO2",
+        "pKa": 8.36,
+        "sigma": 0.71,
+        "sigma_minus": 0.71
+      },
+      {
+        "label": "p-NO2",
+        "pKa": 7.15,
+        "sigma": 0.78,
+        "sigma_minus": 1.27
+      }
+    ]
+  }
+}

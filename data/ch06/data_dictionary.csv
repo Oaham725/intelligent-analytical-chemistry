@@ -1,0 +1,44 @@
+file,field,unit,meaning
+data/ch06/delaney-processed.csv,Compound ID,,化合物名称（原数据给出）
+data/ch06/delaney-processed.csv,smiles,,分子的 SMILES
+data/ch06/delaney-processed.csv,measured log solubility in mols per litre,log10(mol/L),实测水溶解度的对数，本章的预测目标
+data/ch06/delaney-processed.csv,ESOL predicted log solubility in mols per litre,log10(mol/L),原论文模型的预测值，本章不使用
+data/ch06/isomer_panel.csv,set,,例子所属的组：C4H10O、alkene、alkane
+data/ch06/isomer_panel.csv,name_zh,,中文名称
+data/ch06/isomer_panel.csv,smiles,,带立体信息的 SMILES
+data/ch06/isomer_panel.csv,boiling_point_C,°C,正常沸点
+data/ch06/phenol_pka.csv,substituent,,取代基；H 表示苯酚本身
+data/ch06/phenol_pka.csv,position,,取代位置：meta 或 para
+data/ch06/phenol_pka.csv,pKa,,水溶液中的 pKa
+data/ch06/phenol_pka.csv,sigma,,Hammett 取代基常数 σ
+data/ch06/phenol_pka.csv,sigma_minus,,σ⁻；只有对位硝基与 σ 不同
+results/ch06/esol/molecules.csv,source_row,,原 CSV 中零起始的行号
+results/ch06/esol/molecules.csv,smiles,,RDKit 规范化后的带立体 SMILES，用作分子身份
+results/ch06/esol/molecules.csv,formula,,分子式
+results/ch06/esol/molecules.csv,scaffold,,Bemis–Murcko 骨架的 SMILES；无环分子记为 ACYCLIC
+results/ch06/esol/molecules.csv,logS,log10(mol/L),实测水溶解度的对数
+results/ch06/esol/molecules.csv,MolWt,g/mol,分子量
+results/ch06/esol/molecules.csv,LogP,,Wildman–Crippen 计算 logP
+results/ch06/esol/molecules.csv,TPSA,Å²,拓扑极性表面积
+results/ch06/esol/molecules.csv,HBD / HBA,个,氢键供体数 / 受体数
+results/ch06/esol/molecules.csv,RotatableBonds / RingCount / AromaticAtoms,个,可旋转键数 / 环数 / 芳香原子数
+results/ch06/esol/metrics.csv,seed,,划分用的随机种子（42–71）
+results/ch06/esol/metrics.csv,split,,random：按分子身份随机留出；scaffold：按骨架留出
+results/ch06/esol/metrics.csv,model,,mean、descriptor_ridge、descriptor_rf、morgan_ridge、morgan_rf
+results/ch06/esol/metrics.csv,RMSE / MAE / R2,logS 单位 / logS 单位 / 无,测试集上的误差和决定系数
+results/ch06/esol/metrics.csv,scaffold_overlap,个,训练集和测试集共有的骨架组数
+results/ch06/esol/metrics.csv,mean_train_similarity,,测试分子到训练集最大 Tanimoto 相似度的平均值
+results/ch06/esol/metrics.csv,large_groups_in_test,,测试集中出现的大骨架组，分号分隔；空表示没有
+results/ch06/esol/metrics.csv,n_test_acyclic,条,测试集中无环分子的记录数
+results/ch06/esol/predictions.csv,row_id,,molecules.csv 中零起始的行号
+results/ch06/esol/predictions.csv,observed / predicted / residual / abs_error,logS 单位,实测值 / 预测值 / 预测减实测 / 绝对误差
+results/ch06/esol/predictions.csv,max_train_tanimoto,,到训练集的最大 Tanimoto 相似度
+results/ch06/esol/predictions.csv,nearest_train_row,,训练集中最相似分子的 row_id
+results/ch06/cmrt/metrics.csv,column,,色谱柱：ADH 或 ODH
+results/ch06/cmrt/metrics.csv,split,,row、molecule、scaffold、literature
+results/ch06/cmrt/metrics.csv,model,,conditions、descriptors、morgan_plain、morgan_chiral
+results/ch06/cmrt/metrics.csv,R2_logRT,,折外预测对 log10(保留时间) 的决定系数
+results/ch06/cmrt/metrics.csv,median_abs_error_min,min,保留时间绝对误差的中位数
+results/ch06/cmrt/metrics.csv,elution_order_accuracy,,分组折外顺序平均得分，预测并列给半分，按行不计
+results/ch06/cmrt/metrics.csv,n_pairs_scored,对,计入的镜像对数
+results/ch06/cmrt/metrics.csv,iso_overlap_rows,行,跨折汇总的训练中见过相同立体身份的测试记录数
