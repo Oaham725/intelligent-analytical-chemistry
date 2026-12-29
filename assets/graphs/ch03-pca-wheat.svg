@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 584" width="1040" height="584" role="img" aria-labelledby="title desc" xml:lang="zh-CN"><title id="title">保留 99.01% 方差，为什么仍丢了蛋白信号？</title><desc id="desc">合成教学数据。S1 的两通道为 0.18、0.22，S2 为 0.22、0.18，仅保留 PC1 都得到 0.20、0.20，补回 PC2 后读数恢复。四个校准样品的 PC1 解释方差为 99.01%。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#526a7e"/></marker></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" fill="#17334b">
+<rect x="0" y="0" width="1040" height="584" rx="0" fill="#fff" stroke="none"/>
+<text x="34" y="33" font-size="17" font-weight="700" fill="#147477" text-anchor="start">§3.4.2 · 基础图解</text>
+<text x="34" y="78" font-size="34" font-weight="700" fill="#17334b" text-anchor="start">保留 99.01% 方差，仍可能丢掉蛋白信号</text>
+<text x="35" y="111" font-size="19" font-weight="400" fill="#526a7e" text-anchor="start">四份样品用于求 PCA；图中仅展示共同背景相同的 S1 和 S2。</text>
+<circle cx="44" cy="149" r="5.8" fill="#175d9b"/>
+<text x="60" y="156" font-size="20" font-weight="700" fill="#175d9b" text-anchor="start">S1｜蛋白 11%</text>
+<rect x="240" y="144" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<text x="261" y="156" font-size="20" font-weight="700" fill="#9d4c22" text-anchor="start">S2｜蛋白 13%</text>
+<text x="1006" y="156" font-size="17" font-weight="400" fill="#526a7e" text-anchor="end">合成教学数据 · x₁、x₂ 为无量纲读数</text>
+<rect x="34" y="182" width="304" height="267" rx="12" fill="#f8fbfd" stroke="#c4d7e5"/>
+<text x="54" y="215" font-size="22" font-weight="700" fill="#17334b" text-anchor="start">01  原始读数</text>
+<text x="54" y="242" font-size="17" font-weight="400" fill="#526a7e" text-anchor="start">同一平均值，通道方向相反</text>
+<path d="M126 350.0L297 350.0" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="115" y="355.0" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.18</text>
+<path d="M126 311.99999999999994L297 311.99999999999994" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="115" y="316.99999999999994" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.20</text>
+<path d="M126 274.0L297 274.0" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="115" y="279.0" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.22</text>
+<text x="137" y="387" font-size="19" font-weight="700" fill="#27465d" text-anchor="middle">x₁</text>
+<text x="285" y="387" font-size="19" font-weight="700" fill="#27465d" text-anchor="middle">x₂</text>
+<path d="M137 350.0L285 274.0" fill="none" stroke="#175d9b" stroke-width="3"/>
+<circle cx="137" cy="350.0" r="5.8" fill="#175d9b"/>
+<circle cx="285" cy="274.0" r="5.8" fill="#175d9b"/>
+<path d="M137 274.0L285 350.0" fill="none" stroke="#9d4c22" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="132" y="269.0" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<rect x="280" y="345.0" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<text x="54" y="425" font-size="18" font-weight="700" fill="#17334b" text-anchor="start">通道差：−0.04 / +0.04</text>
+<rect x="368" y="182" width="304" height="267" rx="12" fill="#edf5fb" stroke="#c4d7e5"/>
+<text x="388" y="215" font-size="22" font-weight="700" fill="#17334b" text-anchor="start">02  只留 PC1</text>
+<text x="388" y="242" font-size="17" font-weight="400" fill="#526a7e" text-anchor="start">秩一重构并加回训练均值</text>
+<path d="M460 350.0L631 350.0" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="449" y="355.0" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.18</text>
+<path d="M460 311.99999999999994L631 311.99999999999994" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="449" y="316.99999999999994" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.20</text>
+<path d="M460 274.0L631 274.0" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="449" y="279.0" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.22</text>
+<text x="471" y="387" font-size="19" font-weight="700" fill="#27465d" text-anchor="middle">x₁</text>
+<text x="619" y="387" font-size="19" font-weight="700" fill="#27465d" text-anchor="middle">x₂</text>
+<path d="M471 311.99999999999994L619 311.99999999999994" fill="none" stroke="#175d9b" stroke-width="3"/>
+<circle cx="471" cy="311.99999999999994" r="5.8" fill="#175d9b"/>
+<circle cx="619" cy="311.99999999999994" r="5.8" fill="#175d9b"/>
+<path d="M471 311.99999999999994L619 311.99999999999994" fill="none" stroke="#9d4c22" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="466" y="306.99999999999994" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<rect x="614" y="306.99999999999994" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<rect x="463" y="303.99999999999994" width="16" height="16" rx="0" fill="none" stroke="#9d4c22"/>
+<circle cx="471" cy="311.99999999999994" r="5.8" fill="#175d9b"/>
+<rect x="611" y="303.99999999999994" width="16" height="16" rx="0" fill="none" stroke="#9d4c22"/>
+<circle cx="619" cy="311.99999999999994" r="5.8" fill="#175d9b"/>
+<text x="388" y="425" font-size="18" font-weight="700" fill="#17334b" text-anchor="start">两条线重合；通道差均为 0</text>
+<rect x="702" y="182" width="304" height="267" rx="12" fill="#f8fbfd" stroke="#c4d7e5"/>
+<text x="722" y="215" font-size="22" font-weight="700" fill="#17334b" text-anchor="start">03  补回 PC2</text>
+<text x="722" y="242" font-size="17" font-weight="400" fill="#526a7e" text-anchor="start">双通道信息在此例恢复</text>
+<path d="M794 350.0L965 350.0" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="783" y="355.0" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.18</text>
+<path d="M794 311.99999999999994L965 311.99999999999994" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="783" y="316.99999999999994" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.20</text>
+<path d="M794 274.0L965 274.0" fill="none" stroke="#c4d7e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="783" y="279.0" font-size="15" font-weight="400" fill="#526a7e" text-anchor="end">0.22</text>
+<text x="805" y="387" font-size="19" font-weight="700" fill="#27465d" text-anchor="middle">x₁</text>
+<text x="953" y="387" font-size="19" font-weight="700" fill="#27465d" text-anchor="middle">x₂</text>
+<path d="M805 350.0L953 274.0" fill="none" stroke="#175d9b" stroke-width="3"/>
+<circle cx="805" cy="350.0" r="5.8" fill="#175d9b"/>
+<circle cx="953" cy="274.0" r="5.8" fill="#175d9b"/>
+<path d="M805 274.0L953 350.0" fill="none" stroke="#9d4c22" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="800" y="269.0" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<rect x="948" y="345.0" width="10" height="10" rx="0" fill="#9d4c22" stroke="none"/>
+<text x="722" y="425" font-size="18" font-weight="700" fill="#17334b" text-anchor="start">通道差：−0.04 / +0.04</text>
+<path d="M342 310L364 310" fill="none" stroke="#526a7e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M676 310L698 310" fill="none" stroke="#526a7e" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="35" y="492" font-size="20" font-weight="700" fill="#17334b" text-anchor="start">PC1 同向变化：99.01% 方差（共同背景）；PC2 反向变化：0.99%（本例的蛋白信息）。</text>
+<text x="35" y="529" font-size="18" font-weight="400" fill="#526a7e" text-anchor="start">条件：只按列中心化、不缩放；在这套合成校准数据中，背景与蛋白变化正交。</text>
+<text x="35" y="558" font-size="18" font-weight="400" fill="#526a7e" text-anchor="start">箭头是重构顺序，不代表时间。真实光谱中，目标信号可分布在多个方向。</text>
+</g></svg>

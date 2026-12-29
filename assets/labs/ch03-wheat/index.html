@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小麦蛋白定量　投影与预测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f8;color:#183446;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:2.4rem 3.2%}
+h1{margin:.2em 0 .35em;font-size:clamp(23px,3.6vw,34px);line-height:1.38;letter-spacing:.01em}
+h2{font-size:1.17rem;margin:0 0 .65em}
+p{margin:.6em 0}small,.hint{font-size:.91rem;color:#466073}
+header small{font-weight:700;color:#006d71}
+section,details{background:white;border:1px solid #d4e1e6;padding:1.3rem;border-radius:8px;margin-top:1rem}
+.split{display:grid;grid-template-columns: .92fr 1.08fr;gap:1rem}
+input{accent-color:#086871}input[type=range]{display:block;width:100%;margin:.6rem 0 1.15rem}
+select,button{background:white;color:#164c66;border:1px solid #95acb9;border-radius:4px;font:inherit;padding:.33rem .65rem;cursor:pointer}
+select{display:block;width:100%;margin:.4rem 0 .75rem}button:hover{background:#eef6fb}
+label{font-weight:600}output{float:right;font-weight:600;color:#006666}
+.buttons{display:flex;gap:7px;flex-wrap:wrap}button{font-size:.91rem}
+figure{margin:0}svg{width:100%;max-height:232px;display:block}
+figcaption{color:#3c5d73;font-size:.94rem}
+b{color:#0d6268}summary{cursor:pointer;font-weight:650}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;border-bottom:1px solid #dce7ec;padding:.47rem .35rem}th{background:#eaf3f5}td:first-child,th:first-child{text-align:left}
+#judge{border-left:3px solid #af5524;padding-left:.8rem;margin-bottom:0;color:#60351d}
+@media(max-width:735px){.split{grid-template-columns:1fr;gap:0}main{padding:1rem 3.5%}section,details{padding:1rem}th,td{font-size:.88rem}h2{font-size:1.07rem}}
+</style>
+<main>
+<header><small>智能分析化学　第 3 章　合成教学数据</small>
+<h1>留下 99.01% 的方差，蛋白信号还在吗？</h1>
+<p>测试样品 T1 的蛋白参考值为 <b>11.5%</b>。先猜一猜，两个通道同时升高与反向偏移，哪种情况会影响预测？再调整下方参数。</p></header>
+<noscript>请在支持 JavaScript 的本地浏览器中打开。也可按主稿第 5 页手算。</noscript>
+<div class="split">
+<section><h2>改变测量条件</h2>
+<label for="keep">PCR 保留的主成分</label>
+<select id="keep"><option value="1">只留 PC1　99.01%</option><option value="2">保留 PC1 和 PC2　100%</option></select>
+<label for="same">同向偏移 u</label><output id="uv" for="same"></output>
+<input type="range" min="-0.04" max="0.04" step="0.005" value="0" id="same">
+<label for="diff">反向偏移 v</label><output id="vv" for="diff"></output>
+<input type="range" min="-0.02" max="0.02" step="0.005" value="0" id="diff">
+<div class="buttons"><button id="reset">恢复初值</button><button id="both">各加 0.02</button><button id="opp">一加一减 0.01</button></div>
+<p class="hint">x₁ = 0.29 + u + v，x₂ = 0.31 + u − v。各预设只改通道偏移，“恢复初值”同时还原成分数。</p>
+</section>
+<section><h2>观察 T1 的两个通道</h2>
+<figure>
+<svg viewBox="0 0 430 240" role="img" aria-label="当前通道读数与选定主成分重构值。确切数值在图下方列出。">
+<g stroke="#d9e5e9"><path d="M63 24H400 M63 112H400 M63 200H400"/></g>
+<g fill="#405969" font-size="16"><text x="10" y="29">0.38</text><text x="10" y="117">0.30</text><text x="10" y="205">0.22</text><text x="96" y="229">x₁</text><text x="329" y="229">x₂</text></g>
+<g id="obs" fill="#135e91" stroke="#135e91"><line x1="106" x2="340" stroke-width="4" id="ol"/><circle id="o1" cx="106" r="6"/><circle id="o2" cx="340" r="6"/></g>
+<g fill="none" stroke="#aa4b1c" stroke-width="3.3"><line x1="106" x2="340" id="rl" stroke-dasharray="9 8"/><rect id="r1" x="96" width="20" height="20"/><rect id="r2" x="330" width="20" height="20"/></g></svg>
+<figcaption><span style="color:#135e91">蓝色实线为读数</span> <strong id="obsval"></strong><br><span style="color:#9b4419">棕色虚线为重构</span> <strong id="recval"></strong></figcaption>
+</figure>
+<p>当前通道差为 <b id="xd"></b>，读数均为无量纲模拟值。</p>
+</section>
+</div>
+<section aria-live="polite"><h2>比较同一测试集的定量结果</h2>
+<table><thead><tr><th>模型</th><th>T1 预测</th><th>RMSEP</th><th>Bias</th></tr></thead>
+<tbody><tr><td id="model"></td><td id="py"></td><td id="pr"></td><td id="pb"></td></tr>
+<tr><td>PLS(1)</td><td id="ly"></td><td id="lr"></td><td id="lb"></td></tr></tbody></table>
+<p class="hint">RMSEP 与 Bias 按 4 份测试样品计算，单位为百分点。误差取预测减参考。PLS 始终从原始两通道建模，不经过左侧的 PCA 截断。</p>
+<p id="judge"></p></section>
+<details><summary>对照推理与计算边界</summary>
+<p>训练集取共同背景 b = ±0.20，蛋白百分数值 y = 11、13，作交叉组合。原始读数为 0.40 + b ± 0.02(y − 12)。测试集改取 b = ±0.10 和 y = 11.5、12.5。各样品同时施加相同的 u、v。</p>
+<p>只做列中心化。背景与蛋白变化正交，PC1 保留两通道均值，PC2 保留差值。PCR(1) 恒报 12%。PCR(2) 与 PLS(1) 的预测值均为 12 + 25(x₁ − x₂)。这是本题的解析解，参数改变时没有重新拟合模型。</p>
+<p>另用固定的单主成分监控模型检查 T1。T² = (x₁ + x₂ − 0.80)² / [2 × (0.32 / 3)]，Q = (x₁ − x₂)² / 2。当前 <b id="diag"></b>。点击“一加一减 0.01”，观察 Q 降为零时蛋白预测的变化。</p>
+<p>本例忽略随机噪声，仅展示投影损失和通道偏移。真实小麦的特征波长、校准系数和监控阈值需要用实际样品验证。</p></details>
+</main>
+<script>
+"use strict";
+const get = key => document.getElementById(key);
+const put = (key,t) => {get(key).textContent=t};
+const fmt = (x,n=3,sign=false) => (sign && x>1e-10 ? "+" : "")+(Math.abs(x)<1e-10?0:x).toFixed(n);
+const ycoord = v => 112-(v-.30)*1100;
+function trial(m,u,v){
+  const data = [[-.1,11.5],[-.1,12.5],[.1,11.5],[.1,12.5]].map(([b,y])=>{
+    const dx=.02*(y-12)+v, x1=.4+b+u+dx, x2=.4+b+u-dx;
+    const l=12+25*(x1-x2), p=(m===1?12:l);
+    return {x1,x2,y,p,l};
+  });
+  function score(f){
+    const e=data.map(row=>row[f]-row.y);
+    return {pred:data[0][f],bias:e.reduce((s,t)=>s+t,0)/4,rmse:Math.sqrt(e.reduce((s,t)=>s+t*t,0)/4)};
+  }
+  const {x1,x2}=data[0],mid=(x1+x2)/2;
+  return {o:[x1,x2],r:m===1?[mid,mid]:[x1,x2],p:score("p"),l:score("l"),
+    T2:(x1+x2-.80)**2/(2*(.32/3)),q:(x1-x2)**2/2};
+}
+function refresh(){
+  const m=Number(get("keep").value),u=Number(get("same").value),v=Number(get("diff").value);
+  const h=trial(m,u,v);
+  put("uv",fmt(u,3,true));put("vv",fmt(v,3,true));
+  for(const key of ["o","r"]){
+    h[key].forEach((value,i)=>{
+      const y=ycoord(value);
+      get(key+"l").setAttribute("y"+(i+1),y);
+      get(key+(i+1)).setAttribute(key==="o"?"cy":"y",key==="o"?y:y-10);
+    });
+    put(key==="o"?"obsval":"recval",h[key].map(t=>fmt(t)).join("，"));
+  }
+  put("model","PCR("+m+")");put("xd",fmt(h.o[0]-h.o[1],3,true));
+  for(const name of ["p","l"]){
+    put(name+"y",fmt(h[name].pred,2)+"%");
+    put(name+"r",fmt(h[name].rmse,2));put(name+"b",fmt(h[name].bias,2,true));
+  }
+  put("diag","T² = "+fmt(h.T2,4)+"，Q = "+fmt(h.q,6));
+  const msg=m===1?"只留 PC1，重构后的通道差为零，PCR 只能报训练均值。":"补回 PC2 后，PCR 与 PLS 都用到了通道差。";
+  put("judge",msg+(v===0?"同向偏移在相减时抵消，PLS 的预测不变。":"反向偏移使 PLS 预测误差变为 "+fmt(50*v,2,true)+" 个百分点。"));
+}
+function preset(u,v,k){
+  if(k)get("keep").value=String(k);get("same").value=String(u);get("diff").value=String(v);refresh();
+}
+get("reset").onclick=()=>preset(0,0,1);
+get("both").onclick=()=>preset(.02,0);
+get("opp").onclick=()=>preset(0,.01);
+for(const id of ["same","diff","keep"])get(id).addEventListener("input",refresh);
+get("keep").addEventListener("change",refresh);
+refresh();
+</script>
+</html>
