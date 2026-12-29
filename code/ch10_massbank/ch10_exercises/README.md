@@ -26,7 +26,7 @@ python3 ch10_exercises/test_ch10.py
 
 以下`data/`与`results/`短路径均相对于`code/ch10_massbank/ch10_exercises/`目录，不是终端当前的`code/ch10_massbank/`目录。
 
-第一条命令重新生成 `data/references.json`、`data/queries.json`、`data/teaching_ri.json`、`data/source_manifest.json` 及 `results/` 的结果。原始txt不会被改写。第二条命令运行基础模块及扩展模块共19项有明确判据的测试。`requirements.txt`说明无需额外安装软件包。
+第一条命令重新生成 `data/references.json`、`data/queries.json`、`data/teaching_ri.json`、`data/source_manifest.json` 及 `results/` 的结果。原始txt不会被改写。第二条命令运行基础模块及扩展模块共20项有明确判据的测试。`requirements.txt`说明无需额外安装软件包。
 
 随包`results/run.log`、`results/test.log`保存交付核对记录；测试重跑时结果输出到终端，需另行保存本次输出，不会自动更新`test.log`。如果系统命令名为 `python`，可相应替换。
 
@@ -37,6 +37,8 @@ python3 ch10_exercises/test_ch10.py
 建立所有 `|m_q-m_r|≤0.3 Da` 的候选峰配对，按质量误差从小到大、强度乘积从大到小、索引顺序依次贪心匹配。每个峰最多匹配一次。该做法适用于本例相隔约1 Da的名义质量EI峰；密集高分辨谱应采用更合适的全局分配、ppm容差和同位素规则。
 
 `c = Σ_(一对一匹配峰) I_q I_r / (sqrt(Σ_全部查询峰 I_q²) × sqrt(Σ_全部参考峰 I_r²))`
+
+**竞争峰反例。** 设查询峰为 100.00、100.25，参考峰为 100.20、100.50，强度均为 1，容差为 0.30 Da。贪心先取误差最小的 100.25 ↔ 100.20（0.05 Da），余下两峰相差 0.50 Da，不能配对。两谱范数均为 √2，故余弦为 1/2。若按 m/z 升序逐一配对，误差分别为 0.20 和 0.25 Da，均在容差内，余弦为 2/2 = 1。密集谱中若多个峰争用同一候选峰，局部优先减小质量差并不保证配对数最多或余弦最大。
 
 分母包含未匹配峰，避免只保留共有峰导致虚高。零谱时数学余弦未定义；程序以0作哨兵值并独立拒识，`cosine_defined=false`明确标记，不把它当作测得的零相似度。库内按c降序返回Top-3（相同分数按名称排序，仅用于保证重现）。名义m/z容差0.3 Da只是本例预设值，不适用于所有仪器。未做强度平方根、m/z加权、背景扣除、去卷积或仪器专有分数计算。
 
@@ -92,7 +94,7 @@ RI融合练习直接指定假设同一非极性柱、同一方法下的模拟值
 - `results/evidence_failures.svg`：Q2排序变化、Q3歧义、Q4缺失、Q5冲突；可编辑。
 - `results/reference_mirror.svg`：两条真实公开间/对二甲苯EI谱镜像图，c=0.997864；可编辑。
 - `results/rt_alignment.svg`：模拟检查点残差可视化；可编辑。
-- `results/run.log`、`results/test.log`：实际运行与19项测试记录。
+- `results/run.log`、`results/test.log`：原交付时的运行与19项测试记录（不含新增的竞争峰测试）。
 
 SVG内全部文字和线条可编辑，适合教材改图。使用图时同时保留原始来源、作者与许可说明。
 
