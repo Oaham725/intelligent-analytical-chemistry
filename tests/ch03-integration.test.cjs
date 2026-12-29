@@ -8,7 +8,7 @@ const read = name => readFileSync(path.join(__dirname, '..', name), 'utf8');
 const chapter = read('docs/ch03.md');
 const names = ['pcadiag', 'pls', 'batch', 'permutation', 'domain'].map(n => 'ch03-extra-' + n);
 
-test('第三章六项活动各出现一次，且五项扩展实验的数据先于组件加载', () => {
+test('第三章六项活动各出现一次，数据先于组件加载，年度链接指向对应的 ch03 小节', () => {
   const page = read('index.html');
   const script = file => {
     const tag = 'src="assets/js/' + file + '.js"';
@@ -17,6 +17,11 @@ test('第三章六项活动各出现一次，且五项扩展实验的数据先�
   };
   assert.ok(script('ch03-extra-data') < script('ch03-extra-labs'));
   assert.ok(script('ch03-wheat-lab') < page.indexOf('docsify.min.js'));
+  // Docsify 会把以 # 开头的 Markdown 链接当作当前页锚点。
+  for (const section of ['ppt', 'questions', 'references']) {
+    const link = '](/resources/annual/2026-2027/' + section + '/README.md#ch03)';
+    assert.equal(chapter.split(link).length, 2, section);
+  }
   for (const name of [...names, 'ch03-wheat-decision']) {
     assert.equal(chapter.split('data-lab="' + name + '"').length, 2, name);
   }
