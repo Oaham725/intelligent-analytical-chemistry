@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>9.3 · 杂散光实验</title>
+<style>body{background:#f1f6f6;font:17px/1.7 system-ui;color:#18334b;margin:5% auto;max-width:850px;padding:0 16px}main{background:white;padding:5%;border-radius:18px}h1{line-height:1.3;font-size:clamp(24px,4vw,36px)}b,output{color:#006e68}label{display:block}input{width:100%;accent-color:#006e68}svg{width:100%}button{background:#163b53;color:white;border:none;border-radius:6px;padding:10px 18px}#read{background:#e6f4f2;padding:16px;border-left:4px solid #00796e}small{color:#536b79}</style>
+<main><b>09 / 光谱分析　·　UV–VIS</b><h1>吸光度还能随浓度翻倍吗？</h1>
+<p>把真实吸光度从 2 提到 4，比较虚线和实线。再把杂散光调到零，查看两条曲线何时重合。</p>
+<label>真实吸光度 A　<output id="av"></output><input type="range" id="a" min="0" max="5" step=".01" value="3"></label>
+<label>杂散光占入射光比例 s　<output id="sv"></output><input type="range" id="s" min="0" max="1" step=".01" value=".1"></label>
+<svg viewBox="0 0 550 335" role="img" aria-label="横轴真实吸光度，纵轴测得吸光度，虚线为理想值，实线为测量值"><g id="grid"></g><path d="M50 285L520 35" stroke="#617287" stroke-width="2" stroke-dasharray="6 5"/><path id="line" fill="none" stroke="#00796e" stroke-width="4"/><circle id="dot" r="7" fill="#ce5226"/><text x="15" y="21">测得 A</text><text x="415" y="330">真实 A →</text></svg>
+<div id="read" aria-live="polite"></div><p>参比光强为 I₀，样品和空白均叠加相同的 sI₀。测得 A = −log₁₀[(10⁻ᴬ + s)/(1 + s)]。曲线变平时，微小的读数噪声会造成较大的浓度反演误差。可先稀释复测并检验回收率。</p>
+<button id="reset">恢复初始条件</button>　<small>教学模拟 · 假设样品无散射，吸收物种不变</small></main>
+<script>
+const el=id=>document.getElementById(id);
+for(let i=0;i<=5;i++){let x=50+94*i,y=285-50*i;el('grid').innerHTML+='<path stroke="#dbe6e9" d="M50 '+y+'H520 M'+x+' 35V285"/><text x="27" y="'+(y+5)+'">'+i+'</text><text x="'+(x-5)+'" y="307">'+i+'</text>'}
+function draw(){
+let a=+el('a').value,s=el('s').value/100,f=x=>-Math.log10((10**(-x)+s)/(1+s));
+el('av').value=a.toFixed(2);el('sv').value=(100*s).toFixed(2)+'%';
+el('line').setAttribute('d',Array.from({length:251},(_,i)=>(i?'L':'M')+(50+94*i/50)+' '+(285-50*f(i/50))).join(' '));
+el('dot').setAttribute('cx',50+94*a);el('dot').setAttribute('cy',285-50*f(a));
+el('read').textContent='测得 A = '+f(a).toFixed(3)+'　低估量 = '+Math.max(0,a-f(a)).toFixed(3)+'　'+(s?'读数上限 ≈ '+Math.log10((1+s)/s).toFixed(3):'理想线性响应，无有限上限')}
+document.oninput=draw;el('reset').onclick=()=>{el('a').value=3;el('s').value=.1;draw()};draw()
+</script></html>
