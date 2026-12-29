@@ -60,6 +60,55 @@
 1. McNaughton, A. D. *et al.* [Machine Learning Models for Predicting Molecular UV–Vis Spectra with Quantum Mechanical Properties](https://doi.org/10.1021/acs.jcim.2c01662). *Journal of Chemical Information and Modeling* **63**, 1462–1471 (2023).
    - 用途：以 UV–Vis 谱预测为例，连接量子化学、分子表示和机器学习，讨论模型对异构体谱学差异的预测边界。
 
+2. Shang, L.; Bao, X.; Peng, H. *et al.* [Time-resolved photon counting Fourier-transform micro-spectroscopy enables simultaneous Raman and fluorescence lifetime imaging](https://doi.org/10.1038/s41377-025-02020-8). *Light: Science & Applications* **2025**, 14, 378. PMCID: PMC12569202.
+   - 用途：9.5.3 前沿主卡。用脉冲激发 + SPAD 时间标记 + 傅里叶干涉仪把光子到达时间作为第二分离轴；547 ps 时间分辨、最高 0.05 cm⁻¹ 光谱分辨、−1000–10,000 cm⁻¹ 可调范围；同时给出 R6G/Si 与荧光微球验证以及混合时间窗/硬件边界。
+
+3. Li, S.; Li, H.; Li, Y. *et al.* [Photon-counting Raman spectroscopy at a MHz spectral rate for biochemical imaging of an entire organism](https://doi.org/10.1038/s41467-025-59030-8). *Nature Communications* **2025**, 16, 3808. PMCID: PMC12019549.
+   - 用途：9.5 导语、9.5.3 辅卡。160 根多模光纤把拉曼位移展宽成时间延迟，SiPM 单光子计数在 1 MHz 速率获取 −300–4300 cm⁻¹ 全谱；说明弱信号的光子预算/读出噪声限制，作者明确“单光子事件 ≠ 单分子检测”。
+
+4. Bell, S. E. J.; Charron, G.; Cortés, E. *et al.* [Towards Reliable and Quantitative Surface-Enhanced Raman Scattering (SERS): From Key Parameters to Good Analytical Practice](https://doi.org/10.1002/anie.201908154). *Angewandte Chemie International Edition* **2020**, 59 (14), 5454–5462.
+   - 用途：9.5.4 的 SERS 定量实践依据。支撑“增强因子随热点/吸附变化、内标与同批次校准、报告重复与空白”等边界；本包据此补写 SERS/TERS 段落。
+
+5. Long, D. A. [The Raman Effect: A Unified Treatment of the Theory of Raman Scattering by Molecules](https://doi.org/10.1002/0470845767). Wiley: Chichester, **2002**.
+   - 用途：9.5.1–9.5.2 的经典理论来源。拉曼散射截面、Stokes/anti-Stokes 的布居与频率因子、强度定义（功率与光子数）及共振边界的系统处理。
+
+6. McCreery, R. L. [Raman Spectroscopy for Chemical Analysis](https://doi.org/10.1002/0471721646). Wiley: New York, **2000**.
+   - 用途：9.5 导语/9.5.3 的经典实验依据。自发拉曼截面远低于荧光吸收/发射截面、荧光背景与探测噪声、仪器响应与定量校准的经典讨论。
+
+7. Lux, A.; Conti, C.; Botteon, A.; Mosca, S.; Matousek, P. [Shifted-excitation Raman difference spectroscopy and charge-shifting detection coupled with spatially offset Raman spectroscopy for heritage science](https://doi.org/10.1039/D4AN01280A). *The Analyst* **2025**, 150 (6), 1140–1150.
+   - 用途：9.5.3 的荧光/环境光抑制延伸阅读。比较常规拉曼、SERDS、电荷转移探测、SERDS+SORS 对快速变化的干扰背景；用于说明差分/时间域方法需要匹配硬件与采集时序（非主卡）。
+
+8. Raman, C. V.; Krishnan, K. S. [A New Type of Secondary Radiation](https://doi.org/10.1038/121501c0). *Nature* **1928**, 121, 501–502.
+   - 用途：9.5.1 的历史原始来源。拉曼效应的首次报告；作为“非弹性散射/新类型次级辐射”的经典引文。
+
+9. Coca-López, N.; Alcolea-Rodriguez, V.; Bañares, M. Á. *et al.* [Artificial Intelligence-Powered Raman Spectroscopy through Open Science and FAIR Principles](https://doi.org/10.1021/acsnano.5c09165). *ACS Nano* **2025**, 19 (44), 38189–38218.
+   - 用途：第一版 G09 主卡保留为跨节延伸阅读：拉曼数据的格式、元数据与本体碎片化限制跨实验室模型复用；对应 9.8/14 的数据治理，不占用本 9.5 主卡。
+
+#### 9.1–9.2 能级与仪器响应
+
+1. NIST. [Atomic Spectroscopy: An Introduction](https://physics.nist.gov/Pubs/AtSpec/AtSpec.PDF). 能级差、频率与真空波长的关系。
+2. UC Davis. [IR and Raman Activity](https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_205%3A_Symmetry_Spectroscopy_and_Structure/03%3A_Vibrational_Spectroscopy/3.06%3A_IR_and_Raman_Activity). 红外与拉曼振动选择定则。
+3. Purdue University. [Vibrational Modes of Carbon Dioxide](https://www.chem.purdue.edu/jmol/vibs/co2.html). CO₂ 振动模式与光谱活性。
+4. Roberts 与 Caserio. [Raman Spectroscopy](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Basic_Principles_of_Organic_Chemistry_%28Roberts_and_Caserio%29/09%3A_Separation_Purification_and_Identification_of_Organic_Compounds/9.09%3A_Raman_Spectroscopy). 散射过程的能量交换。
+5. Chemistry LibreTexts. [Fourier Transform Optical Spectroscopy](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Instrumental_Analysis_%28LibreTexts%29/07%3A_Components_of_Optical_Instruments/7.07%3A_Types_of_Optical_Instruments). 分光方式与狭缝宽度的影响。
+6. IUPAC Gold Book. [Spectral resolution](https://goldbook.iupac.org/terms/view/08289). 光谱分辨率与仪器线形。
+7. [Interlaboratory Study to Minimize Wavelength Calibration Uncertainty Due to Peak Fitting of Reference Material Spectra in Raman Spectroscopy](https://pubmed.ncbi.nlm.nih.gov/40270103/). *Applied Spectroscopy*, 2025. DOI 10.1177/00037028251330654。校准参考物与峰形选择。
+
+#### 9.6–9.8 预处理与迁移
+
+1. Savitzky, A. & Golay, M. J. E. [Smoothing and Differentiation of Data by Simplified Least Squares Procedures](https://doi.org/10.1021/ac60214a047). *Analytical Chemistry* **36**, 1627–1639 (1964).
+   - 用途：9.6.1，局部最小二乘拟合、平滑及导数估计。
+2. Rinnan, Å., van den Berg, F. & Engelsen, S. B. [Review of the most common pre-processing techniques for near-infrared spectra](https://doi.org/10.1016/j.trac.2009.07.007). *TrAC Trends in Analytical Chemistry* **28**, 1201–1222 (2009).
+   - 用途：9.6.1–9.6.2，近红外光谱的导数处理与散射校正。图 1–3 为另行构造的模拟示例。
+3. Wold, S., Sjöström, M. & Eriksson, L. [PLS-regression: a basic tool of chemometrics](https://doi.org/10.1016/S0169-7439(01)00155-1). *Chemometrics and Intelligent Laboratory Systems* **58**, 109–130 (2001).
+   - 用途：9.7.1，PLS 回归和潜变量解释。
+4. Lange, C. et al. [Comparing machine learning methods on Raman spectra from eight different spectrometers](https://doi.org/10.1016/j.saa.2025.125861). *Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy* **334**, 125861 (2025).
+   - 用途：9.7.3、9.7.5，多仪器联合模型和独立仪器检验的区别。
+5. Xue, B. et al. [Deep spectral component filtering as a foundation model for spectral analysis demonstrated in metabolic profiling](https://doi.org/10.1038/s42256-025-01027-5). *Nature Machine Intelligence* **7**, 743–757 (2025).
+   - 用途：9.7.4，组分导向的光谱自监督预训练。
+6. scikit-learn developers. [Cross-validation iterators for grouped data](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data). 在线技术文档。
+   - 用途：9.7.5，按样品、批次和仪器分组验证。
+
 <a id="ch10"></a>
 ## 第10章 质谱、色谱、核磁与结构解析
 

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">图 9.5-2 Stokes 与 anti-Stokes 的能量账和强度比</title>
+<desc id="svg-desc">电子基态振动能级 v=0、v=1 与虚态之间的 Rayleigh、Stokes、anti-Stokes 跃迁示意；Stokes 使发射光子能量降低，anti-Stokes 使发射光子能量升高。理想带强比 I_AS/I_S≈[(nu0+nu)/(nu0-nu)]^4 exp[-h c nu/(k_B T)]；532 nm、1000 cm-1、300 K 时约 1.27%。</desc>
+<defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", Arial, sans-serif; }
+    .h1 { font-size: 34px; font-weight: 700; fill: #10263a; }
+    .sub { font-size: 20px; fill: #52667a; }
+    .stage-title { font-size: 26px; font-weight: 700; fill: #10263a; }
+    .stage-text { font-size: 21px; fill: #22384b; }
+    .side-title { font-size: 23px; font-weight: 700; fill: #10263a; }
+    .side-text { font-size: 19.5px; fill: #22384b; }
+    .arrow-label { font-size: 20.5px; fill: #2e5a83; }
+    .small { font-size: 17.5px; fill: #5a6c7e; }
+    .panel-title { font-size: 24px; font-weight: 700; fill: #10263a; }
+    .note { font-size: 18px; fill: #52667a; }
+  </style>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#345a8a"/>
+  </marker>
+  <marker id="arrowGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#60758a"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f5fa8"/>
+  </marker>
+  <marker id="arrowOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45521"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1280" height="760" fill="#ffffff"/>
+<text x="35" y="46" class="h1" font-size="31" text-anchor="start">图 9.5-2｜Stokes 与 anti-Stokes：能级差定峰位，布居与响应定强度</text>
+<text x="35" y="79" class="sub" font-size="20" text-anchor="start">理想模型：同一振动模式、远离共振、已校正仪器响应；示意图不按比例，不是实测图。</text>
+<rect x="30" y="102" width="730" height="628" rx="18" fill="#f7fafd" stroke="#d5e0eb" stroke-width="2" />
+<text x="56" y="141" class="panel-title" font-size="24" text-anchor="start">A｜能级图：三种散射的能量账</text>
+<line x1="190" y1="520" x2="675" y2="520" stroke="#345a8a" stroke-width="4.2" stroke-linecap="round" />
+<line x1="190" y1="430" x2="675" y2="430" stroke="#345a8a" stroke-width="3.2" stroke-linecap="round" />
+<line x1="190" y1="210" x2="675" y2="210" stroke="#6d8196" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 7" />
+<text x="690" y="527" class="stage-text" font-size="22" text-anchor="start" fill="#345a8a" font-weight="700">v = 0</text>
+<text x="690" y="423" class="stage-text" font-size="22" text-anchor="start" fill="#345a8a" font-weight="700">v = 1</text>
+<text x="190" y="190" class="note" font-size="19" text-anchor="start">虚态（非共振中间态，不是真实本征态）</text>
+<text x="190" y="560" class="note" font-size="19" text-anchor="start">电子基态的振动能级</text>
+<line x1="164" y1="520" x2="164" y2="440" stroke="#60758a" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrowGray)" />
+<line x1="164" y1="430" x2="164" y2="510" stroke="#60758a" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrowGray)" />
+<text x="150" y="480" class="note" font-size="18.5" text-anchor="end" fill="#3b5065">ΔE_vib = hcν̃</text>
+<line x1="292" y1="519" x2="292" y2="222" stroke="#60758a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrowGray)" />
+<line x1="330" y1="210" x2="330" y2="511" stroke="#60758a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrowGray)" />
+<text x="311" y="594" class="stage-text" font-size="21" text-anchor="middle" fill="#3b5065" font-weight="700">Rayleigh（弹性）</text>
+<text x="311" y="621" class="note" font-size="18.5" text-anchor="middle" fill="#3b5065">E_sc = E_0</text>
+<line x1="468" y1="519" x2="468" y2="222" stroke="#1f5fa8" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arrowBlue)" />
+<line x1="506" y1="210" x2="506" y2="439" stroke="#1f5fa8" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arrowBlue)" />
+<text x="487" y="594" class="stage-text" font-size="21" text-anchor="middle" fill="#1f5fa8" font-weight="700">Stokes（红移）</text>
+<text x="487" y="621" class="note" font-size="18.5" text-anchor="middle" fill="#1f5fa8">E_sc = E_0 − ΔE_vib</text>
+<text x="487" y="647" class="note" font-size="18.5" text-anchor="middle" fill="#1f5fa8">位移 +ν̃</text>
+<line x1="578" y1="430" x2="578" y2="222" stroke="#b45521" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arrowOrange)" />
+<line x1="616" y1="210" x2="616" y2="511" stroke="#b45521" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arrowOrange)" />
+<text x="597" y="665" class="stage-text" font-size="21" text-anchor="middle" fill="#b45521" font-weight="700">anti-Stokes（蓝移）</text>
+<text x="590" y="691" class="note" font-size="18.0" text-anchor="middle" fill="#b45521">E_sc = E_0 + ΔE_vib；位移 −ν̃</text>
+<text x="190" y="717" class="small" font-size="16.8" text-anchor="start" fill="#60758a">箭头仅表示光子吸收/发射，不表示跃迁概率。</text>
+<rect x="782" y="102" width="468" height="628" rx="18" fill="#f8fbff" stroke="#c9d9e8" stroke-width="2" />
+<text x="806" y="141" class="panel-title" font-size="24" text-anchor="start">B｜定量关系（理想条件）</text>
+<text x="806" y="185" class="stage-title" font-size="25" text-anchor="start" fill="#1f5fa8">I_AS / I_S ≈</text>
+<text x="806" y="221" class="stage-title" font-size="25" text-anchor="start" fill="#1f5fa8">[(ν̃0 + ν̃) / (ν̃0 − ν̃)]⁴</text>
+<text x="806" y="255" class="stage-title" font-size="25" text-anchor="start" fill="#1f5fa8">× exp[−hcν̃ / (k_B T)]</text>
+<line x1="806" y1="278" x2="1226" y2="278" stroke="#c9d9e8" stroke-width="1.8" stroke-linecap="round" />
+<text x="806" y="307" class="side-text" font-size="20.5" text-anchor="start" fill="#22384b" font-weight="700">例：532 nm；ν̃ = 1000 cm⁻¹；T = 300 K</text>
+<text x="806" y="338" class="side-text" font-size="20.5" text-anchor="start" fill="#22384b">频率因子 ≈ 1.53</text>
+<text x="806" y="365" class="side-text" font-size="20.5" text-anchor="start" fill="#22384b">exp 因子 ≈ 8.26 × 10⁻³</text>
+<text x="806" y="394" class="side-text" font-size="21.5" text-anchor="start" fill="#1f5fa8" font-weight="700">I_AS / I_S ≈ 0.0127（约 1.27%）</text>
+<text x="806" y="424" class="side-text" font-size="18.0" text-anchor="start" fill="#22384b">Stokes ≈ 561.9 nm；anti-Stokes ≈ 505.1 nm</text>
+<text x="806" y="452" class="note" font-size="18.0" text-anchor="start" fill="#52667a">→ 室温下 anti-Stokes 通常仅约 Stokes 的 1%。</text>
+<rect x="800" y="469" width="432" height="244" rx="14" fill="#fdf0ed" stroke="#dfb0a5" stroke-width="2" />
+<text x="820" y="500" class="side-title" font-size="21.5" text-anchor="start" fill="#8a2e1f">不能直接套用（边界与误读）</text>
+<text x="820" y="530.0" class="note" font-size="18.2" text-anchor="start" fill="#4f3a33">• 须同一振动、远离共振、响应已校正。</text>
+<text x="820" y="556.5" class="note" font-size="18.2" text-anchor="start" fill="#4f3a33">• 共振/预共振改变选择性与相对强度。</text>
+<text x="820" y="583.0" class="note" font-size="18.2" text-anchor="start" fill="#4f3a33">• 激光局部加热：T_eff ≠ 室温，比值会变。</text>
+<text x="820" y="609.5" class="note" font-size="18.2" text-anchor="start" fill="#4f3a33">• 低波数模式比值大：200 cm⁻¹、300 K≈42%。</text>
+<text x="820" y="636.0" class="note" font-size="18.2" text-anchor="start" fill="#4f3a33">• 功率比频率因子为 4 次方；光子数比不同。</text>
+<text x="820" y="662.5" class="note" font-size="18.2" text-anchor="start" fill="#4f3a33">• 未校正 η(λ)、自吸收时，表观比会偏移。</text>
+<text x="820" y="689.0" class="note" font-size="18.2" text-anchor="start" fill="#7a2c1f" font-weight="700">→ 先校准响应；不能当未经校准的温度计。</text>
+</svg>
