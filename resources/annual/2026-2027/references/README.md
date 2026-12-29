@@ -80,7 +80,7 @@
 8. [MassBank-data 2025.05.1 固定发布版](https://github.com/MassBank/MassBank-data/releases/tag/2025.05.1)，Fac_Eng_Univ_Tokyo。
    - 图 11 从 60 条候选记录筛出 47 条 70 eV 正离子 EI 谱，包括前述 7 条。作者、仪器、原始 URL、SHA-256 与筛选情况见 `code/ch10_massbank/ch10_exercises/ai_ei/selection.csv`。原谱及相应派生材料沿用 CC BY-NC-SA。
 
-[COMET 原文核验记录](./COMET核验记录.md) · [MassBank 案例组任务单 #45](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/45)
+[COMET 原文核验记录](./COMET核验记录.md) · [MassBank 案例组任务单 #47](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/47) · [贡献 PR #48](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/48)
 
 <a id="ch11"></a>
 ## 第11章 化学成像、空间分辨率与多维数据
