@@ -378,6 +378,309 @@
     draw();
   }
 
+  function renderChapterFourteen(root) {
+    'use strict';
+    // G14. Synthetic paired spectra. No network requests or external libraries.
+    const key = 'iac.ch14.transfer.v1';
+    const blank = () => ({ step:0, example:0, target:0, width:4, mode:0, answers:{} });
+    let s = blank(), memoryOnly = false;
+    const cases = [
+      ['局部波长漂移','左峰仍在 1408 nm，右峰从 1450 nm 移到 1458 nm。差谱先负后正，表明峰位改变。'],
+      ['全局强度缩放','两个峰的位置不动。平坦区从 0.10 到 0.12，右峰从 0.70 到 0.84，吸光度均变为原来的 1.20 倍。'],
+      ['加性基线偏移','平坦区从 0.10 到 0.20，右峰从 0.70 到 0.80。两处都增加 0.10，差谱是一条水平线。']
+    ];
+    const tasks = [
+      ['要用目标波长附近的从仪器读数，重建主仪器的一个读数。','pds','PDS 逐点使用邻近波长。窗口限制了可用信息，也减少了待估计的系数。'],
+      ['要让整段从仪器光谱都能参与重建每个主仪器读数。','ds','DS 对全谱建立映射。波长变量多、传递样品少时，需限制模型复杂度，避免过拟合。'],
+      ['只有原模型的预测值和配对参照值，两者存在线性偏差。要修正最终水分读数。','sb','斜率—偏差校正直接修正预测值。它不重建光谱，也不能恢复已丢失的峰形信息。']
+    ];
+    const methods = {pds:'分段直接标准化（PDS）',ds:'直接标准化（DS）',sb:'斜率—偏差校正',raw:'直接套用主模型'};
+    const reasons = {pds:'PDS 需要配对光谱，且把输入限制在局部窗口内。',ds:'DS 需要配对光谱，并允许使用全谱变量。',sb:'斜率—偏差只调整最终预测值，不逐点重建光谱。',raw:'直接套用可以作对照，但它没有估计任何校正关系。'};
+    const decisions = {
+      pred:['若以 1450 nm 为中心取 ±4 nm，能覆盖 1458 nm 的峰顶吗？',['能','不能'],1,'上界只有 1454 nm。把半窗宽调到 8 nm，再看右峰峰顶。','窗口的上界等于中心波长加半窗宽。1450 + 4 还不到 1458。'],
+      fit:['传递样品已用来拟合映射。把它们换个顺序再测一次，就能当作独立测试样品。',['对','错'],1,'同一实物的重复谱仍属于原样品。测试样品要按实体隔离，不能参加拟合或调参。','改变测量顺序不会产生新样品。把同一样品的重复谱拆到两组，会泄露信息。'],
+      valid:['用开发集内部的验证结果选窗宽。冻结方法和参数后，再在同一批独立从仪器样品上比较迁移前后误差。',['对','错'],0,'两种方案在同一批测试样品上使用同一组参照值，能公平比较直接套用和迁移方案。','先用开发数据选参，再封存方案。两种预测共用独立测试样品是公平配对，不是泄漏。'],
+      shift:['换成麸皮后，即使两台仪器都合格，也可以直接沿用面粉的验收结论。',['对','错'],1,'麸皮改变了样品基质。应补充有参照值的代表性麸皮样品，重新评估适用范围。','仪器合格不保证新基质也适用。不要把样品的真实化学差异当作仪器误差消掉。'],
+      release:['按预设的两条限值，这个方案能用于全部面粉样品吗？',['可以，整体误差已达标','暂缓，高水分组仍有偏差'],1,'总体误差达标，但高水分组平均高估 0.35 个百分点。查清原因并调整方案后，要另取独立样品复验。','高水分组的三个残差都为正，均值为 +0.35，超过 0.20。总体平均掩盖了系统性高估。'],
+      record:['另一实验室要复核这个判断，哪份归档更有用？',['仅存校正后的谱和总误差','关联原始谱、样品划分、参数、模型版本和验收结果'],1,'再注明单位、仪器编号、时间、文件校验值、访问条件与许可，才能追溯处理过程。未通过的验证也要保存。','没有原始输入、划分和参数，无法复查样品泄漏或重建本次结果。FAIR 允许有条件访问。']
+    };
+    const groups = [['a0','a1','a2'],['b0','b1','b2','pred'],['fit','valid','shift'],['release','record']];
+    const all = groups.flat(), titles=['辨认差异','选择方法','独立验证','交付判断'];
+    function allowed(k,v) {
+      if (/^a[012]$/.test(k)) return [0,1,2].includes(v);
+      if (/^b[012]$/.test(k)) return Object.prototype.hasOwnProperty.call(methods,v);
+      return Object.prototype.hasOwnProperty.call(decisions,k) && (v===0||v===1);
+    }
+    function correct(k) {
+      if(k[0]==='a') return s.answers[k]===Number(k[1]);
+      if(k[0]==='b') return s.answers[k]===tasks[Number(k[1])][1];
+      return s.answers[k]===decisions[k][2];
+    }
+    try {
+      const old=JSON.parse(localStorage.getItem(key));
+      if(old) {
+        for(const [k,n] of [['step',4],['example',3],['target',3],['mode',2]]) {
+          if(Number.isInteger(old[k]) && old[k]>=0 && old[k]<n) s[k]=old[k];
+        }
+        if([2,4,6,8,10,12,14,16].includes(old.width)) s.width=old.width;
+        for(const k of all) if(old.answers && allowed(k,old.answers[k])) s.answers[k]=old.answers[k];
+      }
+    } catch(err) {memoryOnly=true;}
+    function save() {
+      try {localStorage.setItem(key,JSON.stringify(s));} catch(err){memoryOnly=true;}
+    }
+    const q = x => root.querySelector(x);
+    const count = keys=>keys.filter(correct).length;
+    const has = k=>s.answers[k]!==undefined;
+    const btn = (k,v,str,pressed,cl='') => `<button type="button" class="${cl}" data-do="${k}" data-v="${v}" ${pressed===null?'':'aria-pressed="'+pressed+'"'}>${str}</button>`;
+    const badge=(k)=>correct(k)?' ✓':'';
+    function note(k,msg) {
+      return '<div role="status" aria-live="polite" class="ct-note '+(has(k)?(correct(k)?'ct-ok':'ct-warn'):'')+'">'+
+        (has(k)?'<strong>'+(correct(k)?'正确。':'再想一想。')+'</strong>'+msg:'')+'</div>';
+    }
+    function question(k) {
+      const [prompt,opts,,yes,no]=decisions[k];
+      return `<fieldset class="ct-question"><legend>${prompt}</legend><div class="ct-options">${opts.map((o,i)=>btn(k,i,o,s.answers[k]===i)).join('')}</div>${note(k,correct(k)?yes:no)}</fieldset>`;
+    }
+    // The axis is sampled every 2 nm. The dense display curve is for readability only.
+    function spectrum(x,kind,slave) {
+      const gauss=(mid,w)=>Math.exp(-0.5*((x-mid)/w)**2);
+      const right=1450+(slave&&kind===0?8:0);
+      let y=0.10+0.31*gauss(1408,8)+0.60*gauss(right,9);
+      if(slave && kind===1) y*=1.20;
+      if(slave && kind===2) y+=0.10;
+      return y;
+    }
+    function plot(kind,diff=false,windowMode='') {
+      const X=x=>51+(x-1380)*4.75;
+      const Y=y=>diff?140-y*310:234-y*220;
+      const line=(a,b,c,d,color='#dbe6ef',dashes='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-dasharray="${dashes||'none'}"/>`;
+      const label=(x,y,a,anchor='middle',c='#47617b')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}" font-size="16">${a}</text>`;
+      let body='';
+      const h=windowMode==='ds'?0:s.width;
+      if(windowMode==='ds'||windowMode==='pds') {
+        const l=h?1450-h:1380,r=h?1450+h:1500;
+        body+=`<rect x="${X(l)}" y="34" width="${X(r)-X(l)}" height="200" fill="#d6f3e9"/>`;
+        for(let z=l;z<=r;z+=2) body+=`<circle cx="${X(z)}" cy="234" r="2.6" fill="#06796c"/>`;
+      }
+      for(const y of (diff?[-0.3,-0.15,0,0.15,0.30]:[0,0.2,0.4,0.6,0.8])) {
+        body+=line(51,Y(y),621,Y(y),y===0?'#91a9bf':'#dae5ef')+label(43,Y(y)+5,y.toFixed(diff?2:1),'end');
+      }
+      for(let x=1380;x<=1500;x+=20) body+=label(X(x),259,x);
+      body+=label(51,20,diff?'吸光度差  ΔA = Aₛ − Aₘ':'吸光度 A','start')+label(336,287,'波长 λ（nm）');
+      if(kind===0&&!diff) {
+        body+=line(X(1450),39,X(1450),234,'#4672c8','5 5')+line(X(1458),39,X(1458),234,'#b44b18','5 5');
+        body+=label(X(1450)-4,28,'1450','end','#154fbb')+label(X(1458)+4,28,'1458','start','#ab4110');
+      }
+      function curve(slave) {
+        let d='';
+        for(let x=1380;x<=1500;x+=0.5) {
+          const y=spectrum(x,kind,slave)-(diff?spectrum(x,kind,false):0);
+          d+=(d?' L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2);
+        }
+        return `<path fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke="${diff?'#00786c':slave?'#bd5019':'#185ac2'}" ${slave&&!diff?'stroke-dasharray="9 7"':''} d="${d}"/>`;
+      }
+      body+=(diff?'':curve(false))+curve(true);
+      const info=['两台仪器的左峰同在 1408 nm，右峰分别在 1450、1458 nm。','两仪器峰位相同，右峰分别高 0.70 和 0.84，平坦区分别为 0.10 和 0.12。','峰位相同，右峰分别高 0.70 和 0.80，平坦区分别为 0.10 和 0.20。'][kind];
+      return `<svg viewBox="0 0 654 298" role="img" aria-label="${diff?'差谱。':'主从仪器光谱。'}${info}">${body}</svg>`;
+    }
+    const legend = (diff=false) => diff?'<div class="ct-key"><span class="ct-diff">差谱（从仪器减主仪器）</span></div>':'<div class="ct-key"><span>主仪器 M</span><span class="ct-s">从仪器 S</span></div>';
+    function diagnose() {
+      const i=s.example,k='a'+i;
+      const explain=correct(k)?cases[i][1]:[
+        '比较两个峰的位置。若峰位都没动，再看峰顶和平坦区的比值或差值。',
+        '全谱缩放要求各处比值相同。比较平坦区和右峰，或切到差谱看形状。',
+        '若整条谱都加了同一个数，差谱应当水平。切换到差谱核对。'
+      ][s.answers[k]];
+      return `<p class="ct-lead">质检室想把主仪器的水分模型用在新仪器上。两台仪器均已通过硬件核查，请比较同一份面粉的两条谱线，逐一判断 A、B、C 三种情境。</p>
+      <div class="ct-grid"><div><div class="ct-row">${legend(s.mode)}<div class="ct-pick">${['叠谱','差谱'].map((x,j)=>btn('mode',j,x,j===s.mode)).join('')}</div></div>
+      ${plot(i,s.mode)}<p class="ct-small">横轴为波长，纵轴为吸光度或吸光度差。虚线与实线重合处表示读数相同。</p>
+      <details><summary>查看三个波长的读数</summary><table><thead><tr><th>波长 / nm</th><th>主仪器</th><th>从仪器</th><th>从 − 主</th></tr></thead><tbody>${[1380,1450,1458].map(x=>{let m=spectrum(x,i,false),a=spectrum(x,i,true);return '<tr><td>'+x+'</td><td>'+m.toFixed(3)+'</td><td>'+a.toFixed(3)+'</td><td>'+(a-m).toFixed(3)+'</td></tr>';}).join('')}</tbody></table></details></div>
+      <div class="ct-side"><div class="ct-pick">${['情境 A','情境 B','情境 C'].map((a,j)=>btn('example',j,a+badge('a'+j),j===i)).join('')}</div>
+      <fieldset><legend>从仪器的光谱发生了什么变化？</legend><div class="ct-stack">${[1,2,0].map(j=>btn(k,j,cases[j][0],s.answers[k]===j)).join('')}</div>${note(k,explain)}</fieldset>
+      ${correct(k)&&count(groups[0])<3?btn('example',[0,1,2].find(j=>!correct('a'+j)),'看下一组光谱 →',null,'ct-link'):''}</div></div>`;
+    }
+    function windowText() {
+      const w=s.width;
+      return `<b>${1450-w}–${1450+w} nm</b>，共 ${1+w} 个波长点。${w>=8?'包含 1458 nm 的峰顶。覆盖峰顶并不等于预测最优，继续加宽还可能纳入无关变量。':'没有覆盖 1458 nm 的峰顶，仍可利用部分峰侧信息。'}`;
+    }
+    function method() {
+      const i=s.target,k='b'+i,m=s.answers[k]||'', win=i===0&&m==='pds'&&has('pred');
+      const plotMode=win?'pds':(i===0&&m==='pds'?'':m);
+      return `<p class="ct-lead">现在回到情境 A。先判断要修正光谱还是预测值。完成三项任务，再比较局部窗口与全谱的输入范围。</p>
+      <div class="ct-grid"><div>${i===2?"":legend()}${i===2?`<div class="ct-formula"><strong>原模型预测值 → 校正后的水分值</strong><p>开发集中拟合得到线性关系</p><b>ŷ<sub>校正</sub> = 0.50 + 1.05 × ŷ</b><p>原预测水分为 12.00% 时，校正值为 13.10%。</p></div>`:`<div data-plot>${plot(0,false,plotMode)}</div>`}
+      ${win?`<div class="ct-slider"><label>拖动半窗宽，观察绿色区域 <output data-width>±${s.width} nm</output><input type="range" min="2" max="16" step="2" value="${s.width}" aria-label="PDS 半窗宽，单位纳米"></label><div data-readout aria-live="polite">${windowText()}</div></div>`:i!==2?'<p class="ct-small">'+(m==='ds'?'绿色范围表示 DS 的全谱输入。':m==='pds'?(i===0?'请先预测窗口能否覆盖峰顶，再拖动滑块验证。':'绿色范围表示 PDS 当前使用的局部输入。'):'目标点为主仪器的 1450 nm，采样间隔为 2 nm。')+'</p>':''}
+      </div><div class="ct-side"><div class="ct-pick">${['局部重建','全谱重建','修正读数'].map((a,j)=>btn('target',j,a+badge('b'+j),j===i)).join('')}</div>
+      <p><strong>${tasks[i][0]}</strong></p><label>选择迁移方案<select data-method><option value="">请选择方法</option>${['sb','ds','pds','raw'].map(j=>'<option value="'+j+'" '+(m===j?'selected':'')+'>'+methods[j]+'</option>').join('')}</select></label>
+      ${note(k,correct(k)?tasks[i][2]:reasons[m])}
+      ${i===0&&m==='pds'?question('pred'):''}
+      ${correct(k)&&count(groups[1])<4&&((i!==0)||correct('pred'))?btn('target',[0,1,2].find(j=>!correct('b'+j))??0,'继续比较 →',null,'ct-link'):''}</div></div>
+      <p class="ct-small">绿色区域只表示可用输入范围。本页不拟合 DS 或 PDS，不用峰位覆盖情况代替预测误差。</p>`;
+    }
+    function validate() {
+      return `<p class="ct-lead">主模型已建立。下面三批样品按实物编号隔离，测试集有独立的水分参照值。请审核操作是否合理。</p>
+      <div class="ct-grid"><div><div class="ct-split"><span>01</span><div><strong>传递集 · 20 份</strong>同一样品在 M 和 S 上配对测量，用于拟合映射。</div></div>
+      <div class="ct-split"><span>02</span><div><strong>验证集 · 12 份</strong>用开发阶段的独立样品选窗宽和模型复杂度。</div></div>
+      <div class="ct-split"><span>03</span><div><strong>封存测试集 · 6 份</strong>冻结方案后只作最终对照，不能据此回头挑参数。</div></div>
+      <p class="ct-small">以上数量只用于课堂推演。实际样本量应由任务、样品覆盖和精度要求决定。</p></div>
+      <div class="ct-side">${question('fit')}${question('valid')}${question('shift')}</div></div>`;
+    }
+    function release() {
+      const before=[-0.40,0.50,-0.30,0.65,0.60,0.55],after=[-0.10,0.00,0.10,0.30,0.35,0.40];
+      const rmse=r=>Math.sqrt(r.reduce((a,v)=>a+v*v,0)/r.length);
+      const fmt=x=>(x>0?'+':'')+x.toFixed(2);
+      const group=after.slice(3).reduce((a,b)=>a+b,0)/3;
+      return `<p class="ct-lead">预先约定两项条件必须同时满足。整体 RMSEP ≤ 0.30 个百分点，且高水分组平均残差的绝对值 ≤ 0.20 个百分点。</p>
+      <div class="ct-grid"><div><p class="ct-small">独立测试 · 残差 = 水分预测值 − 参照值，单位为百分点</p>
+      <table><thead><tr><th>样品</th><th>水分组</th><th>直接套用</th><th>迁移后</th></tr></thead><tbody>${after.map((v,i)=>'<tr '+(i>=3?'class="ct-high"':'')+'><td>F0'+(i+1)+'</td><td>'+(i<3?'常规':'高')+'</td><td>'+fmt(before[i])+'</td><td>'+fmt(v)+'</td></tr>').join('')}</tbody>
+      <tfoot><tr><th colspan="2">整体 RMSEP</th><th>${rmse(before).toFixed(3)}</th><th>${rmse(after).toFixed(3)}</th></tr></tfoot></table>
+      <details><summary>展开计算过程</summary><p>每个残差先平方，取六个平方值的平均数，再开平方，得到预测均方根误差（RMSEP）。</p><p>高水分组平均残差 = (0.30 + 0.35 + 0.40) ÷ 3 = ${fmt(group)} 个百分点。</p></details></div>
+      <div class="ct-side">${question('release')}${question('record')}</div></div>
+      <p class="ct-small">此处采用另设的合成验收记录和教学限值，与上一步的窗宽无关，不代表任何仪器实测结果或行业标准。</p>`;
+    }
+    const css=/*css*/`.ct14{--ink:#16314f;--sub:#49637c;--blue:#165abc;--line:#d7e4ef;color:var(--ink);font:16px/1.65 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;background:#fff;border:1px solid var(--line);border-radius:18px;overflow-wrap:anywhere;container:ct14 / inline-size;text-align:left;letter-spacing:normal;color-scheme:light}
+  .ct14 *{box-sizing:border-box;font-family:inherit}
+  .ct14 .ct-head,.ct14 .ct-row,.ct14 footer,.ct14 footer>div,.ct14 .ct-key,.ct14 .ct-options,.ct14 .ct-pick{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+  .ct14 .ct-head,.ct14 .ct-row,.ct14 footer{justify-content:space-between}
+  .ct14 .ct-head{padding:26px 30px 22px;background:#f0f7ff;border-radius:18px 18px 0 0}
+  .ct14 .ct-eyebrow{font-size:14px;color:var(--blue);font-weight:700;letter-spacing:.06em}
+  .ct14 h3{margin:7px 0 0!important;color:var(--ink);font-size:clamp(20px,3cqw,28px);font-weight:700;line-height:1.42;padding:0;border:none}
+  .ct14 .ct-meter{min-width:128px;font-size:14px;font-weight:700;text-align:right;color:var(--blue)}
+  .ct14 progress{display:block;accent-color:#097d72;margin:6px 0;height:7px;width:100%;border:0;border-radius:8px;background:#d1e3f4;overflow:hidden}
+  .ct14 progress::-webkit-progress-bar{background:#d1e3f4}
+  .ct14 progress::-webkit-progress-value{background:#097d72}
+  .ct14 nav{position:static;float:none;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);background:#fff;padding:0;width:100%;height:auto}
+  .ct14 button,.ct14 select{box-shadow:none;background:#fff;color:var(--ink);border:1px solid #b9ccdf;border-radius:9px;padding:9px 15px;margin:0;min-height:44px;line-height:1.55;letter-spacing:0;font-size:15px;font-weight:500;cursor:pointer;white-space:normal;max-width:100%;height:auto;text-transform:none}
+  .ct14 button:hover,.ct14 button[aria-pressed=true]{border-color:var(--blue);color:#114da3;background:#edf5ff}
+  .ct14 button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #165abc;font-weight:700}
+  .ct14 nav button{border:0;border-radius:0;box-shadow:none;padding:15px 6px;font-size:16px;background:#fff;color:var(--sub)}
+  .ct14 nav button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--blue);color:var(--blue);background:white}
+  .ct14 button.ct-next{color:white;background:var(--blue);border-color:var(--blue);font-weight:700;padding:10px 22px}
+  .ct14 button.ct-next:hover{background:#104b9e}
+  .ct14 button.ct-link{color:var(--blue);font-weight:700;border:0;padding-left:0;padding-right:0;background:transparent;box-shadow:none}
+  .ct14 :is(select,button,input,summary):focus-visible{outline:3px solid #1067d1;outline-offset:3px}
+  .ct14 h3:focus{outline:none}
+  .ct14 .ct-body{padding:22px 30px 26px}
+  .ct14 p{margin:0 0 12px;padding:0;line-height:1.75;font-size:inherit;color:inherit}
+  .ct14 .ct-lead{font-size:16px;margin:0 0 22px}
+  .ct14 .ct-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:30px}
+  .ct14 .ct-side{border-left:1px solid var(--line);padding-left:25px;min-width:0}
+  .ct14 fieldset{border:none;min-width:0;padding:0;margin:0}
+  .ct14 legend,.ct14 label{font-size:16px;font-weight:700;color:var(--ink);line-height:1.65;padding:0;margin:0 0 12px;display:block}
+  .ct14 .ct-side>.ct-pick{margin-bottom:18px}
+  .ct14 .ct-pick{gap:6px}
+  .ct14 .ct-pick button{min-height:38px;padding:6px 11px;font-size:14px}
+  .ct14 .ct-stack{display:grid;gap:10px}
+  .ct14 .ct-stack button{text-align:left;min-height:46px}
+  .ct14 .ct-key{font-size:14px;color:#1c4eaa;font-weight:600;gap:14px}
+  .ct14 .ct-key span:before{display:inline-block;vertical-align:middle;content:"";width:23px;border-top:3px solid currentColor;margin-right:6px}
+  .ct14 .ct-key .ct-s{color:#ad4514}
+  .ct14 .ct-key .ct-s:before{border-top-style:dashed}
+  .ct14 .ct-key .ct-diff{color:#00776a}
+  .ct14 svg{display:block;width:100%;max-width:100%;height:auto;margin:16px 0 10px;background:transparent}
+  .ct14 .ct-small{font-size:14px;color:var(--sub);line-height:1.65}
+  .ct14 .ct-grid+p{margin:20px 0 0}
+  .ct14 .ct-question+.ct-question,.ct14 .ct-note+.ct-question{margin-top:18px}
+  .ct14 .ct-options button{text-align:left}
+  .ct14 .ct-note:not(:empty),.ct14 .ct-slider,.ct14 .ct-final{padding:13px 15px;margin:14px 0 0;border-radius:8px;font-size:15px;line-height:1.7}
+  .ct14 .ct-note:empty{display:none}
+  .ct14 .ct-ok,.ct14 .ct-final{background:#e9f8f4;color:#005f50}
+  .ct14 .ct-warn{background:#fff4e6;color:#8e400e}
+  .ct14 .ct-slider{background:#eef6ff}
+  .ct14 .ct-slider output{color:var(--blue);font-weight:700;float:right}
+  .ct14 input[type=range]{box-shadow:none;accent-color:var(--blue);display:block;width:100%;padding:0;margin:8px 0;height:26px;cursor:pointer}
+  .ct14 select{display:block;width:100%;font-weight:500;margin-top:9px;white-space:nowrap}
+  .ct14 .ct-split{display:flex;gap:16px;align-items:flex-start;padding:14px 0 19px;margin-bottom:10px;border-bottom:1px solid var(--line);font-size:15px;color:var(--sub)}
+  .ct14 .ct-split span{font-size:21px;line-height:1.4;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+  .ct14 .ct-split strong{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+  .ct14 .ct-formula{padding:24px 18px;background:#eef6ff;margin-top:22px;border-radius:10px}
+  .ct14 .ct-formula b{font-size:21px;display:block;margin:12px 0 16px;color:var(--blue)}
+  .ct14 details{margin-top:12px}
+  .ct14 summary{font-size:15px;font-weight:600;cursor:pointer;color:var(--blue);padding:6px 0}
+  .ct14 table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;display:table;margin:12px 0;font-size:15px;border:0}
+  .ct14 tr,.ct14 tr:nth-child(2n){border:0;background:white}
+  .ct14 td,.ct14 th{border:0;border-bottom:1px solid var(--line);padding:9px 5px;text-align:center;color:var(--ink)}
+  .ct14 th{background:#eef6ff;font-weight:700}
+  .ct14 .ct-high td{background:#fff7ee;color:#803e12}
+  .ct14 footer{border-top:1px solid var(--line);margin:0;padding:16px 30px}
+  .ct14 .ct-final{display:block;position:static;margin:0 26px 22px;width:auto;height:auto;transform:none;float:none;border:none}
+  @container ct14 (max-width:790px){
+    .ct14 .ct-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+    .ct14 .ct-side{border:0;border-top:1px solid var(--line);padding:20px 0 0}
+    .ct14 .ct-head,.ct14 .ct-body,.ct14 footer{padding:18px}
+    .ct14 nav button{font-size:14px;padding:12px 3px}
+    .ct14 .ct-meter{display:flex;gap:14px;align-items:center;width:100%;text-align:left}
+    .ct14 .ct-meter progress{flex:1}
+    .ct14 .ct-question+ .ct-question{margin-top:23px}
+  }
+  @container ct14 (max-width:495px){
+    .ct14 nav{grid-template-columns:1fr 1fr}
+    .ct14 .ct-head,.ct14 .ct-body,.ct14 footer{padding:14px}
+    .ct14 .ct-head h3{font-size:20px}
+    .ct14 .ct-pick button{padding:7px 8px}
+    .ct14 .ct-row{gap:10px}
+    .ct14 footer>div{justify-content:space-between;width:100%;gap:6px}
+    .ct14 footer .ct-small{font-size:13px}
+    .ct14 footer button,.ct14 footer button.ct-next{font-size:14px;padding:9px 12px}
+    .ct14 table{font-size:13px}
+    .ct14 .ct-key{font-size:13px}
+    .ct14 .ct-options button,.ct14 .ct-pick button{min-height:44px}
+    .ct14 .ct-stack,.ct14 .ct-options{gap:9px}
+    .ct14 .ct-final{margin:0 14px 18px}
+    .ct14 legend,.ct14 label,.ct14 .ct-lead{font-size:15px}
+    .ct14 .ct-grid svg text{font-size:19px}
+  }
+  `;
+    function draw(focus) {
+      save();
+      const n=count(all),pending=groups[s.step].filter(k=>!correct(k));
+      const complete=n===all.length;
+      const next=s.step===3?groups.findIndex(g=>g.some(k=>!correct(k))):s.step+1;
+      root.innerHTML=`<style>${css}</style><div class="ct14">
+        <header class="ct-head"><div><div class="ct-eyebrow">第 14 章　/　近红外光谱　·　合成教学数据</div>
+        <h3 tabindex="-1">换一台仪器，面粉水分结果还能用吗？</h3></div>
+        <div class="ct-meter"><span aria-live="polite">答对 ${n} / ${all.length}</span><progress value="${n}" max="${all.length}" aria-label="当前答对数"></progress></div></header>
+        <nav aria-label="实验进度">${titles.map((v,i)=>btn('step',i,'0'+(i+1)+'　'+v+(count(groups[i])===groups[i].length?' ✓':''),i===s.step)).join('')}</nav>
+        <div class="ct-body">${[diagnose,method,validate,release][s.step]()}</div>
+        ${complete?'<div class="ct-final" role="status"><strong>全部判断正确 · 暂缓全范围交付</strong><br>能覆盖峰顶只说明窗口包含相关读数。方案能否交付，还要看独立测试中各组的误差是否达标，并保留可追溯的证据。</div>':''}
+        <footer><div>${btn('reset',0,'重新开始',null,'ct-link')}<span class="ct-small">${memoryOnly?'当前页面内保存':'进度只保存在本机'}</span></div>
+        <div>${pending.length?'<span class="ct-small">本步还有 '+pending.length+' 项待完成</span>':''}${s.step>0?btn('prev',s.step-1,'上一步',null):''}${next>=0&&next!==s.step?btn('next',next,s.step===3?'回到未完成项':'下一步 →',null,'ct-next'):''}</div></footer>
+      </div>`;
+      if(focus) {
+        const el=q(focus)||q('h3');
+        if(focus==='h3') el.focus(); else el.focus({preventScroll:true});
+      }
+    }
+    root.addEventListener('click',e=>{
+      const el=e.target.closest('button[data-do]');
+      if(!el||!root.contains(el)) return;
+      const k=el.dataset.do,v=Number(el.dataset.v);
+      let focus='button[data-do="'+k+'"][data-v="'+v+'"]';
+      if(k==='reset') { s=blank(); focus='h3'; }
+      else if(['step','next','prev'].includes(k)) {s.step=v; focus='h3';}
+      else if(['mode','example','target'].includes(k)) s[k]=v;
+      else if(allowed(k,v)) s.answers[k]=v;
+      else return;
+      draw(focus);
+    });
+    root.addEventListener('change',e=>{
+      if(!e.target.matches('select[data-method]')) return;
+      const k='b'+s.target,v=e.target.value;
+      if(allowed(k,v)) s.answers[k]=v;
+      else delete s.answers[k];
+      draw('select[data-method]');
+    });
+    root.addEventListener('input',e=>{
+      if(!e.target.matches('input[type="range"]')) return;
+      s.width=Number(e.target.value);
+      q('[data-plot]').innerHTML=plot(0,false,'pds');
+      q('[data-width]').textContent='±'+s.width+' nm';
+      q('[data-readout]').innerHTML=windowText();
+      save();
+    });
+    draw();
+  }
+
   function mountLabs() {
     var labs = document.querySelectorAll('.interactive-lab[data-lab]');
     labs.forEach(function (root) {
@@ -385,6 +688,7 @@
       root.setAttribute('data-mounted', 'true');
       if (root.getAttribute('data-lab') === 'ch01-measurement-loop') renderChapterOne(root);
       if (root.getAttribute('data-lab') === 'ch02-data-clinic') renderChapterTwo(root);
+      if (root.getAttribute('data-lab') === 'ch14-calibration-transfer') renderChapterFourteen(root);
     });
   }
 
