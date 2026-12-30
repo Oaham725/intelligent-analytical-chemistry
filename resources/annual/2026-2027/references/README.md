@@ -114,7 +114,7 @@
 
 **边界**　综述提供分类框架。重校准触发阈值、回退条件及适用范围要用本实验室的质控记录制定，不能由方法名称决定。
 
-[练习 G14-Q1](#/resources/annual/2026-2027/questions/README?id=ch14)
+<a href="#/resources/annual/2026-2027/questions/README?id=ch14">练习 G14-Q1</a>
 
 <a id="ch15"></a>
 ## 第15章 可信智能分析：不确定度、适用域与因果机制
