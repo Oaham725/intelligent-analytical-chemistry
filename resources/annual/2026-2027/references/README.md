@@ -90,6 +90,32 @@
 1. Wilkinson, M. D. *et al.* [The FAIR Guiding Principles for scientific data management and stewardship](https://doi.org/10.1038/sdata.2016.18). *Scientific Data* **3**, 160018 (2016).
    - 用途：将标准样品、仪器元数据、校准迁移和跨实验室复用放入 FAIR 数据治理框架；与第2章的数据对象观相互呼应。
 
+2. Mishra, P. & Passos, D. [Deep calibration transfer: Transferring deep learning models between infrared spectroscopy instruments](https://doi.org/10.1016/j.infrared.2021.103863). *Infrared Physics & Technology* **117**, 103863 (2021). 目标仪器上的微调实验。
+3. Mishra, P. *et al.* [Are standard sample measurements still needed to transfer multivariate calibration models between near-infrared spectrometers? The answer is not always](https://doi.org/10.1016/j.trac.2021.116331). *TrAC* **143**, 116331 (2021). 比较不依赖共同标准样品的方法。
+4. Roger, J.-M., Fonseca Diaz, V. & Nikzad-Langerodi, R. [Cloning instruments, model maintenance and calibration transfer](https://doi.org/10.1016/j.trac.2025.118319). *TrAC* **191**, 118319 (2025). 从数据集偏移解释模型维护。
+5. JCGM. [International Vocabulary of Metrology (VIM), 3rd edition](https://doi.org/10.59161/jcgm200-2012). JCGM 200:2012, BIPM (2012). 区分校准、调整和计量溯源。
+6. GO FAIR Foundation. [The FAIR Guiding Principles](https://www.gofair.foundation/fair-principles). 访问条件、许可与数据谱系的实施说明。
+7. Wang, Y., Veltkamp, D. J. & Kowalski, B. R. [Multivariate instrument standardization](https://doi.org/10.1021/ac00023a016). *Analytical Chemistry* **63**, 2750–2756 (1991). DS 与 PDS 的原始研究。
+8. Andries, J. P. M. & Vander Heyden, Y. [Calibration transfer between NIR instruments using optimally predictive calibration subsets](https://doi.org/10.1007/s00216-024-05468-6). *Analytical and Bioanalytical Chemistry* **416**, 5351–5364 (2024). 联合考察传递子集与窗口。
+
+### 前沿更新卡一　深度校准迁移（2021，原始研究）
+
+**方法变化**　[药片与橄榄的近红外案例](https://doi.org/10.1016/j.infrared.2021.103863)使用预训练卷积网络，在目标仪器上微调部分参数，省去用两台仪器共同测量标准样品来估计显式映射的步骤。
+
+**对实验设计的影响**　比较第 14.4 节的 DS/PDS 与网络微调时，分别记录使用多少配对标准样、目标谱和参照标签。无需共同标准样的微调仍可能需要已知浓度。
+
+**边界**　这两组仪器上的结果不能直接推广到跨谱段、跨原理、长期漂移或新基质。实际部署仍需封存目标域测试集。
+
+### 前沿更新卡二　仪器克隆、模型维护与校准迁移（2025，综述）
+
+**方法变化**　[Roger 等的综述](https://doi.org/10.1016/j.trac.2025.118319)把仪器间标准化、模型维护与域适应放入数据集偏移框架，连接第 14.4 与 14.5 节。
+
+**对实验设计的影响**　先判断光谱分布 p(X)、给定光谱时的目标关系 p(y|X) 或两者是否改变。比较方法时固定允许使用的目标域信息，再用独立日期与批次复核。
+
+**边界**　综述提供分类框架。重校准触发阈值、回退条件及适用范围要用本实验室的质控记录制定，不能由方法名称决定。
+
+[练习 G14-Q1](#/resources/annual/2026-2027/questions/README?id=ch14)
+
 <a id="ch15"></a>
 ## 第15章 可信智能分析：不确定度、适用域与因果机制
 
