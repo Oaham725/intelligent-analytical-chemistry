@@ -94,7 +94,7 @@
 
 **常见误区**　方阵维数相同也可能写反映射方向。无共同标准样品的迁移仍可能使用目标域标签。一次 DS 胜出不足以推广到其他仪器。FAIR 允许按条件访问数据。
 
-[第14章](#/docs/ch14) · [年度引文与两张前沿更新卡](#/resources/annual/2026-2027/references/README?id=ch14) · <a href="./code/ch14.py" download>下载对照实验</a>
+<a href="#/docs/ch14">第14章</a> · <a href="#/resources/annual/2026-2027/references/README?id=ch14">年度引文与两张前沿更新卡</a> · <a href="./code/ch14.py" download>下载对照实验</a>
 
 ### ch15
 
