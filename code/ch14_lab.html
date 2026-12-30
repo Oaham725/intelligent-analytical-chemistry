@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面粉水分模型能跨仪器使用吗？ · 智能分析化学 14.4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#162f4b;font:16px/1.7 "Microsoft YaHei", "PingFang SC", sans-serif}main{width:min(1120px,96%);margin:0 auto;padding:24px 0 35px}.top{display:flex;align-items:center;gap:12px;color:#224d80;font-weight:600;letter-spacing:.03em;margin:0 2px 18px}.top span{font-size:14px;color:#58718c;margin-left:auto;letter-spacing:0}.reading{padding:16px 24px;margin:16px 0;border-radius:13px;border:1px solid #d5e4f1;background:#fff}.reading summary{font-weight:bold;color:#1556a6;cursor:pointer}.reading svg{display:block;width:100%;height:auto;margin:10px auto}.reading a{color:#0a56ac}.reading p,.reading li{font-size:15px}.source{font-size:14px;color:#4b657d;text-align:center}.reading h4{margin:20px 0 6px}.reading .scroll{overflow:auto}.reading ul{padding-left:22px}.reading p{margin:8px 0}
+@media(max-width:650px){main{width:calc(100% - 18px);padding-top:15px}.top{font-size:14px;gap:7px;flex-wrap:wrap}.top span{font-size:12px}.reading{padding:14px}.reading svg{min-width:810px}.source{font-size:12px}}
+</style>
+</head>
+<body><main>
+<div class="top"><svg width="39" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M1 22 Q5 22 8 13 T16 14 T24 10 T32 12 T39 22" stroke="#155ac1" fill="none" stroke-width="2.5"/><path d="M1 25 Q5 25 8 16 T16 17 Q24 27 28 14 T39 25" stroke="#c25016" fill="none" stroke-width="1.8" stroke-dasharray="4 2"/></svg>智能分析化学<span>G14　/　仪器标准化、校准迁移与 FAIR 数据</span></div>
+<section class="interactive-lab" data-lab="ch14-calibration-transfer"><noscript>请在允许 JavaScript 的浏览器中打开练习。下方图解无需脚本即可阅读。</noscript></section>
+<details class="reading"><summary>查看原理图与读图提示</summary><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1480" height="1020" viewBox="0 0 1480 1020" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, SimHei, Arial, sans-serif">
+<title id="title">主仪器在 1450 nm 的一个读数，应该用从仪器的哪些波长重建？</title>
+<desc id="desc">硬件核查通过后比较配对谱。第二个峰从 1450 移至 1458 nm。全谱 DS 与局部 PDS 都从从仪器映射到主仪器。半窗 4 nm 不覆盖偏移峰顶，半窗 10 nm 覆盖它。覆盖不保证预测更好，须用独立样品验收并追溯数据版本。曲线为教学合成。</desc>
+<g id="header" inkscape:label="标题与测量前提">
+<rect x="0" y="0" width="1480" height="1020" fill="#FFFFFF" rx="0"/>
+<rect x="54" y="42" width="42" height="6" fill="#135FC3" rx="0"/>
+<text x="110" y="54" fill="#135FC3" font-size="22" font-weight="700" text-anchor="start">智能分析化学    /    14.4    校准迁移</text>
+<text x="1425" y="54" fill="#47637D" font-size="21" font-weight="400" text-anchor="end">近红外吸收光谱   ·   合成示例</text>
+<text x="52" y="118" fill="#123150" font-size="46" font-weight="700" text-anchor="start">重建主仪器的一个波长点，要用从仪器的哪段光谱？</text>
+<rect x="54" y="150" width="1372" height="78" fill="#EEF6FF" rx="12"/>
+<text x="78" y="198" fill="#135FC3" font-size="26" font-weight="700" text-anchor="start">先查硬件</text>
+<text x="222" y="198" fill="#123150" font-size="25" font-weight="400" text-anchor="start">用标准物质核查波长、强度和分辨率</text>
+<line x1="674" y1="189" x2="734" y2="189" stroke="#135FC3" stroke-width="2.8"/>
+<path d="M725 182 L734 189 L725 196" fill="none" stroke="#135FC3" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="756" y="198" fill="#06796C" font-size="25" font-weight="700" text-anchor="start">合格后测同一样品</text>
+<line x1="996" y1="169" x2="996" y2="209" stroke="#C8DBED" stroke-width="2"/>
+<text x="1020" y="198" fill="#BD4F17" font-size="25" font-weight="700" text-anchor="start">超差先排查、校准并复测</text>
+</g>
+<g id="pair" inkscape:label="同一样品的主从仪器光谱">
+<text x="54" y="289" fill="#135FC3" font-size="25" font-weight="700" text-anchor="start">01</text>
+<text x="105" y="289" fill="#123150" font-size="28" font-weight="700" text-anchor="start">先找出哪一个峰变了</text>
+<text x="54" y="332" fill="#47637D" font-size="24" font-weight="400" text-anchor="start">左峰重合，右峰向长波方向移动了 8 nm。</text>
+<line x1="81" y1="378" x2="128" y2="378" stroke="#135FC3" stroke-width="4"/>
+<text x="142" y="386" fill="#123150" font-size="22" font-weight="700" text-anchor="start">主仪器 M</text>
+<line x1="303" y1="378" x2="350" y2="378" stroke="#BD4F17" stroke-width="4" stroke-dasharray="10 6"/>
+<text x="364" y="386" fill="#123150" font-size="22" font-weight="700" text-anchor="start">从仪器 S</text>
+<text x="74" y="432" fill="#47637D" font-size="21" font-weight="400" text-anchor="start">吸光度 A</text>
+<line x1="113" y1="658" x2="713" y2="658" stroke="#D6E2ED" stroke-width="1.6"/>
+<text x="96" y="665" fill="#47637D" font-size="19" font-weight="400" text-anchor="end">0.0</text>
+<line x1="113" y1="604.8" x2="713" y2="604.8" stroke="#D6E2ED" stroke-width="1.6"/>
+<text x="96" y="611.8" fill="#47637D" font-size="19" font-weight="400" text-anchor="end">0.2</text>
+<line x1="113" y1="551.6" x2="713" y2="551.6" stroke="#D6E2ED" stroke-width="1.6"/>
+<text x="96" y="558.6" fill="#47637D" font-size="19" font-weight="400" text-anchor="end">0.4</text>
+<line x1="113" y1="498.4" x2="713" y2="498.4" stroke="#D6E2ED" stroke-width="1.6"/>
+<text x="96" y="505.4" fill="#47637D" font-size="19" font-weight="400" text-anchor="end">0.6</text>
+<line x1="113" y1="445.2" x2="713" y2="445.2" stroke="#D6E2ED" stroke-width="1.6"/>
+<text x="96" y="452.2" fill="#47637D" font-size="19" font-weight="400" text-anchor="end">0.8</text>
+<line x1="113" y1="444" x2="113" y2="658" stroke="#47637D" stroke-width="1.8"/>
+<line x1="113" y1="658" x2="713" y2="658" stroke="#47637D" stroke-width="1.8"/>
+<line x1="113" y1="658" x2="113" y2="665" stroke="#47637D" stroke-width="1.5"/>
+<text x="113" y="691" fill="#47637D" font-size="20" font-weight="400" text-anchor="middle">1380</text>
+<line x1="263" y1="658" x2="263" y2="665" stroke="#47637D" stroke-width="1.5"/>
+<text x="263" y="691" fill="#47637D" font-size="20" font-weight="400" text-anchor="middle">1410</text>
+<line x1="413" y1="658" x2="413" y2="665" stroke="#47637D" stroke-width="1.5"/>
+<text x="413" y="691" fill="#47637D" font-size="20" font-weight="400" text-anchor="middle">1440</text>
+<line x1="563" y1="658" x2="563" y2="665" stroke="#47637D" stroke-width="1.5"/>
+<text x="563" y="691" fill="#47637D" font-size="20" font-weight="400" text-anchor="middle">1470</text>
+<line x1="713" y1="658" x2="713" y2="665" stroke="#47637D" stroke-width="1.5"/>
+<text x="713" y="691" fill="#47637D" font-size="20" font-weight="400" text-anchor="middle">1500</text>
+<text x="413" y="730" fill="#47637D" font-size="22" font-weight="400" text-anchor="middle">波长 λ（nm）</text>
+<line x1="463" y1="441" x2="463" y2="657" stroke="#135FC3" stroke-width="1.8" stroke-dasharray="4 5"/>
+<line x1="503" y1="441" x2="503" y2="657" stroke="#BD4F17" stroke-width="1.8" stroke-dasharray="4 5"/>
+<path d="M113 631.22 L115.5 631.18 L118 631.12 L120.5 631.06 L123 630.98 L125.5 630.89 L128 630.78 L130.5 630.64 L133 630.48 L135.5 630.30 L138 630.08 L140.5 629.82 L143 629.52 L145.5 629.17 L148 628.77 L150.5 628.31 L153 627.78 L155.5 627.17 L158 626.49 L160.5 625.71 L163 624.84 L165.5 623.86 L168 622.78 L170.5 621.57 L173 620.24 L175.5 618.78 L178 617.18 L180.5 615.45 L183 613.57 L185.5 611.54 L188 609.38 L190.5 607.07 L193 604.63 L195.5 602.06 L198 599.36 L200.5 596.55 L203 593.65 L205.5 590.66 L208 587.61 L210.5 584.51 L213 581.39 L215.5 578.26 L218 575.17 L220.5 572.12 L223 569.16 L225.5 566.30 L228 563.57 L230.5 561.01 L233 558.63 L235.5 556.47 L238 554.54 L240.5 552.87 L243 551.48 L245.5 550.38 L248 549.58 L250.5 549.10 L253 548.94 L255.5 549.10 L258 549.58 L260.5 550.37 L263 551.47 L265.5 552.86 L268 554.53 L270.5 556.45 L273 558.61 L275.5 560.98 L278 563.54 L280.5 566.25 L283 569.10 L285.5 572.06 L288 575.08 L290.5 578.16 L293 581.26 L295.5 584.35 L298 587.41 L300.5 590.42 L303 593.36 L305.5 596.20 L308 598.94 L310.5 601.54 L313 604.01 L315.5 606.33 L318 608.49 L320.5 610.48 L323 612.30 L325.5 613.95 L328 615.41 L330.5 616.69 L333 617.78 L335.5 618.69 L338 619.41 L340.5 619.94 L343 620.28 L345.5 620.43 L348 620.39 L350.5 620.16 L353 619.73 L355.5 619.11 L358 618.28 L360.5 617.25 L363 616.01 L365.5 614.56 L368 612.89 L370.5 611.00 L373 608.88 L375.5 606.54 L378 603.97 L380.5 601.16 L383 598.12 L385.5 594.84 L388 591.33 L390.5 587.59 L393 583.62 L395.5 579.44 L398 575.05 L400.5 570.47 L403 565.71 L405.5 560.79 L408 555.73 L410.5 550.55 L413 545.28 L415.5 539.95 L418 534.58 L420.5 529.21 L423 523.88 L425.5 518.61 L428 513.45 L430.5 508.43 L433 503.60 L435.5 498.98 L438 494.62 L440.5 490.55 L443 486.81 L445.5 483.42 L448 480.42 L450.5 477.84 L453 475.69 L455.5 474.00 L458 472.78 L460.5 472.05 L463 471.80 L465.5 472.05 L468 472.78 L470.5 474.00 L473 475.69 L475.5 477.84 L478 480.42 L480.5 483.42 L483 486.81 L485.5 490.55 L488 494.62 L490.5 498.98 L493 503.60 L495.5 508.44 L498 513.46 L500.5 518.62 L503 523.89 L505.5 529.23 L508 534.60 L510.5 539.97 L513 545.31 L515.5 550.59 L518 555.78 L520.5 560.85 L523 565.79 L525.5 570.57 L528 575.17 L530.5 579.59 L533 583.80 L535.5 587.81 L538 591.60 L540.5 595.18 L543 598.53 L545.5 601.67 L548 604.59 L550.5 607.30 L553 609.80 L555.5 612.10 L558 614.21 L560.5 616.14 L563 617.89 L565.5 619.48 L568 620.91 L570.5 622.20 L573 623.36 L575.5 624.39 L578 625.31 L580.5 626.12 L583 626.84 L585.5 627.47 L588 628.03 L590.5 628.52 L593 628.94 L595.5 629.31 L598 629.63 L600.5 629.90 L603 630.14 L605.5 630.34 L608 630.51 L610.5 630.66 L613 630.78 L615.5 630.89 L618 630.98 L620.5 631.05 L623 631.11 L625.5 631.16 L628 631.21 L630.5 631.24 L633 631.27 L635.5 631.30 L638 631.32 L640.5 631.33 L643 631.35 L645.5 631.36 L648 631.37 L650.5 631.37 L653 631.38 L655.5 631.38 L658 631.39 L660.5 631.39 L663 631.39 L665.5 631.39 L668 631.40 L670.5 631.40 L673 631.40 L675.5 631.40 L678 631.40 L680.5 631.40 L683 631.40 L685.5 631.40 L688 631.40 L690.5 631.40 L693 631.40 L695.5 631.40 L698 631.40 L700.5 631.40 L703 631.40 L705.5 631.40 L708 631.40 L710.5 631.40 L713 631.40" fill="none" stroke="#135FC3" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="463" cy="471.8" r="6.5" fill="#135FC3"/>
+<path d="M113 631.22 L115.5 631.18 L118 631.12 L120.5 631.06 L123 630.98 L125.5 630.89 L128 630.78 L130.5 630.64 L133 630.48 L135.5 630.30 L138 630.08 L140.5 629.82 L143 629.52 L145.5 629.17 L148 628.77 L150.5 628.31 L153 627.78 L155.5 627.17 L158 626.49 L160.5 625.71 L163 624.84 L165.5 623.86 L168 622.78 L170.5 621.57 L173 620.24 L175.5 618.78 L178 617.18 L180.5 615.45 L183 613.57 L185.5 611.54 L188 609.38 L190.5 607.07 L193 604.63 L195.5 602.06 L198 599.36 L200.5 596.55 L203 593.65 L205.5 590.66 L208 587.61 L210.5 584.51 L213 581.39 L215.5 578.26 L218 575.17 L220.5 572.12 L223 569.16 L225.5 566.30 L228 563.57 L230.5 561.01 L233 558.63 L235.5 556.47 L238 554.54 L240.5 552.87 L243 551.48 L245.5 550.38 L248 549.58 L250.5 549.10 L253 548.94 L255.5 549.10 L258 549.58 L260.5 550.38 L263 551.48 L265.5 552.87 L268 554.54 L270.5 556.47 L273 558.63 L275.5 561.01 L278 563.57 L280.5 566.30 L283 569.15 L285.5 572.12 L288 575.17 L290.5 578.26 L293 581.38 L295.5 584.50 L298 587.60 L300.5 590.65 L303 593.64 L305.5 596.54 L308 599.35 L310.5 602.04 L313 604.61 L315.5 607.05 L318 609.34 L320.5 611.50 L323 613.51 L325.5 615.38 L328 617.10 L330.5 618.68 L333 620.11 L335.5 621.41 L338 622.58 L340.5 623.63 L343 624.55 L345.5 625.36 L348 626.06 L350.5 626.66 L353 627.16 L355.5 627.57 L358 627.88 L360.5 628.11 L363 628.26 L365.5 628.32 L368 628.30 L370.5 628.21 L373 628.02 L375.5 627.76 L378 627.41 L380.5 626.96 L383 626.42 L385.5 625.78 L388 625.03 L390.5 624.16 L393 623.17 L395.5 622.05 L398 620.79 L400.5 619.38 L403 617.82 L405.5 616.08 L408 614.17 L410.5 612.07 L413 609.77 L415.5 607.28 L418 604.57 L420.5 601.66 L423 598.52 L425.5 595.17 L428 591.60 L430.5 587.81 L433 583.80 L435.5 579.58 L438 575.17 L440.5 570.56 L443 565.79 L445.5 560.85 L448 555.78 L450.5 550.59 L453 545.31 L455.5 539.97 L458 534.60 L460.5 529.23 L463 523.89 L465.5 518.62 L468 513.46 L470.5 508.44 L473 503.60 L475.5 498.98 L478 494.62 L480.5 490.55 L483 486.81 L485.5 483.42 L488 480.42 L490.5 477.84 L493 475.69 L495.5 474.00 L498 472.78 L500.5 472.05 L503 471.80 L505.5 472.05 L508 472.78 L510.5 474.00 L513 475.69 L515.5 477.84 L518 480.42 L520.5 483.42 L523 486.81 L525.5 490.55 L528 494.62 L530.5 498.98 L533 503.60 L535.5 508.44 L538 513.46 L540.5 518.62 L543 523.89 L545.5 529.23 L548 534.60 L550.5 539.97 L553 545.31 L555.5 550.59 L558 555.78 L560.5 560.85 L563 565.79 L565.5 570.57 L568 575.17 L570.5 579.59 L573 583.80 L575.5 587.81 L578 591.60 L580.5 595.18 L583 598.53 L585.5 601.67 L588 604.59 L590.5 607.30 L593 609.80 L595.5 612.10 L598 614.21 L600.5 616.14 L603 617.89 L605.5 619.48 L608 620.91 L610.5 622.20 L613 623.36 L615.5 624.39 L618 625.31 L620.5 626.12 L623 626.84 L625.5 627.47 L628 628.03 L630.5 628.52 L633 628.94 L635.5 629.31 L638 629.63 L640.5 629.90 L643 630.14 L645.5 630.34 L648 630.51 L650.5 630.66 L653 630.78 L655.5 630.89 L658 630.98 L660.5 631.05 L663 631.11 L665.5 631.16 L668 631.21 L670.5 631.24 L673 631.27 L675.5 631.30 L678 631.32 L680.5 631.33 L683 631.35 L685.5 631.36 L688 631.37 L690.5 631.37 L693 631.38 L695.5 631.38 L698 631.39 L700.5 631.39 L703 631.39 L705.5 631.39 L708 631.40 L710.5 631.40 L713 631.40" fill="none" stroke="#BD4F17" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="11 8"/>
+<circle cx="503" cy="471.8" r="6.5" fill="#BD4F17"/>
+<text x="444" y="441" fill="#135FC3" font-size="21" font-weight="700" text-anchor="end">1450</text>
+<text x="520" y="441" fill="#BD4F17" font-size="21" font-weight="700" text-anchor="start">1458</text>
+<line x1="463" y1="418" x2="503" y2="418" stroke="#123150" stroke-width="2.8"/>
+<path d="M494 411 L503 418 L494 425" fill="none" stroke="#123150" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="253" y="516" fill="#47637D" font-size="20" font-weight="400" text-anchor="middle">参照峰</text>
+<line x1="253" y1="528" x2="253" y2="540" stroke="#47637D" stroke-width="2"/>
+<text x="375" y="774" fill="#123150" font-size="23" font-weight="400" text-anchor="middle">全谱按比例变化看比值，整体抬高看差值。</text>
+</g>
+<line x1="758" y1="267" x2="758" y2="785" stroke="#D6E2ED" stroke-width="2"/>
+<g id="windows" inkscape:label="从仪器变量到主仪器读数的映射">
+<text x="798" y="289" fill="#135FC3" font-size="25" font-weight="700" text-anchor="start">02</text>
+<text x="849" y="289" fill="#123150" font-size="28" font-weight="700" text-anchor="start">两种方法都要估计 M 在 1450 nm 的读数</text>
+<text x="798" y="332" fill="#47637D" font-size="23" font-weight="400" text-anchor="start">DS 用整段从仪器光谱，PDS 只用目标点附近的窗口。</text>
+<text x="798" y="389" fill="#123150" font-size="24" font-weight="700" text-anchor="start">全谱 DS</text>
+<text x="1423" y="389" fill="#135FC3" font-size="21" font-weight="400" text-anchor="end">全谱变量作为输入</text>
+<line x1="816" y1="422" x2="1404" y2="422" stroke="#135FC3" stroke-width="5"/>
+<circle cx="816.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="825.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="835.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="845.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="855.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="865.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="874.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="884.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="894.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="904.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="914.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="923.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="933.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="943.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="953.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="963.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="972.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="982.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="992.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1002.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1012.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1021.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1031.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1041.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1051.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1061.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1070.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1080.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1090.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1100.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1110.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1119.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1129.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1139.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1149.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1159.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1168.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1178.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1188.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1198.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1208.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1217.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1227.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1237.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1247.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1257.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1266.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1276.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1286.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1296.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1306.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1315.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1325.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1335.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1345.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1355.0" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1364.8" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1374.6" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1384.4" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1394.2" cy="422" r="3.6" fill="#135FC3"/>
+<circle cx="1404.0" cy="422" r="3.6" fill="#135FC3"/>
+<text x="816" y="458" fill="#47637D" font-size="19" font-weight="400" text-anchor="middle">1380</text>
+<text x="1404" y="458" fill="#47637D" font-size="19" font-weight="400" text-anchor="middle">1500 nm</text>
+<text x="798" y="506" fill="#123150" font-size="24" font-weight="700" text-anchor="start">局部 PDS</text>
+<text x="1423" y="506" fill="#06796C" font-size="21" font-weight="400" text-anchor="end">放大 1450 nm 附近</text>
+<line x1="1198" y1="552" x2="1198" y2="693" stroke="#135FC3" stroke-width="1.7" stroke-dasharray="5 5"/>
+<text x="1198" y="544" fill="#135FC3" font-size="20" font-weight="700" text-anchor="middle">1450</text>
+<line x1="1318" y1="552" x2="1318" y2="693" stroke="#BD4F17" stroke-width="1.7" stroke-dasharray="5 5"/>
+<text x="1318" y="544" fill="#BD4F17" font-size="20" font-weight="700" text-anchor="middle">1458</text>
+<text x="798" y="595" fill="#123150" font-size="22" font-weight="700" text-anchor="start">窗口 ±4 nm</text>
+<rect x="1129" y="571" width="138" height="34" fill="#DCEFFA" rx="9"/>
+<circle cx="1018" cy="588" r="5.1" fill="#AFC3D6"/>
+<circle cx="1048" cy="588" r="5.1" fill="#AFC3D6"/>
+<circle cx="1078" cy="588" r="5.1" fill="#AFC3D6"/>
+<circle cx="1108" cy="588" r="5.1" fill="#AFC3D6"/>
+<circle cx="1138" cy="588" r="5.1" fill="#06796C"/>
+<circle cx="1168" cy="588" r="5.1" fill="#06796C"/>
+<circle cx="1198" cy="588" r="6.7" fill="#135FC3"/>
+<circle cx="1228" cy="588" r="5.1" fill="#06796C"/>
+<circle cx="1258" cy="588" r="5.1" fill="#06796C"/>
+<circle cx="1288" cy="588" r="5.1" fill="#AFC3D6"/>
+<circle cx="1318" cy="588" r="6.7" fill="#BD4F17"/>
+<circle cx="1348" cy="588" r="5.1" fill="#AFC3D6"/>
+<circle cx="1378" cy="588" r="5.1" fill="#AFC3D6"/>
+<text x="798" y="626" fill="#BD4F17" font-size="20" font-weight="700" text-anchor="start">漏掉右峰峰顶</text>
+<text x="798" y="678" fill="#123150" font-size="22" font-weight="700" text-anchor="start">窗口 ±10 nm</text>
+<rect x="1039" y="654" width="318" height="34" fill="#D8F4ED" rx="9"/>
+<circle cx="1018" cy="671" r="5.1" fill="#AFC3D6"/>
+<circle cx="1048" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1078" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1108" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1138" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1168" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1198" cy="671" r="6.7" fill="#135FC3"/>
+<circle cx="1228" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1258" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1288" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1318" cy="671" r="6.7" fill="#BD4F17"/>
+<circle cx="1348" cy="671" r="5.1" fill="#06796C"/>
+<circle cx="1378" cy="671" r="5.1" fill="#AFC3D6"/>
+<text x="798" y="709" fill="#06796C" font-size="20" font-weight="700" text-anchor="start">包含右峰峰顶</text>
+<text x="798" y="741" fill="#123150" font-size="23" font-weight="400" text-anchor="start">窗口太窄会漏掉信息，太宽又可能引入无关变量。</text>
+<text x="798" y="777" fill="#06796C" font-size="23" font-weight="700" text-anchor="start">用验证集选择窗宽，覆盖峰顶并不保证误差最小。</text>
+</g>
+<g id="decision" inkscape:label="独立验证、失效处置与数据谱系">
+<line x1="54" y1="816" x2="1426" y2="816" stroke="#D6E2ED" stroke-width="2"/>
+<text x="54" y="869" fill="#135FC3" font-size="25" font-weight="700" text-anchor="start">03</text>
+<text x="105" y="869" fill="#123150" font-size="28" font-weight="700" text-anchor="start">冻结方案，再用从仪器的新样品验收</text>
+<text x="54" y="916" fill="#123150" font-size="23" font-weight="400" text-anchor="start">对照直接套用主模型的结果，检查预测误差和分组偏差。</text>
+<text x="54" y="958" fill="#BD4F17" font-size="22" font-weight="700" text-anchor="start">任一预设限值未通过，就暂停交付，排查后重新独立验证。</text>
+<line x1="741" y1="890" x2="786" y2="890" stroke="#135FC3" stroke-width="2.8"/>
+<path d="M777 883 L786 890 L777 897" fill="none" stroke="#135FC3" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="814" y="869" fill="#135FC3" font-size="25" font-weight="700" text-anchor="start">04</text>
+<text x="865" y="869" fill="#123150" font-size="28" font-weight="700" text-anchor="start">用 FAIR 数据谱系保留证据</text>
+<text x="814" y="916" fill="#123150" font-size="23" font-weight="400" text-anchor="start">样品编号、仪器与原始谱 → 处理参数 → 模型版本</text>
+<text x="814" y="958" fill="#47637D" font-size="22" font-weight="400" text-anchor="start">关联测试集划分、参照值和验收记录，便于复核。</text>
+</g>
+</svg></div>
+<p>M 指建立原模型的主仪器，S 指准备使用该模型的从仪器。蓝实线和橙虚线分别是同一样品的两次测量。λ 是波长，单位为纳米（nm）。A 是吸光度，无量纲。ΔA 是从仪器吸光度减主仪器吸光度。</p>
+<p>直接标准化（DS）和分段直接标准化（PDS）都将从仪器光谱转到主仪器尺度。在同一批配对样品上，按列中心化后可写成 X<sub>S</sub> F ≈ X<sub>M</sub>。X 的行是样品，列是波长，F 是变换矩阵。新谱要减去拟合时的从仪器均值，映射后再加回主仪器均值。斜率—偏差校正调整的是最终预测值 ŷ。</p>
+<p>先用标准物质核查仪器。发现超差要排查和复测，不用软件掩盖硬件异常。图中箭头表示决策顺序或数据派生关系。FAIR 即可发现、可访问、可互操作和可复用。保存谱系只是其中一环。</p>
+</details>
+<details class="reading"><summary>数据说明与参考文献</summary>
+<p>图与交互均为原创合成示例。双峰中心为 1408、1450 nm，峰宽参数分别为 8、9 nm，峰高为 0.31、0.60，基线为 0.10。三个情境分别将右峰平移 +8 nm、全谱乘 1.20、全谱加 0.10。显示曲线连续绘制，窗口点数按 2 nm 间隔、两端包含计算。模型校正式与验收数据均为独立课堂设定，和小组 Python 的运行结果无关。</p>
+<ul>
+<li>Wang Y, Veltkamp D J, Kowalski B R. Multivariate instrument standardization[J]. Analytical Chemistry, 1991, 63(23), 2750–2756. <a href="https://doi.org/10.1021/ac00023a016" target="_blank" rel="noopener noreferrer">DOI 10.1021/ac00023a016</a></li>
+<li>Andries J P M, Vander Heyden Y. Calibration transfer between NIR instruments using optimally predictive calibration subsets[J]. Analytical and Bioanalytical Chemistry, 2024, 416(24), 5351–5364. <a href="https://doi.org/10.1007/s00216-024-05468-6" target="_blank" rel="noopener noreferrer">DOI 10.1007/s00216-024-05468-6</a></li>
+<li>Wilkinson M D, Dumontier M, Aalbersberg I J, et al. The FAIR Guiding Principles for scientific data management and stewardship[J]. Scientific Data, 2016, 3, 160018. <a href="https://doi.org/10.1038/sdata.2016.18" target="_blank" rel="noopener noreferrer">DOI 10.1038/sdata.2016.18</a></li>
+</ul></details>
+<div class="source">智能分析化学课程共建　·　第 14 章　·　离线练习</div>
+</main><script>
+function renderChapterFourteen(root) {
+  'use strict';
+  // G14. Synthetic paired spectra. No network requests or external libraries.
+  const key = 'iac.ch14.transfer.v1';
+  const blank = () => ({ step:0, example:0, target:0, width:4, mode:0, answers:{} });
+  let s = blank(), memoryOnly = false;
+  const cases = [
+    ['局部波长漂移','左峰仍在 1408 nm，右峰从 1450 nm 移到 1458 nm。差谱先负后正，表明峰位改变。'],
+    ['全局强度缩放','两个峰的位置不动。平坦区从 0.10 到 0.12，右峰从 0.70 到 0.84，吸光度均变为原来的 1.20 倍。'],
+    ['加性基线偏移','平坦区从 0.10 到 0.20，右峰从 0.70 到 0.80。两处都增加 0.10，差谱是一条水平线。']
+  ];
+  const tasks = [
+    ['要用目标波长附近的从仪器读数，重建主仪器的一个读数。','pds','PDS 逐点使用邻近波长。窗口限制了可用信息，也减少了待估计的系数。'],
+    ['要让整段从仪器光谱都能参与重建每个主仪器读数。','ds','DS 对全谱建立映射。波长变量多、传递样品少时，需限制模型复杂度，避免过拟合。'],
+    ['只有原模型的预测值和配对参照值，两者存在线性偏差。要修正最终水分读数。','sb','斜率—偏差校正直接修正预测值。它不重建光谱，也不能恢复已丢失的峰形信息。']
+  ];
+  const methods = {pds:'分段直接标准化（PDS）',ds:'直接标准化（DS）',sb:'斜率—偏差校正',raw:'直接套用主模型'};
+  const reasons = {pds:'PDS 需要配对光谱，且把输入限制在局部窗口内。',ds:'DS 需要配对光谱，并允许使用全谱变量。',sb:'斜率—偏差只调整最终预测值，不逐点重建光谱。',raw:'直接套用可以作对照，但它没有估计任何校正关系。'};
+  const decisions = {
+    pred:['若以 1450 nm 为中心取 ±4 nm，能覆盖 1458 nm 的峰顶吗？',['能','不能'],1,'上界只有 1454 nm。把半窗宽调到 8 nm，再看右峰峰顶。','窗口的上界等于中心波长加半窗宽。1450 + 4 还不到 1458。'],
+    fit:['传递样品已用来拟合映射。把它们换个顺序再测一次，就能当作独立测试样品。',['对','错'],1,'同一实物的重复谱仍属于原样品。测试样品要按实体隔离，不能参加拟合或调参。','改变测量顺序不会产生新样品。把同一样品的重复谱拆到两组，会泄露信息。'],
+    valid:['用开发集内部的验证结果选窗宽。冻结方法和参数后，再在同一批独立从仪器样品上比较迁移前后误差。',['对','错'],0,'两种方案在同一批测试样品上使用同一组参照值，能公平比较直接套用和迁移方案。','先用开发数据选参，再封存方案。两种预测共用独立测试样品是公平配对，不是泄漏。'],
+    shift:['换成麸皮后，即使两台仪器都合格，也可以直接沿用面粉的验收结论。',['对','错'],1,'麸皮改变了样品基质。应补充有参照值的代表性麸皮样品，重新评估适用范围。','仪器合格不保证新基质也适用。不要把样品的真实化学差异当作仪器误差消掉。'],
+    release:['按预设的两条限值，这个方案能用于全部面粉样品吗？',['可以，整体误差已达标','暂缓，高水分组仍有偏差'],1,'总体误差达标，但高水分组平均高估 0.35 个百分点。查清原因并调整方案后，要另取独立样品复验。','高水分组的三个残差都为正，均值为 +0.35，超过 0.20。总体平均掩盖了系统性高估。'],
+    record:['另一实验室要复核这个判断，哪份归档更有用？',['仅存校正后的谱和总误差','关联原始谱、样品划分、参数、模型版本和验收结果'],1,'再注明单位、仪器编号、时间、文件校验值、访问条件与许可，才能追溯处理过程。未通过的验证也要保存。','没有原始输入、划分和参数，无法复查样品泄漏或重建本次结果。FAIR 允许有条件访问。']
+  };
+  const groups = [['a0','a1','a2'],['b0','b1','b2','pred'],['fit','valid','shift'],['release','record']];
+  const all = groups.flat(), titles=['辨认差异','选择方法','独立验证','交付判断'];
+  function allowed(k,v) {
+    if (/^a[012]$/.test(k)) return [0,1,2].includes(v);
+    if (/^b[012]$/.test(k)) return Object.prototype.hasOwnProperty.call(methods,v);
+    return Object.prototype.hasOwnProperty.call(decisions,k) && (v===0||v===1);
+  }
+  function correct(k) {
+    if(k[0]==='a') return s.answers[k]===Number(k[1]);
+    if(k[0]==='b') return s.answers[k]===tasks[Number(k[1])][1];
+    return s.answers[k]===decisions[k][2];
+  }
+  try {
+    const old=JSON.parse(localStorage.getItem(key));
+    if(old) {
+      for(const [k,n] of [['step',4],['example',3],['target',3],['mode',2]]) {
+        if(Number.isInteger(old[k]) && old[k]>=0 && old[k]<n) s[k]=old[k];
+      }
+      if([2,4,6,8,10,12,14,16].includes(old.width)) s.width=old.width;
+      for(const k of all) if(old.answers && allowed(k,old.answers[k])) s.answers[k]=old.answers[k];
+    }
+  } catch(err) {memoryOnly=true;}
+  function save() {
+    try {localStorage.setItem(key,JSON.stringify(s));} catch(err){memoryOnly=true;}
+  }
+  const q = x => root.querySelector(x);
+  const count = keys=>keys.filter(correct).length;
+  const has = k=>s.answers[k]!==undefined;
+  const btn = (k,v,str,pressed,cl='') => `<button type="button" class="${cl}" data-do="${k}" data-v="${v}" ${pressed===null?'':'aria-pressed="'+pressed+'"'}>${str}</button>`;
+  const badge=(k)=>correct(k)?' ✓':'';
+  function note(k,msg) {
+    return '<div role="status" aria-live="polite" class="ct-note '+(has(k)?(correct(k)?'ct-ok':'ct-warn'):'')+'">'+
+      (has(k)?'<strong>'+(correct(k)?'正确。':'再想一想。')+'</strong>'+msg:'')+'</div>';
+  }
+  function question(k) {
+    const [prompt,opts,,yes,no]=decisions[k];
+    return `<fieldset class="ct-question"><legend>${prompt}</legend><div class="ct-options">${opts.map((o,i)=>btn(k,i,o,s.answers[k]===i)).join('')}</div>${note(k,correct(k)?yes:no)}</fieldset>`;
+  }
+  // The axis is sampled every 2 nm. The dense display curve is for readability only.
+  function spectrum(x,kind,slave) {
+    const gauss=(mid,w)=>Math.exp(-0.5*((x-mid)/w)**2);
+    const right=1450+(slave&&kind===0?8:0);
+    let y=0.10+0.31*gauss(1408,8)+0.60*gauss(right,9);
+    if(slave && kind===1) y*=1.20;
+    if(slave && kind===2) y+=0.10;
+    return y;
+  }
+  function plot(kind,diff=false,windowMode='') {
+    const X=x=>51+(x-1380)*4.75;
+    const Y=y=>diff?140-y*310:234-y*220;
+    const line=(a,b,c,d,color='#dbe6ef',dashes='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-dasharray="${dashes||'none'}"/>`;
+    const label=(x,y,a,anchor='middle',c='#47617b')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}" font-size="16">${a}</text>`;
+    let body='';
+    const h=windowMode==='ds'?0:s.width;
+    if(windowMode==='ds'||windowMode==='pds') {
+      const l=h?1450-h:1380,r=h?1450+h:1500;
+      body+=`<rect x="${X(l)}" y="34" width="${X(r)-X(l)}" height="200" fill="#d6f3e9"/>`;
+      for(let z=l;z<=r;z+=2) body+=`<circle cx="${X(z)}" cy="234" r="2.6" fill="#06796c"/>`;
+    }
+    for(const y of (diff?[-0.3,-0.15,0,0.15,0.30]:[0,0.2,0.4,0.6,0.8])) {
+      body+=line(51,Y(y),621,Y(y),y===0?'#91a9bf':'#dae5ef')+label(43,Y(y)+5,y.toFixed(diff?2:1),'end');
+    }
+    for(let x=1380;x<=1500;x+=20) body+=label(X(x),259,x);
+    body+=label(51,20,diff?'吸光度差  ΔA = Aₛ − Aₘ':'吸光度 A','start')+label(336,287,'波长 λ（nm）');
+    if(kind===0&&!diff) {
+      body+=line(X(1450),39,X(1450),234,'#4672c8','5 5')+line(X(1458),39,X(1458),234,'#b44b18','5 5');
+      body+=label(X(1450)-4,28,'1450','end','#154fbb')+label(X(1458)+4,28,'1458','start','#ab4110');
+    }
+    function curve(slave) {
+      let d='';
+      for(let x=1380;x<=1500;x+=0.5) {
+        const y=spectrum(x,kind,slave)-(diff?spectrum(x,kind,false):0);
+        d+=(d?' L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2);
+      }
+      return `<path fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke="${diff?'#00786c':slave?'#bd5019':'#185ac2'}" ${slave&&!diff?'stroke-dasharray="9 7"':''} d="${d}"/>`;
+    }
+    body+=(diff?'':curve(false))+curve(true);
+    const info=['两台仪器的左峰同在 1408 nm，右峰分别在 1450、1458 nm。','两仪器峰位相同，右峰分别高 0.70 和 0.84，平坦区分别为 0.10 和 0.12。','峰位相同，右峰分别高 0.70 和 0.80，平坦区分别为 0.10 和 0.20。'][kind];
+    return `<svg viewBox="0 0 654 298" role="img" aria-label="${diff?'差谱。':'主从仪器光谱。'}${info}">${body}</svg>`;
+  }
+  const legend = (diff=false) => diff?'<div class="ct-key"><span class="ct-diff">差谱（从仪器减主仪器）</span></div>':'<div class="ct-key"><span>主仪器 M</span><span class="ct-s">从仪器 S</span></div>';
+  function diagnose() {
+    const i=s.example,k='a'+i;
+    const explain=correct(k)?cases[i][1]:[
+      '比较两个峰的位置。若峰位都没动，再看峰顶和平坦区的比值或差值。',
+      '全谱缩放要求各处比值相同。比较平坦区和右峰，或切到差谱看形状。',
+      '若整条谱都加了同一个数，差谱应当水平。切换到差谱核对。'
+    ][s.answers[k]];
+    return `<p class="ct-lead">质检室想把主仪器的水分模型用在新仪器上。两台仪器均已通过硬件核查，请比较同一份面粉的两条谱线，逐一判断 A、B、C 三种情境。</p>
+    <div class="ct-grid"><div><div class="ct-row">${legend(s.mode)}<div class="ct-pick">${['叠谱','差谱'].map((x,j)=>btn('mode',j,x,j===s.mode)).join('')}</div></div>
+    ${plot(i,s.mode)}<p class="ct-small">横轴为波长，纵轴为吸光度或吸光度差。虚线与实线重合处表示读数相同。</p>
+    <details><summary>查看三个波长的读数</summary><table><thead><tr><th>波长 / nm</th><th>主仪器</th><th>从仪器</th><th>从 − 主</th></tr></thead><tbody>${[1380,1450,1458].map(x=>{let m=spectrum(x,i,false),a=spectrum(x,i,true);return '<tr><td>'+x+'</td><td>'+m.toFixed(3)+'</td><td>'+a.toFixed(3)+'</td><td>'+(a-m).toFixed(3)+'</td></tr>';}).join('')}</tbody></table></details></div>
+    <div class="ct-side"><div class="ct-pick">${['情境 A','情境 B','情境 C'].map((a,j)=>btn('example',j,a+badge('a'+j),j===i)).join('')}</div>
+    <fieldset><legend>从仪器的光谱发生了什么变化？</legend><div class="ct-stack">${[1,2,0].map(j=>btn(k,j,cases[j][0],s.answers[k]===j)).join('')}</div>${note(k,explain)}</fieldset>
+    ${correct(k)&&count(groups[0])<3?btn('example',[0,1,2].find(j=>!correct('a'+j)),'看下一组光谱 →',null,'ct-link'):''}</div></div>`;
+  }
+  function windowText() {
+    const w=s.width;
+    return `<b>${1450-w}–${1450+w} nm</b>，共 ${1+w} 个波长点。${w>=8?'包含 1458 nm 的峰顶。覆盖峰顶并不等于预测最优，继续加宽还可能纳入无关变量。':'没有覆盖 1458 nm 的峰顶，仍可利用部分峰侧信息。'}`;
+  }
+  function method() {
+    const i=s.target,k='b'+i,m=s.answers[k]||'', win=i===0&&m==='pds'&&has('pred');
+    const plotMode=win?'pds':(i===0&&m==='pds'?'':m);
+    return `<p class="ct-lead">现在回到情境 A。先判断要修正光谱还是预测值。完成三项任务，再比较局部窗口与全谱的输入范围。</p>
+    <div class="ct-grid"><div>${i===2?"":legend()}${i===2?`<div class="ct-formula"><strong>原模型预测值 → 校正后的水分值</strong><p>开发集中拟合得到线性关系</p><b>ŷ<sub>校正</sub> = 0.50 + 1.05 × ŷ</b><p>原预测水分为 12.00% 时，校正值为 13.10%。</p></div>`:`<div data-plot>${plot(0,false,plotMode)}</div>`}
+    ${win?`<div class="ct-slider"><label>拖动半窗宽，观察绿色区域 <output data-width>±${s.width} nm</output><input type="range" min="2" max="16" step="2" value="${s.width}" aria-label="PDS 半窗宽，单位纳米"></label><div data-readout aria-live="polite">${windowText()}</div></div>`:i!==2?'<p class="ct-small">'+(m==='ds'?'绿色范围表示 DS 的全谱输入。':m==='pds'?(i===0?'请先预测窗口能否覆盖峰顶，再拖动滑块验证。':'绿色范围表示 PDS 当前使用的局部输入。'):'目标点为主仪器的 1450 nm，采样间隔为 2 nm。')+'</p>':''}
+    </div><div class="ct-side"><div class="ct-pick">${['局部重建','全谱重建','修正读数'].map((a,j)=>btn('target',j,a+badge('b'+j),j===i)).join('')}</div>
+    <p><strong>${tasks[i][0]}</strong></p><label>选择迁移方案<select data-method><option value="">请选择方法</option>${['sb','ds','pds','raw'].map(j=>'<option value="'+j+'" '+(m===j?'selected':'')+'>'+methods[j]+'</option>').join('')}</select></label>
+    ${note(k,correct(k)?tasks[i][2]:reasons[m])}
+    ${i===0&&m==='pds'?question('pred'):''}
+    ${correct(k)&&count(groups[1])<4&&((i!==0)||correct('pred'))?btn('target',[0,1,2].find(j=>!correct('b'+j))??0,'继续比较 →',null,'ct-link'):''}</div></div>
+    <p class="ct-small">绿色区域只表示可用输入范围。本页不拟合 DS 或 PDS，不用峰位覆盖情况代替预测误差。</p>`;
+  }
+  function validate() {
+    return `<p class="ct-lead">主模型已建立。下面三批样品按实物编号隔离，测试集有独立的水分参照值。请审核操作是否合理。</p>
+    <div class="ct-grid"><div><div class="ct-split"><span>01</span><div><strong>传递集 · 20 份</strong>同一样品在 M 和 S 上配对测量，用于拟合映射。</div></div>
+    <div class="ct-split"><span>02</span><div><strong>验证集 · 12 份</strong>用开发阶段的独立样品选窗宽和模型复杂度。</div></div>
+    <div class="ct-split"><span>03</span><div><strong>封存测试集 · 6 份</strong>冻结方案后只作最终对照，不能据此回头挑参数。</div></div>
+    <p class="ct-small">以上数量只用于课堂推演。实际样本量应由任务、样品覆盖和精度要求决定。</p></div>
+    <div class="ct-side">${question('fit')}${question('valid')}${question('shift')}</div></div>`;
+  }
+  function release() {
+    const before=[-0.40,0.50,-0.30,0.65,0.60,0.55],after=[-0.10,0.00,0.10,0.30,0.35,0.40];
+    const rmse=r=>Math.sqrt(r.reduce((a,v)=>a+v*v,0)/r.length);
+    const fmt=x=>(x>0?'+':'')+x.toFixed(2);
+    const group=after.slice(3).reduce((a,b)=>a+b,0)/3;
+    return `<p class="ct-lead">预先约定两项条件必须同时满足。整体 RMSEP ≤ 0.30 个百分点，且高水分组平均残差的绝对值 ≤ 0.20 个百分点。</p>
+    <div class="ct-grid"><div><p class="ct-small">独立测试 · 残差 = 水分预测值 − 参照值，单位为百分点</p>
+    <table><thead><tr><th>样品</th><th>水分组</th><th>直接套用</th><th>迁移后</th></tr></thead><tbody>${after.map((v,i)=>'<tr '+(i>=3?'class="ct-high"':'')+'><td>F0'+(i+1)+'</td><td>'+(i<3?'常规':'高')+'</td><td>'+fmt(before[i])+'</td><td>'+fmt(v)+'</td></tr>').join('')}</tbody>
+    <tfoot><tr><th colspan="2">整体 RMSEP</th><th>${rmse(before).toFixed(3)}</th><th>${rmse(after).toFixed(3)}</th></tr></tfoot></table>
+    <details><summary>展开计算过程</summary><p>每个残差先平方，取六个平方值的平均数，再开平方，得到预测均方根误差（RMSEP）。</p><p>高水分组平均残差 = (0.30 + 0.35 + 0.40) ÷ 3 = ${fmt(group)} 个百分点。</p></details></div>
+    <div class="ct-side">${question('release')}${question('record')}</div></div>
+    <p class="ct-small">此处采用另设的合成验收记录和教学限值，与上一步的窗宽无关，不代表任何仪器实测结果或行业标准。</p>`;
+  }
+  const css=/*css*/`.ct14{--ink:#16314f;--sub:#49637c;--blue:#165abc;--line:#d7e4ef;color:var(--ink);font:16px/1.65 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;background:#fff;border:1px solid var(--line);border-radius:18px;overflow-wrap:anywhere;container:ct14 / inline-size;text-align:left;letter-spacing:normal;color-scheme:light}
+.ct14 *{box-sizing:border-box;font-family:inherit}
+.ct14 .ct-head,.ct14 .ct-row,.ct14 footer,.ct14 footer>div,.ct14 .ct-key,.ct14 .ct-options,.ct14 .ct-pick{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ct14 .ct-head,.ct14 .ct-row,.ct14 footer{justify-content:space-between}
+.ct14 .ct-head{padding:26px 30px 22px;background:#f0f7ff;border-radius:18px 18px 0 0}
+.ct14 .ct-eyebrow{font-size:14px;color:var(--blue);font-weight:700;letter-spacing:.06em}
+.ct14 h3{margin:7px 0 0!important;color:var(--ink);font-size:clamp(20px,3cqw,28px);font-weight:700;line-height:1.42;padding:0;border:none}
+.ct14 .ct-meter{min-width:128px;font-size:14px;font-weight:700;text-align:right;color:var(--blue)}
+.ct14 progress{display:block;accent-color:#097d72;margin:6px 0;height:7px;width:100%;border:0;border-radius:8px;background:#d1e3f4;overflow:hidden}
+.ct14 progress::-webkit-progress-bar{background:#d1e3f4}
+.ct14 progress::-webkit-progress-value{background:#097d72}
+.ct14 nav{position:static;float:none;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);background:#fff;padding:0;width:100%;height:auto}
+.ct14 button,.ct14 select{box-shadow:none;background:#fff;color:var(--ink);border:1px solid #b9ccdf;border-radius:9px;padding:9px 15px;margin:0;min-height:44px;line-height:1.55;letter-spacing:0;font-size:15px;font-weight:500;cursor:pointer;white-space:normal;max-width:100%;height:auto;text-transform:none}
+.ct14 button:hover,.ct14 button[aria-pressed=true]{border-color:var(--blue);color:#114da3;background:#edf5ff}
+.ct14 button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #165abc;font-weight:700}
+.ct14 nav button{border:0;border-radius:0;box-shadow:none;padding:15px 6px;font-size:16px;background:#fff;color:var(--sub)}
+.ct14 nav button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--blue);color:var(--blue);background:white}
+.ct14 button.ct-next{color:white;background:var(--blue);border-color:var(--blue);font-weight:700;padding:10px 22px}
+.ct14 button.ct-next:hover{background:#104b9e}
+.ct14 button.ct-link{color:var(--blue);font-weight:700;border:0;padding-left:0;padding-right:0;background:transparent;box-shadow:none}
+.ct14 :is(select,button,input,summary):focus-visible{outline:3px solid #1067d1;outline-offset:3px}
+.ct14 h3:focus{outline:none}
+.ct14 .ct-body{padding:22px 30px 26px}
+.ct14 p{margin:0 0 12px;padding:0;line-height:1.75;font-size:inherit;color:inherit}
+.ct14 .ct-lead{font-size:16px;margin:0 0 22px}
+.ct14 .ct-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:30px}
+.ct14 .ct-side{border-left:1px solid var(--line);padding-left:25px;min-width:0}
+.ct14 fieldset{border:none;min-width:0;padding:0;margin:0}
+.ct14 legend,.ct14 label{font-size:16px;font-weight:700;color:var(--ink);line-height:1.65;padding:0;margin:0 0 12px;display:block}
+.ct14 .ct-side>.ct-pick{margin-bottom:18px}
+.ct14 .ct-pick{gap:6px}
+.ct14 .ct-pick button{min-height:38px;padding:6px 11px;font-size:14px}
+.ct14 .ct-stack{display:grid;gap:10px}
+.ct14 .ct-stack button{text-align:left;min-height:46px}
+.ct14 .ct-key{font-size:14px;color:#1c4eaa;font-weight:600;gap:14px}
+.ct14 .ct-key span:before{display:inline-block;vertical-align:middle;content:"";width:23px;border-top:3px solid currentColor;margin-right:6px}
+.ct14 .ct-key .ct-s{color:#ad4514}
+.ct14 .ct-key .ct-s:before{border-top-style:dashed}
+.ct14 .ct-key .ct-diff{color:#00776a}
+.ct14 svg{display:block;width:100%;max-width:100%;height:auto;margin:16px 0 10px;background:transparent}
+.ct14 .ct-small{font-size:14px;color:var(--sub);line-height:1.65}
+.ct14 .ct-grid+p{margin:20px 0 0}
+.ct14 .ct-question+.ct-question,.ct14 .ct-note+.ct-question{margin-top:18px}
+.ct14 .ct-options button{text-align:left}
+.ct14 .ct-note:not(:empty),.ct14 .ct-slider,.ct14 .ct-final{padding:13px 15px;margin:14px 0 0;border-radius:8px;font-size:15px;line-height:1.7}
+.ct14 .ct-note:empty{display:none}
+.ct14 .ct-ok,.ct14 .ct-final{background:#e9f8f4;color:#005f50}
+.ct14 .ct-warn{background:#fff4e6;color:#8e400e}
+.ct14 .ct-slider{background:#eef6ff}
+.ct14 .ct-slider output{color:var(--blue);font-weight:700;float:right}
+.ct14 input[type=range]{box-shadow:none;accent-color:var(--blue);display:block;width:100%;padding:0;margin:8px 0;height:26px;cursor:pointer}
+.ct14 select{display:block;width:100%;font-weight:500;margin-top:9px;white-space:nowrap}
+.ct14 .ct-split{display:flex;gap:16px;align-items:flex-start;padding:14px 0 19px;margin-bottom:10px;border-bottom:1px solid var(--line);font-size:15px;color:var(--sub)}
+.ct14 .ct-split span{font-size:21px;line-height:1.4;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.ct14 .ct-split strong{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.ct14 .ct-formula{padding:24px 18px;background:#eef6ff;margin-top:22px;border-radius:10px}
+.ct14 .ct-formula b{font-size:21px;display:block;margin:12px 0 16px;color:var(--blue)}
+.ct14 details{margin-top:12px}
+.ct14 summary{font-size:15px;font-weight:600;cursor:pointer;color:var(--blue);padding:6px 0}
+.ct14 table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;display:table;margin:12px 0;font-size:15px;border:0}
+.ct14 tr,.ct14 tr:nth-child(2n){border:0;background:white}
+.ct14 td,.ct14 th{border:0;border-bottom:1px solid var(--line);padding:9px 5px;text-align:center;color:var(--ink)}
+.ct14 th{background:#eef6ff;font-weight:700}
+.ct14 .ct-high td{background:#fff7ee;color:#803e12}
+.ct14 footer{border-top:1px solid var(--line);margin:0;padding:16px 30px}
+.ct14 .ct-final{display:block;position:static;margin:0 26px 22px;width:auto;height:auto;transform:none;float:none;border:none}
+@container ct14 (max-width:790px){
+  .ct14 .ct-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .ct14 .ct-side{border:0;border-top:1px solid var(--line);padding:20px 0 0}
+  .ct14 .ct-head,.ct14 .ct-body,.ct14 footer{padding:18px}
+  .ct14 nav button{font-size:14px;padding:12px 3px}
+  .ct14 .ct-meter{display:flex;gap:14px;align-items:center;width:100%;text-align:left}
+  .ct14 .ct-meter progress{flex:1}
+  .ct14 .ct-question+ .ct-question{margin-top:23px}
+}
+@container ct14 (max-width:495px){
+  .ct14 nav{grid-template-columns:1fr 1fr}
+  .ct14 .ct-head,.ct14 .ct-body,.ct14 footer{padding:14px}
+  .ct14 .ct-head h3{font-size:20px}
+  .ct14 .ct-pick button{padding:7px 8px}
+  .ct14 .ct-row{gap:10px}
+  .ct14 footer>div{justify-content:space-between;width:100%;gap:6px}
+  .ct14 footer .ct-small{font-size:13px}
+  .ct14 footer button,.ct14 footer button.ct-next{font-size:14px;padding:9px 12px}
+  .ct14 table{font-size:13px}
+  .ct14 .ct-key{font-size:13px}
+  .ct14 .ct-options button,.ct14 .ct-pick button{min-height:44px}
+  .ct14 .ct-stack,.ct14 .ct-options{gap:9px}
+  .ct14 .ct-final{margin:0 14px 18px}
+  .ct14 legend,.ct14 label,.ct14 .ct-lead{font-size:15px}
+  .ct14 .ct-grid svg text{font-size:19px}
+}
+`;
+  function draw(focus) {
+    save();
+    const n=count(all),pending=groups[s.step].filter(k=>!correct(k));
+    const complete=n===all.length;
+    const next=s.step===3?groups.findIndex(g=>g.some(k=>!correct(k))):s.step+1;
+    root.innerHTML=`<style>${css}</style><div class="ct14">
+      <header class="ct-head"><div><div class="ct-eyebrow">第 14 章　/　近红外光谱　·　合成教学数据</div>
+      <h3 tabindex="-1">换一台仪器，面粉水分结果还能用吗？</h3></div>
+      <div class="ct-meter"><span aria-live="polite">答对 ${n} / ${all.length}</span><progress value="${n}" max="${all.length}" aria-label="当前答对数"></progress></div></header>
+      <nav aria-label="实验进度">${titles.map((v,i)=>btn('step',i,'0'+(i+1)+'　'+v+(count(groups[i])===groups[i].length?' ✓':''),i===s.step)).join('')}</nav>
+      <div class="ct-body">${[diagnose,method,validate,release][s.step]()}</div>
+      ${complete?'<div class="ct-final" role="status"><strong>全部判断正确 · 暂缓全范围交付</strong><br>能覆盖峰顶只说明窗口包含相关读数。方案能否交付，还要看独立测试中各组的误差是否达标，并保留可追溯的证据。</div>':''}
+      <footer><div>${btn('reset',0,'重新开始',null,'ct-link')}<span class="ct-small">${memoryOnly?'当前页面内保存':'进度只保存在本机'}</span></div>
+      <div>${pending.length?'<span class="ct-small">本步还有 '+pending.length+' 项待完成</span>':''}${s.step>0?btn('prev',s.step-1,'上一步',null):''}${next>=0&&next!==s.step?btn('next',next,s.step===3?'回到未完成项':'下一步 →',null,'ct-next'):''}</div></footer>
+    </div>`;
+    if(focus) {
+      const el=q(focus)||q('h3');
+      if(focus==='h3') el.focus(); else el.focus({preventScroll:true});
+    }
+  }
+  root.addEventListener('click',e=>{
+    const el=e.target.closest('button[data-do]');
+    if(!el||!root.contains(el)) return;
+    const k=el.dataset.do,v=Number(el.dataset.v);
+    let focus='button[data-do="'+k+'"][data-v="'+v+'"]';
+    if(k==='reset') { s=blank(); focus='h3'; }
+    else if(['step','next','prev'].includes(k)) {s.step=v; focus='h3';}
+    else if(['mode','example','target'].includes(k)) s[k]=v;
+    else if(allowed(k,v)) s.answers[k]=v;
+    else return;
+    draw(focus);
+  });
+  root.addEventListener('change',e=>{
+    if(!e.target.matches('select[data-method]')) return;
+    const k='b'+s.target,v=e.target.value;
+    if(allowed(k,v)) s.answers[k]=v;
+    else delete s.answers[k];
+    draw('select[data-method]');
+  });
+  root.addEventListener('input',e=>{
+    if(!e.target.matches('input[type="range"]')) return;
+    s.width=Number(e.target.value);
+    q('[data-plot]').innerHTML=plot(0,false,'pds');
+    q('[data-width]').textContent='±'+s.width+' nm';
+    q('[data-readout]').innerHTML=windowText();
+    save();
+  });
+  draw();
+}
+
+renderChapterFourteen(document.querySelector('[data-lab="ch14-calibration-transfer"]'));
+</script></body></html>
