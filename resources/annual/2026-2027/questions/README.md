@@ -61,7 +61,7 @@
 
 ### ch13
 
-待本届维护组补充。
+[多模态融合收益来自哪里？](#/resources/annual/2026-2027/questions/ch13_multimodal_fusion)　对比正确配对、错配与缺失模态，附代码路径和答案要点。
 
 ### ch14
 

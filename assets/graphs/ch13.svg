@@ -1,31 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<style>.edge{stroke:#89a7c5;stroke-width:4}.node{fill:#eef4fa;stroke:#345a8a;stroke-width:3}.core{fill:#345a8a}.t{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;text-anchor:middle;fill:#18324b;font-size:23px}.ct{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;text-anchor:middle;fill:white;font-weight:700;font-size:27px}</style>
-<line class="edge" x1="800" y1="520" x2="800.0" y2="170.0"/>
-<line class="edge" x1="800" y1="520" x2="1237.8" y2="301.8"/>
-<line class="edge" x1="800" y1="520" x2="1346.0" y2="597.9"/>
-<line class="edge" x1="800" y1="520" x2="1043.0" y2="835.3"/>
-<line class="edge" x1="800" y1="520" x2="557.0" y2="835.3"/>
-<line class="edge" x1="800" y1="520" x2="254.0" y2="597.9"/>
-<line class="edge" x1="800" y1="520" x2="362.2" y2="301.8"/>
-<rect class="core" x="520" y="425" width="560" height="190" rx="28"/>
-<text class="ct" x="800" y="520">多模态基础模型与知识增强分析</text>
-<rect class="node" x="595.0" y="102.0" width="410" height="136" rx="20"/>
-<text class="t" x="800.0" y="170.0">13.1 单模态上限与互补分析证据</text>
-<rect class="node" x="1032.8" y="233.8" width="410" height="136" rx="20"/>
-<text class="t" x="1237.8" y="301.8">13.2 早期、中间层和后期融合</text>
-<rect class="node" x="1141.0" y="529.9" width="410" height="136" rx="20"/>
-<text class="t" x="1346.0" y="597.9">13.3 对比学习与共享嵌入空间</text>
-<rect class="node" x="838.0" y="767.3" width="410" height="136" rx="20"/>
-<text class="t" x="1043.0" y="818.3">13.4 谱图—结构—性质的双向建</text>
-<text class="t" x="1043.0" y="852.3">模</text>
-<rect class="node" x="352.0" y="767.3" width="410" height="136" rx="20"/>
-<text class="t" x="557.0" y="818.3">13.5 多模态基础模型、适配器与</text>
-<text class="t" x="557.0" y="852.3">小样本迁移</text>
-<rect class="node" x="49.0" y="529.9" width="410" height="136" rx="20"/>
-<text class="t" x="254.0" y="580.9">13.6 知识图谱、规则和仪器响应</text>
-<text class="t" x="254.0" y="614.9">先验</text>
-<rect class="node" x="157.2" y="233.8" width="410" height="136" rx="20"/>
-<text class="t" x="362.2" y="284.8">13.7 缺失模态、错误配对与跨模</text>
-<text class="t" x="362.2" y="318.8">态验证</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+  <title id="title">第13章多模态分析：从样品配对到融合验证</title>
+  <desc id="desc">流程图展示样品与条件、光谱、质谱或结构、图像或文本进入样品级配对表，再进入早期、中间或晚期融合，最后通过单模态消融、随机配对和缺失模态测试判断融合收益来源。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="dashedArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+    <style>
+      .title { font: 700 26px Arial, sans-serif; fill: #0f172a; }
+      .h { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .t { font: 15px Arial, sans-serif; fill: #1e293b; }
+      .small { font: 13px Arial, sans-serif; fill: #475569; }
+      .box { stroke: #334155; stroke-width: 2; rx: 14; }
+      .obs { fill: #e0f2fe; }
+      .align { fill: #fef3c7; }
+      .fusion { fill: #dcfce7; }
+      .test { fill: #fce7f3; }
+      .conclusion { fill: #ede9fe; }
+      .solid { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke: #b45309; stroke-width: 2.5; stroke-dasharray: 8 6; fill: none; marker-end: url(#dashedArrow); }
+    </style>
+  </defs>
+  <rect width="1400" height="820" fill="#ffffff"/>
+  <text x="700" y="48" text-anchor="middle" class="title">第13章：多模态融合收益的可验证链条</text>
+
+  <rect x="40" y="100" width="250" height="180" class="box obs"/>
+  <text x="165" y="132" text-anchor="middle" class="h">同一分析对象</text>
+  <text x="65" y="170" class="t">sample_id / group_id</text>
+  <text x="65" y="198" class="t">仪器、时间、溶剂、批次</text>
+  <text x="65" y="226" class="t">目标：结构、类别或浓度</text>
+  <text x="65" y="258" class="small">边界：技术重复不能当作独立对象</text>
+
+  <rect x="360" y="78" width="250" height="105" class="box obs"/>
+  <text x="485" y="110" text-anchor="middle" class="h">模态 A</text>
+  <text x="485" y="140" text-anchor="middle" class="t">光谱 / 图像信号</text>
+  <text x="485" y="165" text-anchor="middle" class="small">保留坐标、单位和条件</text>
+
+  <rect x="360" y="205" width="250" height="105" class="box obs"/>
+  <text x="485" y="237" text-anchor="middle" class="h">模态 B</text>
+  <text x="485" y="267" text-anchor="middle" class="t">质谱 / 结构表示</text>
+  <text x="485" y="292" text-anchor="middle" class="small">保留质量、碎裂或键连接信息</text>
+
+  <rect x="360" y="332" width="250" height="105" class="box obs"/>
+  <text x="485" y="364" text-anchor="middle" class="h">模态 C</text>
+  <text x="485" y="394" text-anchor="middle" class="t">图像 / 文本元数据</text>
+  <text x="485" y="419" text-anchor="middle" class="small">区分观测证据与解释性文字</text>
+
+  <rect x="700" y="160" width="260" height="180" class="box align"/>
+  <text x="830" y="195" text-anchor="middle" class="h">样品级配对表</text>
+  <text x="725" y="230" class="t">sample_id → A, B, C</text>
+  <text x="725" y="258" class="t">条件与时间对齐</text>
+  <text x="725" y="286" class="t">缺失掩码 missing_mask</text>
+  <text x="725" y="318" class="small">不能按文件顺序强行连接</text>
+
+  <rect x="1015" y="90" width="330" height="100" class="box fusion"/>
+  <text x="1180" y="123" text-anchor="middle" class="h">早期融合</text>
+  <text x="1180" y="153" text-anchor="middle" class="t">标准化后拼接原始变量</text>
+  <text x="1180" y="177" text-anchor="middle" class="small">检查尺度与变量数量权重</text>
+
+  <rect x="1015" y="220" width="330" height="100" class="box fusion"/>
+  <text x="1180" y="253" text-anchor="middle" class="h">中间融合</text>
+  <text x="1180" y="283" text-anchor="middle" class="t">编码器、共享嵌入或交叉注意力</text>
+  <text x="1180" y="307" text-anchor="middle" class="small">需要配对目标对齐语义</text>
+
+  <rect x="1015" y="350" width="330" height="100" class="box fusion"/>
+  <text x="1180" y="383" text-anchor="middle" class="h">晚期融合</text>
+  <text x="1180" y="413" text-anchor="middle" class="t">合并各模态模型输出</text>
+  <text x="1180" y="437" text-anchor="middle" class="small">检查概率校准与误差相关性</text>
+
+  <rect x="700" y="470" width="260" height="200" class="box test"/>
+  <text x="830" y="505" text-anchor="middle" class="h">压力测试与对照</text>
+  <text x="725" y="540" class="t">A-only / B-only 消融</text>
+  <text x="725" y="568" class="t">正确配对 / 随机配对</text>
+  <text x="725" y="596" class="t">B缺失 + 缺失掩码</text>
+  <text x="725" y="624" class="t">按对象或批次完整留出</text>
+  <text x="725" y="652" class="small">固定测试对象和训练预算</text>
+
+  <rect x="1015" y="515" width="330" height="155" class="box conclusion"/>
+  <text x="1180" y="550" text-anchor="middle" class="h">结论判定</text>
+  <text x="1040" y="585" class="t">正确配对稳定优于随机配对</text>
+  <text x="1040" y="613" class="t">融合优于单模态基线</text>
+  <text x="1040" y="641" class="t">报告缺失与批次外推性能</text>
+
+  <path d="M290 180 C320 180 330 130 360 130" class="solid"/>
+  <path d="M290 190 C320 240 330 255 360 255" class="solid"/>
+  <path d="M290 205 C320 325 330 380 360 380" class="solid"/>
+  <path d="M610 130 C650 130 660 210 700 210" class="solid"/>
+  <path d="M610 255 L700 255" class="solid"/>
+  <path d="M610 380 C650 380 660 290 700 290" class="solid"/>
+  <path d="M960 210 C985 210 990 140 1015 140" class="solid"/>
+  <path d="M960 230 C985 270 990 270 1015 270" class="solid"/>
+  <path d="M960 290 C985 390 990 400 1015 400" class="solid"/>
+  <path d="M830 340 L830 470" class="solid"/>
+  <path d="M1180 450 L1180 515" class="solid"/>
+  <path d="M960 570 L1015 570" class="solid"/>
+  <path d="M610 292 C640 410 675 500 700 530" class="dashed"/>
+  <text x="635" y="438" class="small" fill="#b45309">错误配对 / 缺失</text>
 </svg>

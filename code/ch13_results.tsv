@@ -1,0 +1,25 @@
+model	split	pairing	missing_b	RMSE
+A-only	random	correct	0.0	0.1755
+B-only	random	correct	0.0	0.4075
+early concat	random	correct	0.0	0.1507
+late average	random	correct	0.0	0.2269
+A-only	random	correct	0.2	0.1755
+B-only	random	correct	0.2	0.6667
+early concat	random	correct	0.2	0.1690
+late average	random	correct	0.2	0.3536
+A-only	random	shuffled	0.0	0.1755
+B-only	random	shuffled	0.0	0.9938
+early concat	random	shuffled	0.0	0.1756
+late average	random	shuffled	0.0	0.5033
+A-only	group	correct	0.0	0.1562
+B-only	group	correct	0.0	0.3930
+early concat	group	correct	0.0	0.1497
+late average	group	correct	0.0	0.2093
+A-only	group	correct	0.2	0.1562
+B-only	group	correct	0.2	0.5337
+early concat	group	correct	0.2	0.1471
+late average	group	correct	0.2	0.2690
+A-only	group	shuffled	0.0	0.1562
+B-only	group	shuffled	0.0	0.8388
+early concat	group	shuffled	0.0	0.1534
+late average	group	shuffled	0.0	0.4094
