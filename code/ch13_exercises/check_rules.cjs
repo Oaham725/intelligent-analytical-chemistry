@@ -61,7 +61,7 @@ test('遍历全部选项组合，检查优先顺序、训练和部署提示', ()
     const expected = s.mode === 'none' ? /暂缓判断/ :
       s.mode === 'ir' ? /红外单模态回退/ : s.mode === 'raman' ? /拉曼单模态回退/ :
       s.pair === 'no' ? /暂停样本级融合/ : s.batch === 'yes' ? /跨批次/ :
-      s.predict === 'yes' ? /决策融合/ : s.noise === 'high' || s.size === 'small' ? /特征级/ : /数据级拼接/;
+      s.noise === 'high' || s.size === 'small' ? /特征级/ : s.predict === 'yes' ? /决策融合/ : /数据级拼接/;
     assert.match(route(), expected);
     routes.add(route());
     if (s.mode === 'ir' || s.mode === 'raman') assert.match(notes, /质控.*适用域.*暂缓/);
@@ -72,4 +72,36 @@ test('遍历全部选项组合，检查优先顺序、训练和部署提示', ()
       s.related === 'unknown' && (s.train === 'yes' || s.predict === 'yes' || s.mode !== 'both'));
   }
   assert.equal(routes.size, 8);
+});
+
+test('G05 反例：部署缺失不能跳过质控和小样本或高噪声下的基线比较', () => {
+  // 固定配对与批次条件，单独切换部署缺失，检查必备步骤是否仍保留。
+  const base = {mode:'both', pair:'yes', batch:'no', train:'no', related:'no'};
+  for (const [size, noise] of [['small', 'high'], ['enough', 'high'], ['small', 'low']]) {
+    const routes = [];
+    for (const predict of ['yes', 'no']) {
+      const state = {...base, size, noise, predict};
+      for (const [key, value] of Object.entries(state)) form.elements[key].value = value;
+      form.change();
+      const notes = output.children[1].children.map(x => x.textContent);
+      routes.push(route());
+      assert.match(route(), /质控通过后.*单模态基线.*特征级/);
+      assert.ok(notes.some(x => /同一留出集.*训练折/.test(x)));
+      if (noise === 'high') assert.match(notes[0], /先检查.*质控未通过.*不可用/);
+      assert.equal(notes.some(x => /真实缺失子群.*决策融合.*单模态回退.*已校准/.test(x)), predict === 'yes');
+    }
+    assert.equal(routes[0], routes[1]);
+  }
+});
+
+test('质控失败后按剩余信号重新判断，不能继续组合两路输出', () => {
+  buttons[0].click();
+  form.elements.noise.value = 'high';
+  form.elements.predict.value = 'yes';
+  for (const [mode, expected] of [['ir', /红外单模态回退/], ['raman', /拉曼单模态回退/], ['none', /暂缓判断/]]) {
+    form.elements.mode.value = mode;
+    form.change();
+    assert.match(route(), expected);
+    assert.doesNotMatch(output.children[1].children.map(x => x.textContent).join(' '), /决策融合/);
+  }
 });
