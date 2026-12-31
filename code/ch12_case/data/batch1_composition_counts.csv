@@ -1,0 +1,129 @@
+donor,batch,cell.type,n
+1043,B,B cells,57
+1043,B,CD14+ Monocytes,248
+1043,B,CD4 T cells,462
+1043,B,CD8 T cells,78
+1043,B,Dendritic cells,13
+1043,B,FCGR3A+ Monocytes,47
+1043,B,Megakaryocytes,8
+1043,B,NK cells,49
+1043,C,B cells,36
+1043,C,CD14+ Monocytes,185
+1043,C,CD4 T cells,323
+1043,C,CD8 T cells,42
+1043,C,Dendritic cells,12
+1043,C,FCGR3A+ Monocytes,45
+1043,C,Megakaryocytes,5
+1043,C,NK cells,48
+1079,A,B cells,75
+1079,A,CD14+ Monocytes,158
+1079,A,CD4 T cells,325
+1079,A,CD8 T cells,33
+1079,A,Dendritic cells,12
+1079,A,FCGR3A+ Monocytes,92
+1079,A,Megakaryocytes,2
+1079,A,NK cells,95
+1079,C,B cells,56
+1079,C,CD14+ Monocytes,110
+1079,C,CD4 T cells,269
+1079,C,CD8 T cells,29
+1079,C,Dendritic cells,7
+1079,C,FCGR3A+ Monocytes,69
+1079,C,Megakaryocytes,6
+1079,C,NK cells,62
+1085,A,B cells,1
+1085,B,B cells,80
+1085,B,CD14+ Monocytes,84
+1085,B,CD4 T cells,596
+1085,B,CD8 T cells,70
+1085,B,Dendritic cells,9
+1085,B,FCGR3A+ Monocytes,25
+1085,B,Megakaryocytes,4
+1085,B,NK cells,61
+1085,C,B cells,70
+1085,C,CD14+ Monocytes,53
+1085,C,CD4 T cells,410
+1085,C,CD8 T cells,48
+1085,C,Dendritic cells,11
+1085,C,FCGR3A+ Monocytes,10
+1085,C,Megakaryocytes,4
+1085,C,NK cells,47
+1154,A,B cells,43
+1154,A,CD14+ Monocytes,218
+1154,A,CD4 T cells,192
+1154,A,CD8 T cells,325
+1154,A,Dendritic cells,16
+1154,A,FCGR3A+ Monocytes,37
+1154,A,Megakaryocytes,1
+1154,A,NK cells,85
+1154,C,B cells,31
+1154,C,CD14+ Monocytes,179
+1154,C,CD4 T cells,148
+1154,C,CD8 T cells,184
+1154,C,Dendritic cells,8
+1154,C,FCGR3A+ Monocytes,15
+1154,C,NK cells,69
+1249,A,B cells,46
+1249,A,CD14+ Monocytes,134
+1249,A,CD4 T cells,291
+1249,A,CD8 T cells,97
+1249,A,Dendritic cells,17
+1249,A,FCGR3A+ Monocytes,15
+1249,A,Megakaryocytes,13
+1249,A,NK cells,121
+1249,C,B cells,36
+1249,C,CD14+ Monocytes,102
+1249,C,CD4 T cells,216
+1249,C,CD8 T cells,66
+1249,C,Dendritic cells,14
+1249,C,FCGR3A+ Monocytes,11
+1249,C,Megakaryocytes,5
+1249,C,NK cells,90
+1493,B,B cells,184
+1493,B,CD14+ Monocytes,65
+1493,B,CD4 T cells,240
+1493,B,CD8 T cells,54
+1493,B,Dendritic cells,5
+1493,B,FCGR3A+ Monocytes,34
+1493,B,Megakaryocytes,1
+1493,B,NK cells,97
+1493,C,B cells,146
+1493,C,CD14+ Monocytes,59
+1493,C,CD4 T cells,157
+1493,C,CD8 T cells,43
+1493,C,Dendritic cells,9
+1493,C,FCGR3A+ Monocytes,43
+1493,C,Megakaryocytes,1
+1493,C,NK cells,69
+1511,B,B cells,100
+1511,B,CD14+ Monocytes,115
+1511,B,CD4 T cells,453
+1511,B,CD8 T cells,114
+1511,B,Dendritic cells,14
+1511,B,FCGR3A+ Monocytes,46
+1511,B,Megakaryocytes,3
+1511,B,NK cells,224
+1511,C,B cells,83
+1511,C,CD14+ Monocytes,72
+1511,C,CD4 T cells,303
+1511,C,CD8 T cells,77
+1511,C,Dendritic cells,16
+1511,C,FCGR3A+ Monocytes,26
+1511,C,Megakaryocytes,3
+1511,C,NK cells,133
+1598,A,B cells,116
+1598,A,CD14+ Monocytes,49
+1598,A,CD4 T cells,386
+1598,A,CD8 T cells,72
+1598,A,Dendritic cells,13
+1598,A,FCGR3A+ Monocytes,34
+1598,A,Megakaryocytes,13
+1598,A,NK cells,51
+1598,C,B cells,91
+1598,C,CD14+ Monocytes,33
+1598,C,CD4 T cells,276
+1598,C,CD8 T cells,50
+1598,C,Dendritic cells,12
+1598,C,FCGR3A+ Monocytes,32
+1598,C,Megakaryocytes,4
+1598,C,NK cells,35

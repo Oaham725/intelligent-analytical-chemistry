@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G12 三轴审计台｜第12章 生物分析互动案例</title>
+<style>
+:root{
+  --ink:#18263a; --muted:#56677c; --line:#d6e0ec; --paper:#ffffff; --bg:#f2f6fb;
+  --blue:#1e5a96; --blue-soft:#e9f2fc; --amber:#b95e00; --amber-soft:#fff4df;
+  --teal:#0b7267; --teal-soft:#e8f7f3; --purple:#6040a8; --purple-soft:#f1ecfb;
+  --good:#0d6c54; --good-soft:#e4f6ef; --bad:#9a352b; --bad-soft:#fdeceb;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;line-height:1.7}
+a{color:var(--blue);text-underline-offset:3px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--blue);padding:10px 14px;border-radius:10px;z-index:100}
+.skip:focus{left:12px}
+.hero{background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.15),transparent 30%),linear-gradient(135deg,#123e6e,#1e5a96 58%,#277294);color:#fff;padding:44px 20px 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;bottom:-150px;width:420px;height:420px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 42px rgba(255,255,255,.045),0 0 0 92px rgba(255,255,255,.03)}
+.hero-inner{max-width:1160px;margin:auto;position:relative;z-index:1}
+.eyebrow{font-weight:700;letter-spacing:.04em;color:#c8e1f6;font-size:15px}
+h1{font-size:clamp(42px,6vw,78px);line-height:1.03;letter-spacing:-.02em;margin:14px 0 12px;font-weight:800}
+.lede{max-width:830px;font-size:clamp(18px,2.4vw,24px);color:#eaf4ff;margin:0 0 22px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:9px}
+.hero-chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:6px 13px;border-radius:999px;font-size:14px}
+main{max-width:1160px;margin:0 auto;padding:0 20px 64px}
+.topbar{background:#eef4fb;border:1px solid var(--line);border-radius:0 0 16px 16px;padding:10px 16px;position:sticky;top:0;z-index:30;box-shadow:0 5px 14px rgba(28,61,96,.08)}
+.steps{display:flex;gap:4px;overflow-x:auto;list-style:none;padding:0;margin:0;scrollbar-width:thin}
+.steps li{flex:1 1 auto;min-width:108px}
+.step-chip{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:8px 6px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:650;white-space:nowrap}
+.step-chip .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dfe9f4;color:#36536f;font-size:12px;flex:none}
+.step-chip[aria-current="step"]{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(30,90,150,.1)}
+.step-chip[aria-current="step"] .num{background:var(--blue);color:#fff}
+.step-chip.done .num{background:var(--good);color:#fff}
+.step-chip.locked{opacity:.5;cursor:not-allowed}
+.progressline{max-width:1160px;margin:22px auto 0;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;gap:12px}
+.progressline strong{color:var(--blue)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px clamp(18px,4vw,46px);margin:18px 0 24px;box-shadow:0 14px 40px rgba(38,72,110,.08)}
+.panel[hidden]{display:none!important}
+.kicker{color:var(--blue);font-weight:750;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+h2{font-size:clamp(27px,3.6vw,40px);line-height:1.25;letter-spacing:-.015em;margin:8px 0 12px}
+h3{font-size:22px;line-height:1.35;margin:26px 0 8px}
+p{margin:10px 0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 24px}
+.fact{border:1px solid var(--line);border-radius:15px;padding:15px 17px;background:#fafcff}
+.fact b{display:block;color:var(--blue);font-size:15px;margin-bottom:3px}
+.fact span{font-size:14px;color:var(--muted);line-height:1.55}
+.callout{border-left:4px solid var(--blue);padding:12px 16px;background:var(--blue-soft);border-radius:0 12px 12px 0;margin:16px 0}
+.callout.warn{border-color:var(--amber);background:var(--amber-soft)}
+.callout.good{border-color:var(--good);background:var(--good-soft)}
+.callout p{margin:3px 0}
+.question{font-size:clamp(21px,2.6vw,28px);line-height:1.5;margin:25px 0 14px;font-weight:650;letter-spacing:-.005em}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:21px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.options{display:grid;gap:10px;margin:16px 0}
+.option{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:15px;padding:13px 15px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.option:hover{border-color:#a9c3dd;background:#fbfdff}
+.option input{margin:6px 0 0;accent-color:var(--blue);width:18px;height:18px;flex:none}
+.option .key{flex:none;display:inline-grid;place-items:center;min-width:30px;height:28px;border-radius:8px;background:#edf3fa;color:#46617c;font-weight:750;font-size:14px;margin-top:1px}
+.option:has(input:checked){border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 2px rgba(30,90,150,.07)}
+.option:has(input:focus-visible){outline:3px solid #8db9e7;outline-offset:2px}
+.option .body strong{display:block;font-size:16px;line-height:1.45}
+.option .body span{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:2px}
+.checkbox-group .option .body strong{font-weight:560;font-size:15.5px}
+.feedback{border-radius:15px;padding:15px 18px;margin:16px 0;border:1px solid var(--line);background:#fafcff}
+.feedback.ok{border-color:#a7d8c6;background:var(--good-soft)}
+.feedback.bad{border-color:#ebb2aa;background:var(--bad-soft)}
+.feedback .tag{display:inline-block;font-size:12px;font-weight:750;letter-spacing:.05em;margin-bottom:4px;color:var(--blue)}
+.feedback.ok .tag{color:var(--good)}
+.feedback.bad .tag{color:var(--bad)}
+.feedback strong{display:block;margin-bottom:3px}
+.feedback p{margin:5px 0}
+.feedback ul{margin:8px 0 0;padding-left:20px}
+.feedback li{margin:6px 0}
+.navline{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #b8cce0;border-radius:12px;background:#fff;color:var(--blue);padding:10px 17px;font-weight:700;line-height:1.3}
+.btn:hover{background:#f2f8ff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#174b80}
+.btn:disabled{opacity:.43;cursor:not-allowed}
+.btn:focus-visible,.step-chip:focus-visible,.toggle:focus-visible,summary:focus-visible{outline:3px solid #8db9e7;outline-offset:3px}
+.nav-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav-hint{color:var(--muted);font-size:13px;flex:1 1 270px}
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:510px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:center;border-bottom:1px solid #e6edf5;font-size:14px}
+thead th{background:var(--blue-soft);color:#214d77;font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fbfdff}
+th:first-child,td:first-child{text-align:left;padding-left:16px;color:var(--muted)}
+td.cell-strong{background:#e2effc;font-weight:750;color:#143e65}
+td.cell-mid{background:#edf6fd}
+td.cell-zero{color:#9aa9ba}
+caption{caption-side:top;text-align:left;color:var(--muted);font-size:13px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.calc{border:1px solid #c7d7eb;background:#f8fbff;border-radius:15px;padding:14px 17px;margin:14px 0}
+.calc-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.toggle{border:1px solid #b5c8dc;border-radius:10px;background:#fff;padding:6px 12px;color:var(--blue);font-weight:650;font-size:13px}
+.calc dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 16px;margin:8px 0 0;font-size:14px}
+.calc dt{color:var(--muted)}
+.calc dd{margin:0;font-weight:650}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:#e7f2ff;color:#215b94}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.green{background:var(--good-soft);color:var(--good)}
+.pill.purple{background:var(--purple-soft);color:var(--purple)}
+.axis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}
+.axis{border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:14px 16px;background:#fff}
+.axis:nth-child(2){border-top-color:var(--teal)} .axis:nth-child(3){border-top-color:var(--purple)}
+.axis b{display:block;font-size:19px;margin-bottom:4px}.axis p{font-size:14px;margin:0;color:var(--muted)}
+textarea{width:100%;min-height:124px;resize:vertical;border:1px solid #b9cce0;border-radius:13px;padding:13px 15px;color:var(--ink);background:#fbfdff;line-height:1.7}
+details{border:1px solid var(--line);border-radius:13px;margin:10px 0;padding:0 16px;background:#fbfdff}
+summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--blue)}
+details > :last-child{margin-bottom:12px}
+.sources{font-size:13px;color:var(--muted)}
+.sources li{margin:7px 0}
+.credits{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;color:var(--muted);font-size:13px}
+.nowrap{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:820px){
+  .facts,.axis-grid{grid-template-columns:1fr}
+  .hero{padding-top:30px}
+  .panel{padding:24px 18px}
+  .topbar{padding:7px 8px}
+  .step-chip{font-size:12px;min-width:92px}
+  .lede{font-size:18px}
+  .step-chip .label{display:none}
+  .navline{padding-top:15px}
+  .btn{flex:1 1 auto}
+  .progressline{flex-wrap:wrap;gap:3px 12px;font-size:12px}
+}
+@media print{
+  body{background:#fff}.topbar,.navline,.hero-chips{display:none}.hero{background:#fff;color:#000;border-bottom:2px solid #123}.hero .eyebrow,.hero .lede{color:#333}.panel{box-shadow:none;break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">智能分析化学 · 第12章 G12 · 互动案例</div>
+    <h1>三轴审计台</h1>
+    <p class="lede">同一个单细胞数据集，可以写出很多句结论。你要为每句话找出它需要的证据：谁是独立重复、批次能否识别、处理是否和文库绑在一起、一个时间点能说多远。</p>
+    <div class="hero-chips" aria-label="案例规模">
+      <span class="hero-chip">8 位 SLE 供者</span>
+      <span class="hero-chip">10,389 个 CD4 T 单细胞</span>
+      <span class="hero-chip">6 h endpoint</span>
+      <span class="hero-chip">GSE96583</span>
+      <span class="hero-chip">约 8 分钟</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="topbar">
+    <ol class="steps" aria-label="互动步骤">
+      <li><button class="step-chip" type="button" data-go="0" aria-label="第 0 步：导入"><span class="num">0</span><span class="label">导入</span></button></li>
+      <li><button class="step-chip" type="button" data-go="1" aria-label="第 1 步：独立单位"><span class="num">1</span><span class="label">独立单位</span></button></li>
+      <li><button class="step-chip" type="button" data-go="2" aria-label="第 2 步：批次设计"><span class="num">2</span><span class="label">批次设计</span></button></li>
+      <li><button class="step-chip" type="button" data-go="3" aria-label="第 3 步：文库别名"><span class="num">3</span><span class="label">文库别名</span></button></li>
+      <li><button class="step-chip" type="button" data-go="4" aria-label="第 4 步：时间边界"><span class="num">4</span><span class="label">时间边界</span></button></li>
+      <li><button class="step-chip" type="button" data-go="5" aria-label="第 5 步：结论卡"><span class="num">5</span><span class="label">结论卡</span></button></li>
+    </ol>
+  </div>
+  <div class="progressline"><span>本机进度：<strong id="done-count">0 / 4</strong> 个判断</span><span>只保存在此浏览器；不上传答案</span></div>
+
+  <!-- 0 导入 -->
+  <section class="panel" data-panel="0" aria-labelledby="title-0">
+    <div class="kicker">导入 · 你的任务</div>
+    <h2 id="title-0">不要先选算法。先问：这句话需要什么证据？</h2>
+    <p>这里使用 <b>Kang et al. 2018 / GSE96583</b> 的公开 PBMC 数据：8 位系统性红斑狼疮（SLE）供者，每人的 PBMC 在 6 h 未刺激与 6 h IFN-β 条件下各测一次；另有一组三捕获批次的数据。所有数字都由 GEO 计数矩阵重新计算，详见 <a href="G12_第12章_生物分析_专题增补稿.md">G12 专题增补稿</a>。</p>
+    <div class="facts">
+      <div class="fact"><b>动态性</b><span>6 h 是时间点，不是一段轨迹。这里只有条件对比，没有时间序列。</span></div>
+      <div class="fact"><b>多尺度性</b><span>细胞、细胞类型、供者、文库是不同层级；哪一个算 n 取决于你的主张。</span></div>
+      <div class="fact"><b>批次效应</b><span>先画设计矩阵，再决定“可识别”与“可校正”。算法不能补回缺失的对比。</span></div>
+    </div>
+    <div class="callout"><p><strong>规则很简单：</strong>每一步先自己选，再看反馈。答对才解锁下一步；随时可以重置重做。没有编号需要提交，没有个人信息会被收集。</p></div>
+    <div class="navline">
+      <span class="nav-hint">你将在 4 个判断题中审计同一个真实数据集。</span>
+      <div class="nav-actions"><button class="btn primary" type="button" data-next>开始审计 →</button></div>
+    </div>
+  </section>
+
+  <!-- 1 unit -->
+  <section class="panel" data-panel="1" aria-labelledby="title-1" hidden>
+    <div class="kicker">第 1 问 / 4 · 独立单位</div>
+    <h2 id="title-1">谁是“独立重复”？</h2>
+    <p class="muted">批次2：8 位 SLE 供者；每位供者有 6 h 未刺激与 6 h IFN-β 两组；共 10,389 个有细胞类型标签的 CD4 T 单细胞。对照组和刺激组各由一份 10x 文库产生。</p>
+    <fieldset>
+      <legend>你要说：“在 6 h，IFN-β 组的 CD4 T 细胞 ISG15 高于未刺激组，而且这个结论能迁移到新的 SLE 供者。” 支持这个一般化结论的独立重复是什么？</legend>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="cells"><span class="key">A</span><span class="body"><strong>10,389 个 CD4 T 细胞</strong><span>每个细胞都是一次观测。</span></span></label>
+        <label class="option"><input type="radio" name="q1" value="donors"><span class="key">B</span><span class="body"><strong>8 位供者，及其 8 个配对差</strong><span>先在每位供者内做对照与刺激的对比。</span></span></label>
+        <label class="option"><input type="radio" name="q1" value="groups"><span class="key">C</span><span class="body"><strong>16 个“供者 × 条件”剖面</strong><span>每位供者贡献两行；同一供者的两行配对。</span></span></label>
+        <label class="option"><input type="radio" name="q1" value="libraries"><span class="key">D</span><span class="body"><strong>2 份 10x 文库</strong><span>未刺激文库、刺激文库各一。</span></span></label>
+      </div>
+    </fieldset>
+    <div class="feedback" data-feedback="1" aria-live="polite" hidden></div>
+    <div class="callout good" data-evidence="1" hidden>
+      <p><strong>计算核对：</strong>若错误地把细胞当独立样本，ISG15 的 Welch t=194.97，p 远低于双精度能表示的范围；<br>按 8 个供者配对差，t(7)=20.46，p=1.67×10<sup>−7</sup>，Δ=+4.96 log2CPM（95% CI 4.39–5.54）。方向相同，但“证据有多少”不同。</p>
+    </div>
+    <div class="navline">
+      <button class="btn" type="button" data-prev>← 回看导入</button>
+      <span class="nav-hint">提示：问的是对“新供者”的迁移，不是描述这一堆细胞。</span>
+      <div class="nav-actions"><button class="btn primary" type="button" data-next disabled>下一步 →</button></div>
+    </div>
+  </section>
+
+  <!-- 2 design -->
+  <section class="panel" data-panel="2" aria-labelledby="title-2" hidden>
+    <div class="kicker">第 2 问 / 4 · 设计矩阵</div>
+    <h2 id="title-2">桥接样 C 在做什么？</h2>
+    <p class="muted">批次1：8 位供者，3 个捕获批次 A/B/C。下表是各供者×批次的 CD4 T 单细胞数（— 表示该格没有可用细胞）。A/B 各含 4 位供者，C 含全部 8 位。</p>
+    <div class="table-wrap">
+      <table>
+        <caption>批次1 · CD4 T 单细胞数（共 5,047 个）</caption>
+        <thead><tr><th>供者</th><th>A</th><th>B</th><th>C</th></tr></thead>
+        <tbody>
+          <tr><td>1043</td><td class="cell-zero">—</td><td class="cell-strong">462</td><td class="cell-mid">323</td></tr>
+          <tr><td>1079</td><td class="cell-strong">325</td><td class="cell-zero">—</td><td class="cell-mid">269</td></tr>
+          <tr><td>1085</td><td class="cell-zero">—</td><td class="cell-strong">596</td><td class="cell-mid">410</td></tr>
+          <tr><td>1154</td><td class="cell-strong">192</td><td class="cell-zero">—</td><td class="cell-mid">148</td></tr>
+          <tr><td>1249</td><td class="cell-strong">291</td><td class="cell-zero">—</td><td class="cell-mid">216</td></tr>
+          <tr><td>1493</td><td class="cell-zero">—</td><td class="cell-strong">240</td><td class="cell-mid">157</td></tr>
+          <tr><td>1511</td><td class="cell-zero">—</td><td class="cell-strong">453</td><td class="cell-mid">303</td></tr>
+          <tr><td>1598</td><td class="cell-strong">386</td><td class="cell-zero">—</td><td class="cell-mid">276</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">批次1共 14,030 个液滴、11,819 个 metadata singlet；这里是其中细胞类型和供者均有标注的 CD4 T 单细胞，16 个供者×批次组合。</p>
+    <fieldset>
+      <legend>如果把桥接批次 <b>C</b> 整个删掉，只保留 A 和 B，再用“供者 + 批次”的加性模型，会发生什么？</legend>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="ok"><span class="key">A</span><span class="body"><strong>还能估：A/B 的供者不同，但模型里已有 7 个供者哑变量</strong><span>只要细胞够多，批次效应就能被估出来。</span></span></label>
+        <label class="option"><input type="radio" name="q2" value="collinear"><span class="key">B</span><span class="body"><strong>不能：8 行 × 9 列的设计，rank 只有 8，残差 df=0</strong><span>每位供者只出现在一个批次里，供者列可组合出批次列。</span></span></label>
+        <label class="option"><input type="radio" name="q2" value="morecells"><span class="key">C</span><span class="body"><strong>不能：但只要每个格再多测细胞，rank 就会上去</strong><span>不可识别来自列相关，不是样本量小。</span></span></label>
+        <label class="option"><input type="radio" name="q2" value="algorithm"><span class="key">D</span><span class="body"><strong>能：ComBat 或 Harmony 会把它校正到可估计</strong><span>算法可以补回缺失的交叉设计信息。</span></span></label>
+      </div>
+    </fieldset>
+    <div class="feedback" data-feedback="2" aria-live="polite" hidden></div>
+    <div class="calc" data-calc="2">
+      <div class="calc-head"><strong>设计账本</strong><button class="toggle" type="button" id="bridge-toggle" aria-pressed="false">移除桥接 C（假设）</button><span class="pill" id="bridge-status">当前：保留 C</span></div>
+      <dl id="bridge-readout"></dl>
+      <p class="small muted" id="bridge-note"></p>
+    </div>
+    <div class="navline">
+      <button class="btn" type="button" data-prev>← 上一步</button>
+      <span class="nav-hint">可加性、没有供者×批次交互：这是估计的额外假设。</span>
+      <div class="nav-actions"><button class="btn primary" type="button" data-next disabled>下一步 →</button></div>
+    </div>
+  </section>
+
+  <!-- 3 alias -->
+  <section class="panel" data-panel="3" aria-labelledby="title-3" hidden>
+    <div class="kicker">第 3 问 / 4 · 条件与文库</div>
+    <h2 id="title-3">配对，能消除所有技术差吗？</h2>
+    <p class="muted">再回到批次2。GEO 说明：未刺激细胞与 IFN-β 细胞分别来自 10x 文库 2.1 和 2.2；每份文库都含这 8 位供者。也就是说，<b>条件与文库是一一对应的</b>。</p>
+    <div class="callout warn"><p><strong>设计事实：</strong>控制组 — 文库 2.1；刺激组 — 文库 2.2；8 位供者在两边都有细胞。没有“同一个条件、两个文库”的交叉。</p></div>
+    <fieldset>
+      <legend>可以同时把“是否刺激”和“哪个文库”作为两个变量放进模型，分别估计它们的效应吗？</legend>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="pairfix"><span class="key">A</span><span class="body"><strong>可以：同一供者的配对已经消除了文库差</strong><span>配对比未配对更公平。</span></span></label>
+        <label class="option"><input type="radio" name="q3" value="morecells"><span class="key">B</span><span class="body"><strong>可以：只要每个文库多测一些细胞</strong><span>精度上去后两个变量就能区分。</span></span></label>
+        <label class="option"><input type="radio" name="q3" value="alias"><span class="key">C</span><span class="body"><strong>不能：stim 列和 library 列完全相同，设计降秩</strong><span>能估的是两者的联合对照，不是“纯刺激效应”。</span></span></label>
+        <label class="option"><input type="radio" name="q3" value="harmony"><span class="key">D</span><span class="body"><strong>不能直接估，但 Harmony 去批次后就可以</strong><span>整合后的坐标可以当作无批次测量。</span></span></label>
+      </div>
+    </fieldset>
+    <div class="feedback" data-feedback="3" aria-live="polite" hidden></div>
+    <div class="callout"><p><strong>这不等于说 IFN-β 的 ISG 反应是假的。</strong>它只限定：本数据的 Δ 是“条件 + 文库”的联合对比。要把它拆开，需要同一条件跨多个独立文库，或在不同文库间平衡处理；当前可用强先验的 ISG 标志物与外部实验作旁证。</p></div>
+    <div class="navline">
+      <button class="btn" type="button" data-prev>← 上一步</button>
+      <span class="nav-hint">Δ = (刺激 − 对照)；配对消除供者主效应，但不消除处理—文库共线。</span>
+      <div class="nav-actions"><button class="btn primary" type="button" data-next disabled>下一步 →</button></div>
+    </div>
+  </section>
+
+  <!-- 4 time -->
+  <section class="panel" data-panel="4" aria-labelledby="title-4" hidden>
+    <div class="kicker">第 4 问 / 4 · 时间边界</div>
+    <h2 id="title-4">一个 6 h 截面，能说“多快”吗？</h2>
+    <p class="muted">数据集只有两种条件：6 h 未刺激与 6 h IFN-β。<b>没有 0 h 基线</b>，也没有 1、3、12、24 h 样本。对照也在 6 h 培养，只是不加 IFN-β。因此这不是“把同一批细胞从 0 h 跟到 6 h”的时间序列。</p>
+    <fieldset class="checkbox-group">
+      <legend>哪些话被这套设计支持？<span class="small muted">（可多选；必须完全正确才能解锁结论卡）</span></legend>
+      <div class="options">
+        <label class="option"><input type="checkbox" name="q4" value="A"><span class="key">A</span><span class="body"><strong>6 h 时，刺激组的 CD4 T 细胞 ISG15 平均表达高于 6 h 未刺激组</strong><span>可报告配对差、置信区间与供者数。</span></span></label>
+        <label class="option"><input type="checkbox" name="q4" value="B"><span class="key">B</span><span class="body"><strong>从 0 到 6 h 的平均增长速率</strong><span>需要 0 h 与 6 h 两个时间点。</span></span></label>
+        <label class="option"><input type="checkbox" name="q4" value="C"><span class="key">C</span><span class="body"><strong>ISG15 在约第 3 h 达到峰值</strong><span>确定峰值位置需要观察多个时间点。</span></span></label>
+        <label class="option"><input type="checkbox" name="q4" value="D"><span class="key">D</span><span class="body"><strong>可以估计 8 位供者间 6 h 响应幅度的离散程度</strong><span>配对差的 SD 是一个可估的描述量，但 n=8 很粗。</span></span></label>
+        <label class="option"><input type="checkbox" name="q4" value="E"><span class="key">E</span><span class="body"><strong>刺激后的恢复轨迹</strong><span>需要刺激后多个随访时间点，不是同一时间点的两组。</span></span></label>
+      </div>
+    </fieldset>
+    <div class="feedback" data-feedback="4" aria-live="polite" hidden></div>
+    <div class="callout warn"><p><strong>Pseudotime、RNA velocity 与 optimal transport</strong>可以给出“速度”或“匹配”假设，但它们并不把单时点数据变成实测时间。它们依赖模型、采样假设与外部验证；不能把推断轴当成年表时间。</p></div>
+    <div class="navline">
+      <button class="btn" type="button" data-prev>← 上一步</button>
+      <span class="nav-hint" id="q4-hint">选完后看反馈；不要追加快度。</span>
+      <div class="nav-actions"><button class="btn primary" type="button" data-next disabled>查看结论卡 →</button></div>
+    </div>
+  </section>
+
+  <!-- 5 summary -->
+  <section class="panel" data-panel="5" aria-labelledby="title-5" hidden>
+    <div class="kicker">审计完成 · 你的结论卡</div>
+    <h2 id="title-5">三轴不是三个标签，它们是同一张设计表的列</h2>
+    <div class="callout good"><p><strong>可报告的核心句子：</strong>在这 8 位 SLE 供者的 CD4 T 细胞中，6 h IFN-β 条件下的 ISG15 平均高 4.96 log2CPM（95% CI 4.39–5.54）；8 个供者配对差的 t(7)=20.46，p=1.67×10<sup>−7</sup>。这个对比与 10x 文库完全混叠，不能把它称为“纯 IFN 效应”，也不能据此推断起始速率、峰值或恢复。</p></div>
+    <div class="axis-grid">
+      <div class="axis"><b>动态性</b><p>估计目标绑定到 6 h；只有两组同一时间点。可估“6 h 的条件对比”和“8 位供者的响应离散”，不可估轨迹。</p></div>
+      <div class="axis"><b>多尺度性</b><p>10,389 个 CD4 T 细胞来自 8 位供者；用 pseudobulk 到供者×条件（16 组）后取 8 个配对差。细胞数不是独立 n。</p></div>
+      <div class="axis"><b>批次效应</b><p>批次1的桥接 C 让加性模型可估，但 A/B 缺共同供者；批次2的刺激与文库完全共线。可识别性是设计属性。</p></div>
+    </div>
+    <h3>带走这三句话</h3>
+    <ol>
+      <li><strong>先写 estimand。</strong>“平均效应”“速率”“对供者的响应异质性”“对一种新供者的预测”不是同一个目标。</li>
+      <li><strong>再问谁是独立单位。</strong>供者才是跨供者推断的基本单位；细胞和重复测量增加精度，不增加供者代表性。</li>
+      <li><strong>最后查设计。</strong>设计矩阵的秩、交叉/桥接、条件—文库别名，比换一个校正软件更早决定结论。</li>
+    </ol>
+    <h3>把你的结论带走</h3>
+    <p class="small muted">下面这段文字可复制到你的笔记或汇报中；导出文件只包含你选择过的选项与这段总结，不包含个人信息。</p>
+    <label class="sr-only" for="takeaway">可复制的结论</label>
+    <textarea id="takeaway" spellcheck="false">在这 8 位 SLE 供者的 CD4 T 细胞中，6 h IFN-β 条件下 ISG15 平均高 4.96 log2CPM（95% CI 4.39–5.54；8 个供者配对差，t(7)=20.46，p=1.67×10^-7）。该对比与 10x 文库完全混叠，不能把它称为纯 IFN 效应，也不能推断速率、峰值或恢复。细胞级 n=10,389 会伪重复；供者层面 n=8。批次1中 C 是桥接，但不能检验供者×批次交互。若病例与对照分别在不同批次，则不可识别，任何校正算法都不能补回。</textarea>
+    <details>
+      <summary>自测：如果你只会用一句话说服同学，你会说哪句？</summary>
+      <p>“我没有细胞级 p=10⁻³⁰，我有 8 个供者的配对差；而且我知道我的 Δ 里混着文库效应，所以不会把它写成纯治疗效应。”请回到正文的 <strong>12.8.5 → 12.9.4</strong> 看对应的设计矩阵。</p>
+    </details>
+    <details>
+      <summary>数据与方法的边界（重要）</summary>
+      <ul class="sources">
+        <li>数据来自 Kang et al. 2018, GSE96583；8 位 SLE 供者，不是健康人群；6 h 是单一终点。</li>
+        <li>本文用 GEO metadata 的 <code>multiplets=singlet</code>、<code>cell</code> 标签；细胞类型标签不是本稿重新注释。原始计数按供者×条件×细胞类型 pseudobulk，log2CPM 用 0.5 prior。</li>
+        <li>批次1的模型：log2CPM ~ donor(固定) + batch(固定)，仅 16 个组均值、残差 df=6；可加、无交互假设不可检验。5,473 个可检验基因中 3 个 FDR&lt;0.05。</li>
+        <li>批次2的 ISG 统计基于预选 4 个基因的配对差；不是全转录组发现结论。全基因结果同样受处理—文库混杂影响。</li>
+        <li><a href="G12_第12章_生物分析_专题增补稿.md">G12 专题增补稿</a> · <a href="G12_图2_真实数据案例.png">数据案例图</a> · <a href="G12_生物分析_知识图谱.svg">可编辑知识图谱</a> · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583" target="_blank" rel="noopener">GEO GSE96583</a></li>
+      </ul>
+    </details>
+    <div class="navline">
+      <button class="btn" type="button" data-prev>← 重看时间边界</button>
+      <button class="btn primary" type="button" id="reset">重置并重新推演</button>
+      <button class="btn" type="button" id="export">导出本次选择</button>
+    </div>
+    <div class="credits">G12 互动案例 · 本地浏览器运行 · 无外部脚本 · 无追踪 · 仅供教学，不构成临床结论。<br>引用：Kang et al., <i>Nat Biotechnol</i> 36, 89–94 (2018), doi:10.1038/nbt.4042；Squair et al., <i>Nat Commun</i> 12, 5692 (2021)；Luecken et al., <i>Nat Methods</i> 19, 41–50 (2022)。</div>
+  </section>
+
+  <div class="progressline" style="margin-top:0"><span>G12 · 第12章 生物分析 · 动态性 / 批次效应 / 多尺度性</span><span><a href="G12_第12章_生物分析_专题增补稿.md">读完整增补稿</a></span></div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='g12-three-axis-audit-v1';
+  var TOTAL=4;
+  var correct={1:'donors',2:'collinear',3:'alias',4:['A','D']};
+  var introText='先选一个选项；选择后会给出针对这一项的反馈。答对才会解锁下一步。';
+  var feedback={
+    1:{
+      cells:{ok:false,title:'细胞不是独立的供者。',body:'10,389 个 CD4 T 细胞共享来自 8 位供者的遗传背景和采样环境。把它们都当独立样本，会把供者内的相关性误当成独立证据，置信区间和 p 值都会过度乐观。'},
+      donors:{ok:true,title:'正确：8 位供者，8 个配对差。',body:'先在每位供者、每个条件内把细胞聚合成 pseudobulk，再取刺激−对照的配对差，得到 n=8、df=7。10,389 个细胞可以帮助更精确地估计这一位供者的均值，却不会把供者层面的 n 变成 10,389。',evidence:true},
+      groups:{ok:false,title:'16 组有用，但不是 16 个独立供者。',body:'8 位供者各贡献对照和刺激两行；这两行通过同一个供者配对。跨供者的推断最终只有 8 个独立配对差，而不是 16 个独立单位。'},
+      libraries:{ok:false,title:'文库不是这里的独立生物重复。',body:'只有两份 10x 文库，而且一份对应未刺激、一份对应刺激，条件与文库完全混叠。它们更不能代表 8 位供者之间的独立变异。'}
+    },
+    2:{
+      ok:{ok:false,title:'不对：A 和 B 没有共同的供者。',body:'A 只含 4 位供者，B 含另 4 位。没有 C 时，batch_A 和 batch_B 的列可以由不同的 donor 哑变量组合出来；供者与批次不可分，不是“参数多但数据够”的问题。'},
+      collinear:{ok:true,title:'正确：rank 8 < 9 列，残差 df=0。',body:'保留 C 时：16 行，1 个截距 + 7 个供者哑变量 + 2 个批次哑变量 = 10 列，rank=10，残差 df=6，可估可加批次效应（依赖可加性/无供者×批次交互）。删掉 C 后只剩 8 行，同一模型 9 列只 rank=8，df=0。桥接不是装饰。',evidence:true},
+      morecells:{ok:false,title:'不对：rank 是列之间的关系，不是细胞数。',body:'增加每格的细胞只会降低格均值的抽样误差，不会改变设计矩阵的行列结构。你仍然没有同一供者在 A 和 B 之间的比较。'},
+      algorithm:{ok:false,title:'算法不能创造设计里缺失的交叉。',body:'ComBat、Harmony 等只能按模型规则移动或混合数据；在完全或接近完全混杂时，它们可能把真实供者差异当成批次差异一起移除。可识别性要先由采样设计提供。'}
+    },
+    3:{
+      pairfix:{ok:false,title:'配对消除了供者主效应，但没有消除文库列。',body:'同一供者确实在两种条件下都有细胞，但所有供者的未刺激细胞都在文库 2.1，所有刺激细胞都在 2.2。因此 stim 和 library 两列完全相同；配对不能把共线拆开。'},
+      morecells:{ok:false,title:'增加细胞不会使两列线性独立。',body:'每份文库仍然只有一种条件。样本量增加只让联合效应估计更精确，不会把“条件”与“文库”分成两个可独立估计的系数。'},
+      alias:{ok:true,title:'正确：你只能估联合对比。',body:'在含 8 个供者哑变量的模型里，1[stim] 与 1[library=2.2] 对所有行取同一个值，两个列相同，rank 降一。任何解的“刺激系数 + 文库系数”只能确定到固定和；能从本数据估的是 Δ，而不是纯刺激效应。',evidence:true},
+      harmony:{ok:false,title:'整合后的坐标不是无批次、可作因果解释的测量。',body:'Harmony 可以对齐嵌入，但它不知道哪些差异真实、哪些是技术，更不能从完全共线的设计里无中生有地分离处理与文库。若把整合坐标当结果做检验，还会丢失正确的不确定度。'}
+    }
+  };
+
+  var state=loadState();
+  function loadState(){
+    var d={step:0,choices:{1:null,2:null,3:null,4:[]}};
+    try{
+      var x=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(x&&typeof x==='object'){
+        d.step=Math.max(0,Math.min(5,Number(x.step)||0));
+        d.choices={1:x.choices&&x.choices[1]||null,2:x.choices&&x.choices[2]||null,3:x.choices&&x.choices[3]||null,4:x.choices&&Array.isArray(x.choices[4])?x.choices[4].filter(function(v){return ['A','B','C','D','E'].indexOf(v)>=0;}):[]};
+      }
+    }catch(e){}
+    return d;
+  }
+  function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function isCorrect(n){
+    if(n===4){var s=state.choices[4].slice().sort().join('');return s==='AD';}
+    return state.choices[n]===correct[n];
+  }
+  function doneCount(){var c=0;for(var i=1;i<=4;i++)if(isCorrect(i))c++;return c;}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  function render(shouldScroll){
+    var unlocked=1;
+    while(unlocked<=4&&isCorrect(unlocked))unlocked++;
+    if(state.step>unlocked){state.step=unlocked;saveState();}
+    var step=state.step;
+    document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=Number(p.getAttribute('data-panel'))!==step;});
+    document.querySelectorAll('[data-go]').forEach(function(b){
+      var n=Number(b.getAttribute('data-go'));
+      if(n===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+      var done=n>=1&&n<=4&&isCorrect(n);
+      b.classList.toggle('done',done);
+      var enabled=(n===0)||(n>=1&&n<=unlocked);
+      b.disabled=!enabled; b.classList.toggle('locked',!enabled);
+      var lab=b.querySelector('.label');
+      if(n>=1&&n<=4)lab.textContent=(done?'✓ ':'')+lab.textContent.replace(/^✓ /,'');
+    });
+    document.querySelectorAll('[data-panel]').forEach(function(panel){
+      var s=Number(panel.getAttribute('data-panel'));
+      if(s<1||s>4)return;
+      var opts=panel.querySelectorAll('input[name="q'+s+'"]');
+      opts.forEach(function(inp){
+        if(s===4)inp.checked=state.choices[4].indexOf(inp.value)>=0;
+        else inp.checked=state.choices[s]===inp.value;
+      });
+      var next=panel.querySelector('[data-next]'); if(next)next.disabled=!isCorrect(s);
+    });
+    document.getElementById('done-count').textContent=doneCount()+' / '+TOTAL;
+    renderFeedback(1);renderFeedback(2);renderFeedback(3);renderFeedback(4);
+    renderBridge();
+    var panel=document.querySelector('[data-panel="'+step+'"]');
+    if(panel&&shouldScroll)panel.scrollIntoView({block:'start',behavior:'smooth'});
+  }
+
+  function renderFeedback(n){
+    var box=document.querySelector('[data-feedback="'+n+'"]'); if(!box)return;
+    if(n===4){renderFeedback4(box);return;}
+    var v=state.choices[n]; if(!v){box.hidden=true;box.innerHTML='';box.className='feedback';return;}
+    var f=feedback[n][v]; if(!f){box.hidden=true;return;}
+    box.className='feedback '+(f.ok?'ok':'bad'); box.hidden=false;
+    var ev='';
+    if(f.evidence){
+      var e=document.querySelector('[data-evidence="'+n+'"]'); if(e)e.hidden=false;
+    }
+    box.innerHTML='<span class="tag">'+(f.ok?'✓ 判断成立':'再想一想')+'</span><strong>'+esc(f.title)+'</strong><p>'+f.body+'</p>'+(f.ok&&n===3?'<p><strong>所以本稿把它写成“条件与文库的联合对比”，而不是“纯 IFN 效应”。</strong></p>':'');
+  }
+  function renderFeedback4(box){
+    var s=state.choices[4].slice().sort();
+    if(!s.length){box.hidden=true;box.innerHTML='';box.className='feedback';return;}
+    var good=s.join('')==='AD';box.className='feedback '+(good?'ok':'bad');box.hidden=false;
+    var out='<span class="tag">'+(good?'✓ 完全正确':'再检查每个选项')+'</span>';
+    if(good)out+='<strong>正确：可报告 6 h 的条件对比，也可描述供者间响应幅度的离散。</strong><p>但后者只有 8 位供者：Δ 的 SD=0.686 log2CPM；可以报告这个描述量，不能稳健地给新患者做个体预测。</p>';
+    else out+='<strong>至少有一项还不被这套设计支持。</strong>';
+    out+='<ul>';
+    if(s.indexOf('A')>=0)out+='<li><strong>A ✓</strong> 6 h 均值差可估：ISG15 +4.96 log2CPM（95% CI 4.39–5.54；8 个供者配对差，p=1.67×10⁻⁷）。</li>';
+    if(s.indexOf('B')>=0)out+='<li><strong>B ✗</strong> 没有 0 h 样本。对照也在 6 h 培养，只是不加 IFN-β；不能把 Δ 当成 0→6 h 增长率。</li>';
+    if(s.indexOf('C')>=0)out+='<li><strong>C ✗</strong> 只有 6 h 一个时间点；峰值位置不可识别，需要多个时间点。</li>';
+    if(s.indexOf('D')>=0)out+='<li><strong>D ✓</strong> 可描述供者间响应幅度的离散（SD=0.686 log2CPM）；n=8，估计很粗，不是对外部人群的稳健预测。</li>';
+    if(s.indexOf('E')>=0)out+='<li><strong>E ✗</strong> 没有刺激后多个时间点，不能推断恢复轨迹；pseudotime/velocity 是依赖假设的推断，不是实际日历时间。</li>';
+    out+='</ul>';
+    if(!good)out+='<p>注意：这里不是要你选“看起来更热闹”的选项。一个时间点的数据只支持同一 6 h 时间点上的条件对比。</p>';
+    box.innerHTML=out;
+  }
+
+  function renderBridge(){
+    var include=!(document.getElementById('bridge-toggle').getAttribute('aria-pressed')==='true');
+    var dl=document.getElementById('bridge-readout');var st=document.getElementById('bridge-status');var note=document.getElementById('bridge-note');
+    if(include){
+      st.textContent='当前：保留 C';
+      dl.innerHTML='<dt>供者×批次组</dt><dd>16 个组均值</dd><dt>设计列</dt><dd>1 截距 + 7 供者 + 2 批次 = 10 列</dd><dt>rank（秩）</dt><dd>10</dd><dt>残差自由度</dt><dd>16 − 10 = 6</dd><dt>可估内容</dt><dd>在可加、无交互假设下的 donor 调整后批次效应</dd>';
+      note.textContent='A 和 B 没有共同供者；能比较 A−C、B−C，但要依赖可加性，不能检验供者×批次交互。';
+    }else{
+      st.textContent='当前：移除 C（假设）';
+      dl.innerHTML='<dt>供者×批次组</dt><dd>8 个组均值</dd><dt>设计列</dt><dd>1 截距 + 7 供者 + 1 批次 = 9 列</dd><dt>rank（秩）</dt><dd>8</dd><dt>残差自由度</dt><dd>8 − 8 = 0</dd><dt>可估内容</dt><dd>无法分开供者与批次；批次的列由供者列线性组合得到</dd>';
+      note.textContent='不是细胞不够，也不是算法不够；是设计中不存在同一供者跨 A/B 的对比。';
+    }
+  }
+
+  document.addEventListener('change',function(e){
+    var t=e.target;if(!t||!t.name)return;
+    if(t.name==='q1'||t.name==='q2'||t.name==='q3'){
+      state.choices[Number(t.name.charAt(1))]=t.value; saveState(); render(false);
+    }else if(t.name==='q4'){
+      var arr=[];document.querySelectorAll('input[name="q4"]:checked').forEach(function(x){arr.push(x.value);});
+      state.choices[4]=arr;saveState();render(false);
+    }
+  });
+  document.addEventListener('click',function(e){
+    var next=e.target.closest('[data-next]');
+    if(next&&!next.disabled){state.step=Math.min(5,state.step+1);saveState();render(true);return;}
+    var prev=e.target.closest('[data-prev]');
+    if(prev){state.step=Math.max(0,state.step-1);saveState();render(true);return;}
+    var go=e.target.closest('[data-go]');
+    if(go&&!go.disabled){state.step=Number(go.getAttribute('data-go'));saveState();render(true);return;}
+    if(e.target.id==='bridge-toggle'){
+      var b=e.target;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));renderBridge();return;
+    }
+    if(e.target.id==='reset'){
+      if(!window.confirm('重置后，所有已选择的答案会从本浏览器清除。继续吗？'))return;
+      state={step:0,choices:{1:null,2:null,3:null,4:[]}};try{localStorage.removeItem(KEY);}catch(err){}render(true);return;
+    }
+    if(e.target.id==='export'){
+      var payload={case:'GSE96583 / G12 three-axis audit',exported:new Date().toISOString(),choices:state.choices,takeaway:document.getElementById('takeaway').value,note:'Local teaching record; no personal data.'};
+      var url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+      var a=document.createElement('a');a.href=url;a.download='G12_三轴审计记录.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},800);
+    }
+  });
+
+  // Don't allow a stale saved screen 5 unless all four answers are correct.
+  if(state.step===5&&doneCount()<TOTAL)state.step=0;
+  if(state.step>0&&state.step<=4){/* jump is allowed for reviewing; progress shows exactly what is done */}
+  render(true);
+})();
+</script>
+</body>
+</html>

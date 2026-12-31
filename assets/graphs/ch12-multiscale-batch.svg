@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1080" viewBox="0 0 1560 1080" role="img" aria-labelledby="title desc">
+<title id="title">第12章 G12 知识图谱：动态性、多尺度性与批次效应如何进入模型</title>
+<desc id="desc">观测按分子、细胞类型、供者、时间处理和批次索引。动态性要求与采样时间匹配的估计目标；多尺度要求使用供者而非细胞作为独立单位；批次效应先检查设计矩阵的可识别性，再选择校正与验证。</desc>
+<rect x="0" y="0" width="1560" height="1080" rx="0" fill="#f5f8fc" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="52" y="42" width="64" height="8" rx="4" fill="#1e5a96" stroke="none" stroke-width="1" opacity="1"/>
+<text x="68" y="87" font-size="24" font-weight="600" fill="#1e5a96" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">智能分析化学 · 第12章 · G12 专题</text>
+<text x="68" y="155" font-size="54" font-weight="700" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把三轴写进模型，而不是留在方法段里</text>
+<text x="68" y="208" font-size="27" font-weight="400" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">动态性 × 多尺度性 × 批次效应：先写 estimand，再检查数据设计能否支撑它。</text>
+<rect x="1150" y="68" width="350" height="88" rx="44" fill="#e8f1fb" stroke="#bcd3ea" stroke-width="2" opacity="1"/>
+<text x="1325" y="102" font-size="20" font-weight="600" fill="#1e5a96" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">G12 核心问题</text>
+<text x="1325" y="134" font-size="17" font-weight="400" fill="#17263a" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">动态性、批次、尺度如何进入模型？</text>
+<rect x="52" y="250" width="472" height="552" rx="24" fill="#ffffff" stroke="#d8e2ee" stroke-width="2" opacity="1"/>
+<rect x="53" y="251" width="470" height="116" rx="22" fill="#fff5e5" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="52" y="250" width="472" height="9" rx="4" fill="#c26700" stroke="none" stroke-width="1" opacity="1"/>
+<text x="80" y="304" font-size="24" font-weight="700" fill="#c26700" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">01 / 动态性</text>
+<text x="496" y="304" font-size="18" font-weight="600" fill="#c26700" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">G12</text>
+<text x="80" y="342" font-size="25" font-weight="700" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">问的是什么时候，而不是“变了”</text>
+<text x="80" y="395" font-size="20" font-weight="500" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">动态性 = 时间 / 干预坐标</text>
+<text x="80" y="446" font-size="19" font-weight="700" fill="#c26700" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">设计</text>
+<text x="164" y="446" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">8 位供者：ctrl → IFN-β 6 h</text>
+<text x="80" y="490" font-size="19" font-weight="700" fill="#c26700" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">配对差</text>
+<text x="164" y="490" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">Δ_d = M_d(刺激) − M_d(对照)</text>
+<text x="80" y="534" font-size="19" font-weight="700" fill="#c26700" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">模型</text>
+<text x="164" y="534" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">y_{d,g,t} = μ_g + β_g t + u_{d,g} + ε</text>
+<text x="80" y="578" font-size="19" font-weight="700" fill="#c26700" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">本例</text>
+<text x="164" y="578" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">ISG15：+4.96 log2CPM</text>
+<text x="164" y="622" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">95% CI 4.39–5.54；n=8；p=1.7×10⁻⁷</text>
+<text x="80" y="666" font-size="19" font-weight="700" fill="#c26700" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">边界</text>
+<text x="164" y="666" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">一个 6 h 截面 ≠ 速率 / 峰值 / 恢复</text>
+<text x="80" y="710" font-size="19" font-weight="700" fill="#c26700" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">要求</text>
+<text x="164" y="710" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">多时间点 + 独立文库 + 留供者验证</text>
+<rect x="74" y="734" width="428" height="48" rx="12" fill="#fff5e5" stroke="none" stroke-width="1" opacity="1"/>
+<text x="88" y="766" font-size="18" font-weight="600" fill="#c26700" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">单时点: 只能估该时间点的平均响应</text>
+<rect x="544" y="250" width="472" height="552" rx="24" fill="#ffffff" stroke="#d8e2ee" stroke-width="2" opacity="1"/>
+<rect x="545" y="251" width="470" height="116" rx="22" fill="#e8f8f4" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="544" y="250" width="472" height="9" rx="4" fill="#0d7a6d" stroke="none" stroke-width="1" opacity="1"/>
+<text x="572" y="304" font-size="24" font-weight="700" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">02 / 多尺度性</text>
+<text x="988" y="304" font-size="18" font-weight="600" fill="#0d7a6d" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">G12</text>
+<text x="572" y="342" font-size="25" font-weight="700" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">细胞再多，也不等于 n 再大</text>
+<text x="572" y="395" font-size="20" font-weight="500" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">尺度 = 独立单位与聚合层级的声明</text>
+<text x="572" y="446" font-size="19" font-weight="700" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">层级</text>
+<text x="656" y="446" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">分子 → 细胞 → 细胞类型 → 供者</text>
+<text x="572" y="490" font-size="19" font-weight="700" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">事实</text>
+<text x="656" y="490" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">10,389 个 CD4 细胞来自 8 位供者</text>
+<text x="572" y="534" font-size="19" font-weight="700" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">聚合</text>
+<text x="656" y="534" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">供者×条件×细胞类型 pseudobulk</text>
+<text x="572" y="578" font-size="19" font-weight="700" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">推断</text>
+<text x="656" y="578" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">8 个供者配对差（df=7）</text>
+<text x="572" y="622" font-size="19" font-weight="700" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">组成</text>
+<text x="656" y="622" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">π_c 改变也会改变整体均值</text>
+<text x="572" y="666" font-size="19" font-weight="700" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">验证</text>
+<text x="656" y="666" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">留供者外；不能随机拆细胞</text>
+<text x="572" y="710" font-size="19" font-weight="700" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">边界</text>
+<text x="656" y="710" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">增加细胞不能增加供者 n</text>
+<rect x="566" y="734" width="428" height="48" rx="12" fill="#e8f8f4" stroke="none" stroke-width="1" opacity="1"/>
+<text x="580" y="766" font-size="18" font-weight="600" fill="#0d7a6d" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把每名供者当作独立单位，而不是每个细胞</text>
+<rect x="1036" y="250" width="472" height="552" rx="24" fill="#ffffff" stroke="#d8e2ee" stroke-width="2" opacity="1"/>
+<rect x="1037" y="251" width="470" height="116" rx="22" fill="#f2ecfc" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="1036" y="250" width="472" height="9" rx="4" fill="#6741b4" stroke="none" stroke-width="1" opacity="1"/>
+<text x="1064" y="304" font-size="24" font-weight="700" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">03 / 批次效应</text>
+<text x="1480" y="304" font-size="18" font-weight="600" fill="#6741b4" text-anchor="end" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">G12</text>
+<text x="1064" y="342" font-size="25" font-weight="700" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先证明能估，再选校正算法</text>
+<text x="1064" y="395" font-size="20" font-weight="500" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">批次 = 文库 / 捕获 / 操作 / 保存 …</text>
+<text x="1064" y="446" font-size="19" font-weight="700" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">设计</text>
+<text x="1148" y="446" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">批次 A、B 各 4 位供者；C 含全部 8 人</text>
+<text x="1064" y="490" font-size="19" font-weight="700" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">模型</text>
+<text x="1148" y="490" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1 + 7 供者 + 2 批次 = 10 列</text>
+<text x="1064" y="534" font-size="19" font-weight="700" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">秩</text>
+<text x="1148" y="534" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">16 组均值：rank=10，残差 df=6</text>
+<text x="1064" y="578" font-size="19" font-weight="700" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">去 C</text>
+<text x="1148" y="578" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">9 列但 rank=8 → 供者是批次的替身</text>
+<text x="1064" y="622" font-size="19" font-weight="700" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">混杂</text>
+<text x="1148" y="622" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">病例全 A、对照全 B → 无法分离</text>
+<text x="1064" y="666" font-size="19" font-weight="700" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">校正</text>
+<text x="1148" y="666" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">batch 进原始计数模型，不是“洗数据”</text>
+<text x="1064" y="710" font-size="19" font-weight="700" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">余留</text>
+<text x="1148" y="710" font-size="19" font-weight="400" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3 / 5,473 个可检验基因 FDR&lt;0.05</text>
+<rect x="1058" y="734" width="428" height="48" rx="12" fill="#f2ecfc" stroke="none" stroke-width="1" opacity="1"/>
+<text x="1072" y="766" font-size="18" font-weight="600" fill="#6741b4" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">可识别性是设计属性，不是算法属性</text>
+<text x="64" y="862" font-size="28" font-weight="700" fill="#17263a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把三轴连成一条可辩护的证据链</text>
+<rect x="64" y="886" width="310" height="94" rx="16" fill="#ffffff" stroke="#cfdbeb" stroke-width="2" opacity="1"/>
+<text x="82" y="923" font-size="22" font-weight="700" fill="#1e5a96" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">① 写 estimand</text>
+<text x="82" y="951" font-size="16" font-weight="400" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">总体 × 细胞类型 × 时间点 × 对比</text>
+<text x="382" y="944" font-size="30" font-weight="600" fill="#7890a8" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">→</text>
+<rect x="432" y="886" width="310" height="94" rx="16" fill="#ffffff" stroke="#cfdbeb" stroke-width="2" opacity="1"/>
+<text x="450" y="923" font-size="22" font-weight="700" fill="#1e5a96" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">② 列数据层级</text>
+<text x="450" y="951" font-size="16" font-weight="400" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">分子 → 细胞 → 样本 → 供者</text>
+<text x="750" y="944" font-size="30" font-weight="600" fill="#7890a8" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">→</text>
+<rect x="800" y="886" width="310" height="94" rx="16" fill="#ffffff" stroke="#cfdbeb" stroke-width="2" opacity="1"/>
+<text x="818" y="923" font-size="22" font-weight="700" fill="#1e5a96" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">③ 查设计秩</text>
+<text x="818" y="951" font-size="16" font-weight="400" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">交叉？桥接？完全混杂？</text>
+<text x="1118" y="944" font-size="30" font-weight="600" fill="#7890a8" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">→</text>
+<rect x="1168" y="886" width="310" height="94" rx="16" fill="#ffffff" stroke="#cfdbeb" stroke-width="2" opacity="1"/>
+<text x="1186" y="923" font-size="22" font-weight="700" fill="#1e5a96" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">④ 选模型与验证</text>
+<text x="1186" y="951" font-size="16" font-weight="400" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">pseudobulk / 分层；留供者外</text>
+<text x="64" y="1018" font-size="16" font-weight="400" fill="#54657a" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">数据来源：Kang et al. 2018, GSE96583（8 位 SLE 供者 PBMC；6 h IFN-β）。本图为教学归纳，不替代原始论文；文字、形状均为独立对象，可编辑。</text>
+<text x="64" y="1045" font-size="17" font-weight="600" fill="#b03a2e" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">提示：无法在设计中识别的对比，不会被更复杂的校正算法“找回来”。</text>
+</svg>

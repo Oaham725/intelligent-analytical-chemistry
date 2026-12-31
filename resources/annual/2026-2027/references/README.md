@@ -77,6 +77,20 @@
 
 1. Jumper, J. *et al.* [Highly accurate protein structure prediction with AlphaFold](https://doi.org/10.1038/s41586-021-03819-2). *Nature* **596**, 583–589 (2021).
    - 用途：说明生物序列、结构信息和深度学习如何结合，并为后续的蛋白质组学、结构生物学和多组学数据解释提供背景。
+2. Squair, J. W. *et al.* [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2). *Nature Communications* **12**, 5692 (2021).
+   - 用途：解释为什么细胞不能直接当作独立重复，配合 12.6 与 12.9.2–12.9.3 的供者层级案例。
+3. Luecken, M. D. *et al.* [Benchmarking atlas-level data integration in single-cell genomics](https://doi.org/10.1038/s41592-021-01336-8). *Nature Methods* **19**, 41–50 (2022).
+   - 用途：说明批次整合的评测要同时比较批次去除与生物信息保留，不能只看“混在一起”。
+4. Zappia, L. *et al.* [Feature selection methods affect the performance of scRNA-seq data integration and querying](https://doi.org/10.1038/s41592-025-02624-3). *Nature Methods* **22**, 834–844 (2025).
+   - 用途：2025 年更新；特征选择本身会影响整合与查询结果，说明预处理也是模型选择的一部分。
+5. Wei, Z. *et al.* [Benchmarking algorithms for generalizable single-cell perturbation response prediction](https://doi.org/10.1038/s41592-025-02980-0). *Nature Methods* **23**, 451–464 (2026; online 2025).
+   - 用途：把扰动响应预测的评估落到跨环境、跨供者与跨扰动的泛化边界，配合 12.9.2 对“时间轨迹”的讨论。
+6. Ahlmann-Eltze, C.; Huber, W.; Anders, S. [Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines](https://doi.org/10.1038/s41592-025-02772-6). *Nature Methods* **22**, 1657–1661 (2025).
+   - 用途：提醒深度学习扰动响应模型需要强基线；与“单细胞中有动态性就表示模型能预测轨迹”形成对照。
+7. Büttner, M. *et al.* [scCODA is a Bayesian model for compositional single-cell data analysis](https://doi.org/10.1038/s41467-021-27150-6). *Nature Communications* **12**, 6876 (2021).
+   - 用途：细胞组成与细胞状态是两层量；比例变化可能制造“整体表达变化”的假象，配合 12.9.3。
+8. De Donno, C. *et al.* [Population-level integration of single-cell datasets enables multi-scale analysis across samples](https://doi.org/10.1038/s41592-023-02035-2). *Nature Methods* **20**, 1683–1692 (2023).
+   - 用途：样本层与细胞层的多尺度表示；可作为 12.7 与 G12 多尺度性的衔接。
 
 <a id="ch13"></a>
 ## 第13章 多模态基础模型与知识增强分析
