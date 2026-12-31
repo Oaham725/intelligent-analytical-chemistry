@@ -84,6 +84,21 @@
 1. Radford, A. *et al.* [Learning Transferable Visual Models From Natural Language Supervision](https://proceedings.mlr.press/v139/radford21a.html). *Proceedings of the 38th International Conference on Machine Learning*, 8748–8763 (2021).
    - 用途：以图像—文本对比学习为共同表示的范例，帮助理解谱图—结构—图像—文本之间建立对齐空间的基本思想。
 
+2. Wu, R., Wang, H., Chen, H.-T. & Carneiro, G. [Deep Multimodal Learning with Missing Modality: A Survey](https://openreview.net/pdf?id=tc7RFcx4hT). *Transactions on Machine Learning Research* (2026).
+   - 用途：区分训练与预测时的缺失，分别检验完整样本、实际缺失子群和随机遮挡情境。<a href="#/resources/annual/2026-2027/references/ch13-ir-raman">G13 年度前沿更新卡</a>
+3. Azcarate, S. M., Ríos-Reina, R., Amigo, J. M. & Goicoechea, H. C. [Data handling in data fusion: Methodologies and applications](https://doi.org/10.1016/j.trac.2021.116355). *TrAC Trends in Analytical Chemistry* **143**, 116355 (2021).
+   - 用途：区分信号、特征和预测值三个融合位置，说明多块数据的预处理与缩放。
+4. Li, Y., Huang, Y., Xia, J., Xiong, Y. & Min, S. [Quantitative analysis of honey adulteration by spectrum analysis combined with several high-level data fusion strategies](https://doi.org/10.1016/j.vibspec.2020.103060). *Vibrational Spectroscopy* **108**, 103060 (2020).
+   - 用途：对照蜂蜜定量中的三类融合。依据出版社公开预览，不能据此推断拉曼缺失时的性能。
+5. Lösel, H. *et al.* [Rapid testing in the food industry: the potential of Fourier transform near-infrared (FT-NIR) spectroscopy and spatially offset Raman spectroscopy (SORS) to detect raw material defects in hazelnuts (Corylus avellana L.)](https://doi.org/10.1007/s12161-024-02578-w). *Food Analytical Methods* **17**, 486–497 (2024).
+   - 用途：以六批榛子轮流留出为例，检查制样和储藏条件对融合增益的影响。另见 [原研究数据说明](https://doi.org/10.5281/zenodo.10059052)。
+6. Ma, M., Ren, J., Zhao, L., Testuggine, D. & Peng, X. [Are Multimodal Transformers Robust to Missing Modality?](https://doi.org/10.1109/CVPR52688.2022.01764) *CVPR* (2022).
+   - 用途：图文任务中的原始证据提醒读者，最佳融合策略可能随任务变化，迁移到光谱需重新验证。
+7. Neverova, N., Wolf, C., Taylor, G. W. & Nebout, F. [ModDrop: Adaptive Multi-Modal Gesture Recognition](https://doi.org/10.1109/TPAMI.2015.2461544). *IEEE Transactions on Pattern Analysis and Machine Intelligence* **38**, 1692–1706 (2016).
+   - 用途：说明在训练阶段遮挡整个输入通道的原始思路及其手势识别背景。
+8. Jiménez-Carvelo, A. M. *et al.* [Chemometric classification and quantification of olive oil in blends with any edible vegetable oils using FTIR-ATR and Raman spectroscopy](https://doi.org/10.1016/j.lwt.2017.07.050). *LWT* **86**, 174–184 (2017). [配套数据集，Zenodo](https://doi.org/10.5281/zenodo.14651816)。
+   - 用途：复查两台仪器导出的谱标题，区分字符串匹配与物理样本配对。<a href="#/docs/ch13-ir-raman">补充案例及完整书目</a> · [贡献 PR #18](https://github.com/Oaham725/intelligent-analytical-chemistry/pull/18)
+
 <a id="ch14"></a>
 ## 第14章 仪器标准化、校准迁移与FAIR数据
 

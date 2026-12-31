@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1210" viewBox="0 0 1600 1210" role="img" aria-labelledby="ch13-title ch13-desc">
+<title id="ch13-title">第13章知识图谱与多模态判断路径</title>
+<desc id="ch13-desc">七个主题下方从样品对应、模态质控到留出对照，分别列出不满足条件时的应对办法。</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <style>.edge{stroke:#89a7c5;stroke-width:4}.node{fill:#eef4fa;stroke:#345a8a;stroke-width:3}.core{fill:#345a8a}.t{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;text-anchor:middle;fill:#18324b;font-size:23px}.ct{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;text-anchor:middle;fill:white;font-weight:700;font-size:27px}</style>
 <line class="edge" x1="800" y1="520" x2="800.0" y2="170.0"/>
@@ -17,8 +19,8 @@
 <rect class="node" x="1141.0" y="529.9" width="410" height="136" rx="20"/>
 <text class="t" x="1346.0" y="597.9">13.3 对比学习与共享嵌入空间</text>
 <rect class="node" x="838.0" y="767.3" width="410" height="136" rx="20"/>
-<text class="t" x="1043.0" y="818.3">13.4 谱图—结构—性质的双向建</text>
-<text class="t" x="1043.0" y="852.3">模</text>
+<text class="t" x="1043.0" y="818.3">13.4 谱图—结构—性质的</text>
+<text class="t" x="1043.0" y="852.3">双向建模</text>
 <rect class="node" x="352.0" y="767.3" width="410" height="136" rx="20"/>
 <text class="t" x="557.0" y="818.3">13.5 多模态基础模型、适配器与</text>
 <text class="t" x="557.0" y="852.3">小样本迁移</text>
@@ -26,6 +28,29 @@
 <text class="t" x="254.0" y="580.9">13.6 知识图谱、规则和仪器响应</text>
 <text class="t" x="254.0" y="614.9">先验</text>
 <rect class="node" x="157.2" y="233.8" width="410" height="136" rx="20"/>
-<text class="t" x="362.2" y="284.8">13.7 缺失模态、错误配对与跨模</text>
-<text class="t" x="362.2" y="318.8">态验证</text>
+<text class="t" x="362.2" y="284.8">13.7 缺失模态、错误配对</text>
+<text class="t" x="362.2" y="318.8">与跨模态验证</text>
+<g font-family="Microsoft YaHei, sans-serif" text-anchor="middle" fill="#193c56">
+  <path d="M60 940H1540" stroke="#c6d6e7" stroke-width="2"/>
+  <text x="800" y="985" font-size="28" font-weight="bold">当第二种测量加入时，怎样判断它值得保留？</text>
+  <g fill="#eef4fa" stroke="#89a7c5" stroke-width="2">
+    <rect x="45" y="1015" width="458" height="150" rx="18"/>
+    <rect x="571" y="1015" width="458" height="150" rx="18"/>
+    <rect x="1097" y="1015" width="458" height="150" rx="18"/>
+  </g>
+  <path d="M510 1090H560M548 1079L560 1090 548 1101M1036 1090H1086M1074 1079L1086 1090 1074 1101" fill="none" stroke="#345a8a" stroke-width="4"/>
+  <g font-weight="bold" font-size="25">
+    <text x="274" y="1058">两路测量对应同一对象吗？</text>
+    <text x="800" y="1058">两种信号都通过质控吗？</text>
+    <text x="1326" y="1058">融合在留出对象上有增益吗？</text>
+  </g>
+  <g font-size="22">
+    <text x="274" y="1100">核对样品、分样、时间和测点</text>
+    <text x="274" y="1135">无法确认时暂停配对</text>
+    <text x="800" y="1100">检查背景、重复性和仪器状态</text>
+    <text x="800" y="1135">信号缺失时评估回退或补测</text>
+    <text x="1326" y="1100">与最佳单模态在相同批次比较</text>
+    <text x="1326" y="1135">缺少稳定增益时保留单模态</text>
+  </g>
+</g>
 </svg>
